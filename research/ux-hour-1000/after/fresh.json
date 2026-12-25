@@ -1,0 +1,568 @@
+{
+  "builds": {
+    "before": "927b019e02d1d3074b278ba1de7b6da7e16f124be1d4e17395424d7671644852",
+    "after": "f4120f57862b336d326d58b464df37cfcb9380b28a2707305c991b5ec2e342ab"
+  },
+  "comparisons": [
+    {
+      "query": "load a repository from disk",
+      "target": "Add New Project",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 1,
+        "first": "Add New Project",
+        "review": true
+      }
+    },
+    {
+      "query": "use a codebase I already have",
+      "target": "Add New Project",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      }
+    },
+    {
+      "query": "open another conversation",
+      "target": "New thread",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 1,
+        "first": "New thread",
+        "review": true
+      }
+    },
+    {
+      "query": "blank slate",
+      "target": "New thread",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      }
+    },
+    {
+      "query": "undo the most recent patch",
+      "target": "Quick Rewind & Git Checkpoints",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 1,
+        "first": "Quick Rewind & Git Checkpoints",
+        "review": true
+      }
+    },
+    {
+      "query": "put things back the way they were",
+      "target": "Quick Rewind & Git Checkpoints",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      }
+    },
+    {
+      "query": "what was the charge for our chat",
+      "target": "Show Thread Usage & Cost",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 1,
+        "first": "Show Thread Usage & Cost",
+        "review": true
+      }
+    },
+    {
+      "query": "where are my credits going",
+      "target": "Show Thread Usage & Cost",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 1,
+        "first": "Show Thread Usage & Cost",
+        "review": true
+      }
+    },
+    {
+      "query": "email this transcript to myself",
+      "target": "Export Thread as Markdown",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 1,
+        "first": "Export Thread as Markdown",
+        "review": true
+      }
+    },
+    {
+      "query": "give me a markdown file",
+      "target": "Export Thread as Markdown",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 1,
+        "first": "Export Thread as Markdown",
+        "review": true
+      }
+    },
+    {
+      "query": "develop in isolation",
+      "target": "New Isolated Worktree Thread",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 1,
+        "first": "New Isolated Worktree Thread",
+        "review": true
+      }
+    },
+    {
+      "query": "keep my checkout clean while I experiment",
+      "target": "New Isolated Worktree Thread",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      }
+    },
+    {
+      "query": "catch me up on the release",
+      "target": "View or Edit Project Handoff (.bldy/HANDOFF.md)",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 1,
+        "first": "View or Edit Project Handoff (.bldy/HANDOFF.md)",
+        "review": true
+      }
+    },
+    {
+      "query": "read the previous shift's notes",
+      "target": "View or Edit Project Handoff (.bldy/HANDOFF.md)",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      }
+    },
+    {
+      "query": "restore my hidden thread",
+      "target": "Search Archive",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 1,
+        "first": "Search Archive",
+        "review": true
+      }
+    },
+    {
+      "query": "show conversations I put away",
+      "target": "Search Archive",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      }
+    },
+    {
+      "query": "switch to a cheaper model",
+      "target": "Switch Model & Reasoning Effort",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 1,
+        "first": "Switch Model & Reasoning Effort",
+        "review": true
+      }
+    },
+    {
+      "query": "can I adjust how long you think",
+      "target": "Switch Model & Reasoning Effort",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      }
+    },
+    {
+      "query": "find that stack trace in this conversation",
+      "target": "Find in Current Thread",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 1,
+        "first": "Find in Current Thread",
+        "review": true
+      }
+    },
+    {
+      "query": "look up the line about deployment",
+      "target": "Find in Current Thread",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 1,
+        "first": "Find in Current Thread",
+        "review": true
+      }
+    },
+    {
+      "query": "repeat this each morning",
+      "target": "New Scheduled Automation",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 1,
+        "first": "New Scheduled Automation",
+        "review": true
+      }
+    },
+    {
+      "query": "run a check every Monday at noon",
+      "target": "New Scheduled Automation",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 1,
+        "first": "New Scheduled Automation",
+        "review": true
+      }
+    },
+    {
+      "query": "open a bash prompt",
+      "target": "Toggle Local Terminal",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 1,
+        "first": "Toggle Local Terminal",
+        "review": true
+      }
+    },
+    {
+      "query": "let me issue terminal commands",
+      "target": "Toggle Local Terminal",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 1,
+        "first": "Toggle Local Terminal",
+        "review": true
+      }
+    },
+    {
+      "query": "show your hotkeys",
+      "target": "Keyboard Shortcuts",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 1,
+        "first": "Keyboard Shortcuts",
+        "review": true
+      }
+    },
+    {
+      "query": "what are the keyboard combinations",
+      "target": "Keyboard Shortcuts",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 1,
+        "first": "Keyboard Shortcuts",
+        "review": true
+      }
+    },
+    {
+      "query": "can we use a darker appearance",
+      "target": "Switch Light / Dark Mode",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 1,
+        "first": "Switch Light / Dark Mode",
+        "review": true
+      }
+    },
+    {
+      "query": "I prefer a bright background",
+      "target": "Switch Light / Dark Mode",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      }
+    },
+    {
+      "query": "switch my provider login",
+      "target": "Settings & Providers",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 1,
+        "first": "Settings & Providers",
+        "review": true
+      }
+    },
+    {
+      "query": "where do I configure the API key",
+      "target": "Settings & Providers",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 1,
+        "first": "Settings & Providers",
+        "review": true
+      }
+    },
+    {
+      "query": "edit the repository conventions",
+      "target": "Project Rules & Memory (AGENTS.md)",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 1,
+        "first": "Project Rules & Memory (AGENTS.md)",
+        "review": true
+      }
+    },
+    {
+      "query": "store coding instructions for next time",
+      "target": "Project Rules & Memory (AGENTS.md)",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 1,
+        "first": "Project Rules & Memory (AGENTS.md)",
+        "review": true
+      }
+    },
+    {
+      "query": "can I browse the available specialists",
+      "target": "Manage Expert Squad & Store",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 1,
+        "first": "Manage Expert Squad & Store",
+        "review": true
+      }
+    },
+    {
+      "query": "pick another reviewer for this task",
+      "target": "Manage Expert Squad & Store",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 1,
+        "first": "Manage Expert Squad & Store",
+        "review": true
+      }
+    },
+    {
+      "query": "ask my experts to debate this",
+      "target": "Open Team Forum",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 1,
+        "first": "Open Team Forum",
+        "review": true
+      }
+    },
+    {
+      "query": "open a group brainstorming session",
+      "target": "Open Team Forum",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      }
+    },
+    {
+      "query": "where can I inspect my modifications",
+      "target": "Toggle Right Inspector",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 1,
+        "first": "Toggle Right Inspector",
+        "review": true
+      }
+    },
+    {
+      "query": "open the panel on the right",
+      "target": "Toggle Right Inspector",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      }
+    },
+    {
+      "query": "please condense our conversation",
+      "target": "Compact Current Thread",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 1,
+        "first": "Compact Current Thread",
+        "review": true
+      }
+    },
+    {
+      "query": "make room for more messages",
+      "target": "Compact Current Thread",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      }
+    }
+  ]
+}

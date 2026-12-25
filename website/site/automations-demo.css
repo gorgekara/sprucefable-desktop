@@ -1,0 +1,272 @@
+.automations {
+  --au-accent: #5faeff;
+  container-type: inline-size;
+  color: var(--ink);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.light .automations {
+  --au-accent: #1265bb;
+}
+div.automations {
+  width: 100%;
+  max-width: 1008px;
+  margin: auto;
+  padding: 16px clamp(12px, 2vw, 24px) 32px;
+}
+.automations
+  :is(
+    .au-tools,
+    .au-tabs,
+    .au-info,
+    .au-task,
+    .au-actions,
+    .au-name,
+    .au-search,
+    .au-filters,
+    .au-label
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.automations svg {
+  width: 14px;
+  height: 14px;
+}
+.automations .au-tools {
+  justify-content: end;
+  margin-bottom: 20px;
+}
+.automations .au-tools select {
+  width: auto;
+  max-width: 165px;
+  padding: 5px;
+}
+.automations .au-primary,
+.automations .au-secondary {
+  min-height: 28px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  font-weight: 500;
+}
+.automations .au-secondary svg,
+.automations .au-info button {
+  color: var(--au-accent);
+}
+.automations .au-primary {
+  background: var(--ink);
+  color: var(--bg);
+}
+.automations .au-primary:hover {
+  opacity: 0.85;
+}
+.automations .au-tabs {
+  column-gap: 20px;
+  row-gap: 2px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 18px;
+}
+.automations .au-tabs > button {
+  padding: 5px 0 10px;
+  color: var(--muted);
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  font-size: 13px;
+  font-weight: 500;
+}
+.automations .au-tabs > button[aria-pressed="true"] {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.automations .au-info {
+  margin-left: auto;
+  padding-bottom: 6px;
+}
+.automations .au-meta,
+.automations .au-label {
+  color: var(--muted);
+  font-size: 11px;
+}
+.automations .au-search {
+  background: var(--panel);
+  color: var(--muted);
+  width: min(100%, 320px);
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+.automations .au-search input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 7px 0;
+  color: var(--ink);
+}
+.automations .au-filters {
+  color: var(--muted);
+  margin-bottom: 16px;
+  gap: 4px;
+}
+.automations .au-filters button[aria-pressed="true"] {
+  background: var(--hover);
+  color: var(--ink);
+}
+.automations .au-filters button + .au-search {
+  margin-left: auto;
+}
+.automations .au-list {
+  border-bottom: 1px solid var(--line);
+}
+.automations .au-task {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  gap: 12px;
+}
+.automations .au-details {
+  flex: 1;
+  min-width: 0;
+}
+.automations .au-name strong {
+  font-size: 13.5px;
+  font-weight: 550;
+}
+.automations .au-name code {
+  font-size: 10.5px;
+  padding: 1px 6px;
+  background: var(--hover);
+  border-radius: 5px;
+}
+.automations .au-prompt {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.8;
+  margin: 3px 0;
+}
+.automations .au-actions {
+  gap: 4px;
+  color: var(--muted);
+}
+.automations .au-actions .au-secondary {
+  color: var(--ink);
+}
+.automations .au-toggle {
+  padding: 0;
+  width: 30px;
+  position: relative;
+}
+.automations .au-toggle::before {
+  content: "";
+  width: 30px;
+  height: 17px;
+  border-radius: 20px;
+  background: #747474;
+}
+.automations .au-toggle::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  background: white;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+}
+.automations .au-toggle[aria-checked="true"]::before {
+  background: #1381eb;
+}
+.automations .au-toggle[aria-checked="true"]::after {
+  left: 15px;
+}
+.automations .au-toggle[aria-checked="false"] + .au-details strong {
+  color: var(--muted);
+}
+.automations .au-empty {
+  text-align: center;
+  padding: 18px;
+  color: var(--muted);
+}
+.automations .au-label {
+  margin: 20px 0 10px;
+  font-family: monospace;
+}
+.automations .au-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.automations .au-cards button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  font-weight: 550;
+  background: var(--panel);
+}
+.automations .au-cards button:hover {
+  background: var(--hover);
+}
+.automations .au-cards span:last-child {
+  grid-column: 1/-1;
+  font-weight: 400;
+  opacity: 0.8;
+}
+.automations.au-editor {
+  display: grid;
+  gap: 12px;
+}
+.automations.au-editor label {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+}
+.automations.au-output {
+  white-space: pre-wrap;
+}
+@container (max-width: 560px) {
+  .automations .au-cards {
+    grid-template-columns: 1fr;
+  }
+  .automations .au-tools {
+    justify-content: start;
+    gap: 5px;
+  }
+  .automations .au-tools select {
+    width: 100%;
+    max-width: none;
+  }
+  .automations .au-tools button {
+    padding-inline: 6px;
+  }
+  .automations .au-task {
+    align-items: start;
+    gap: 6px;
+  }
+  .automations .au-actions {
+    width: 100%;
+    justify-content: end;
+  }
+  .automations .au-filters button + .au-search {
+    margin: 6px 0 0;
+    width: 100%;
+  }
+}
+.automations .au-output {
+  flex: 0 0 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+.automations .au-output .au-name {
+  justify-content: space-between;
+}
+.automations .au-output pre {
+  white-space: pre-wrap;
+  margin: 6px 0 0;
+}
+.automations .au-details .au-info {
+  padding-bottom: 0;
+}

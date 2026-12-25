@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpruceFable · Command discovery, Find and startup</title>
+<style>
+:root{--paper:#fafaf6;--ink:#142f28;--text:#344f46;--sub:#4d625a;--rule:#d6ded7;--green:#00634f;--pale:#e2f1e8;--old:#97a6a1;--rust:#98461f;--fog:#edf0eb}
+*{box-sizing:border-box}html{scroll-padding-top:1rem}
+body{background:var(--paper);color:var(--text);max-width:1150px;margin:auto;padding:0 5vw 5rem;font:16px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+body,button,input,select{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header,.row,nav,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:.8rem}
+header,.row{justify-content:space-between}header{padding:1.4rem 0;border-bottom:1px solid var(--rule)}
+header b{display:flex;align-items:center;gap:.5rem;font-size:1.12rem;letter-spacing:-.035em}header b:before{content:"";width:.84rem;height:.84rem;border-radius:.24rem;background:var(--green);transform:rotate(15deg)}
+nav{gap:1.4rem}a{color:var(--green);text-underline-offset:.3em}nav a{font-size:.89rem;font-weight:600;text-decoration:none}a:hover{text-decoration:underline}
+main>section{padding:2.9rem 0;border-bottom:1px solid var(--rule)}
+h1,h2,h3,p{margin:0}h1,h2,b,strong,h3{color:var(--ink)}h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.042em;line-height:1.07;text-wrap:balance}
+h1{font-size:clamp(2.4rem,5.3vw,4.65rem);margin:1.1rem 0;max-width:940px}h2{font-size:clamp(2rem,3.5vw,3rem);margin-bottom:.9rem}
+.kicker,label{font-weight:600;font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;color:var(--green)}
+p{max-width:74ch}.note{font-size:.94rem;color:var(--sub);margin-top:1rem}.intro{font-size:1.12rem}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);margin:2rem 0 .3rem;gap:1.5rem}
+.metric{border-top:2px solid var(--green);padding-top:.85rem}.metric b{font-weight:550;display:block;font-size:clamp(2rem,3.85vw,3.5rem);line-height:1.2;margin:.55rem 0 .2rem;letter-spacing:-.06em;color:var(--green)}
+.metric span{font-size:.91rem;color:var(--sub)}.metric h3{font-size:1rem;font-weight:600}
+button,input,select{font-size:.94rem;min-height:42px;padding:.56rem .85rem;border:1px solid #9bac9f;background:transparent;color:var(--ink);border-radius:.5rem}
+button,select{cursor:pointer}button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+:is(a,button,select,input,summary):focus-visible{outline:3px solid #97622a;outline-offset:3px}
+.tools{margin-top:1.25rem;gap:.4rem}.tools input{flex:1 0 185px;max-width:100%;min-width:0}
+.key{display:flex;align-items:center;gap:1.25rem;margin-top:1rem;font-size:.88rem}
+.key span:before{content:"";display:inline-block;width:.8rem;height:.6rem;margin-right:.38rem;border-radius:2px;background:var(--green)}.key span:first-child:before{background:var(--old)}
+.timing{margin-top:1.5rem;border-top:1px solid var(--rule)}
+.chart{display:grid;grid-template-columns:minmax(180px,1fr) 2.15fr 100px;align-items:center;gap:1.3rem;padding:1.15rem 0;border-bottom:1px solid var(--rule)}
+.chart small{display:block;color:var(--sub)}.delta{text-align:right;color:var(--green);font-weight:600}.worse{color:var(--rust)}
+.bar{display:flex;gap:.65rem;align-items:center;font-size:.87rem}.bar:first-child{margin-bottom:.3rem}
+.line{height:.67rem;background:var(--fog);border-radius:2px;flex:1}.line i{display:block;background:var(--green);border-radius:2px;height:100%}.bar:first-child i{background:var(--old)}.bar span{width:4.4rem;text-align:right}
+table{width:100%;border-collapse:collapse;font-size:.9rem;text-align:left}td,th{padding:.75rem .5rem;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}th{font-weight:600;color:var(--ink);background:var(--paper)}td:first-child,th:first-child{padding-left:0}
+#list{max-height:32rem;margin-top:.7rem;overflow:auto;border-block:1px solid var(--rule);scrollbar-color:var(--old) transparent}
+#list th{position:sticky;top:0}#list td:nth-child(-n+2){width:32%}#list tr:last-child td{border:0}
+#counts{margin-top:.95rem;font-size:.91rem;color:var(--sub)}.ok{color:var(--green);font-weight:600}
+#safety{background:var(--pale);color:var(--ink);padding:1.2rem 1.5rem;border-radius:.6rem;margin:1.3rem 0 0;max-width:none}
+details{margin-top:1.4rem}summary{cursor:pointer;font-weight:600;color:var(--green)}details p{margin:.8rem 0}
+footer{margin-top:2rem;color:var(--sub);font-size:.92rem}footer p+p{margin-top:1rem}
+@media(max-width:720px){.metrics{grid-template-columns:1fr;gap:1rem}.metric{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:.25rem}.metric b{grid-column:2;grid-row:1/3;text-align:right;margin:0}.metric span{font-size:.85rem}main>section{padding:2rem 0}.chart{grid-template-columns:auto 76px;gap:.7rem}.chart>div:nth-child(2){grid-row:2;grid-column:1/-1}.tools>select{max-width:100%;width:100%}.tools>button{flex:1;font-size:.88rem;padding:.4rem}.tools input{flex-basis:100%}#list td:nth-child(-n+2){width:28%}td,th{font-size:.8rem;padding:.55rem .24rem}.row{gap:.15rem}.note{font-size:.88rem}.intro{font-size:1rem}nav{gap:1rem}.metric h3{font-size:.95rem}}
+@media print{.tools,nav{display:none}.chart,.metric{break-inside:avoid}#list{max-height:none}body{font-size:12px}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><b>SpruceFable</b><nav><a href="#timings">Speed</a><a href="#commands">Commands</a><a href="#method">Study design</a></nav></header>
+<main>
+<section>
+<div class="kicker">December 24, 2026 · Paired browser study</div>
+<h1>Command discovery, Find and startup</h1>
+<p class="intro">The same 1,000 profiles ran the same tasks in two one-hour simulations. Each hour included 700 developer profiles and 300 others. The browsers ran 500 sessions each.</p>
+<div id="stats" class="metrics"></div>
+<p id="safety"></p>
+</section>
+<section id="timings">
+<div class="kicker">01 &nbsp; Responsiveness</div>
+<h2>How long did each step take?</h2>
+<p>Find covers searches across 1,000 messages. Startup ends on the first frame containing the latest message. Routine opens exclude setup and project recovery.</p>
+<div class="row">
+<div class="tools" id="browser" role="group" aria-label="Browser">
+<button data-value="all" aria-pressed="true">Both</button><button data-value="chromium" aria-pressed="false">Chromium</button><button data-value="webkit" aria-pressed="false">WebKit</button>
+</div>
+<div class="tools" id="percentile" role="group" aria-label="Timing statistic">
+<button data-value="median" aria-pressed="true">Median</button><button data-value="p95" aria-pressed="false">95th percentile</button>
+</div>
+</div>
+<div class="key"><span>Previous build</span><span>Updated build</span></div>
+<div class="timing" id="charts" aria-live="polite"></div>
+<p class="note">Bars share a scale within each pair. The 95th percentile shows the time that 95% of measured sessions met or beat. Delayed sessions added 120 ms per selected read. Search includes opening Find and entering the query.</p>
+</section>
+<section id="commands">
+<div class="kicker">02 &nbsp; Command palette</div>
+<h2>Which words worked?</h2>
+<p id="discovery"></p>
+<p class="note" id="extra"></p>
+<div class="tools">
+<select id="sample" aria-label="Query set"><option value="hour">Hourly study</option><option value="fresh">Previous follow-up</option><option value="additional">New wording</option></select>
+<select id="status" aria-label="Result filter"><option value="all">All results</option><option value="improved">Improved ranks</option><option value="missing">Still missed</option><option value="review">Needs review</option><option value="direct">Direct matches</option></select>
+<input id="filter" type="search" aria-label="Filter phrases or actions" placeholder="Filter phrases or actions">
+</div>
+<div id="counts" role="status"></div>
+<div id="list" tabindex="0" role="region" aria-label="Command ranking details">
+<table><thead><tr><th>Query</th><th>Intended action</th><th>Before</th><th>After</th></tr></thead><tbody id="results"></tbody></table>
+</div>
+<p class="note">A reviewed suggestion fills in the command label on the first selection. A second selection runs it. Ranks describe visibility in the palette. The study did not measure whether a person would choose a suggestion.</p>
+</section>
+</main>
+<footer id="method">
+<h2>Study design</h2>
+<p id="dates"></p>
+<p>All 1,000 session IDs, roles, tasks, expertise levels, browsers, settings and start offsets were paired. Each hour used 20 roles, five familiarity levels and 10 workflows. The two supplementary sets each had 40 distinct queries and ran separately in Chromium.</p>
+<p>These were scripted sessions with disposable data, local SQLite routes and simulated providers. Results describe these builds, fixtures and machine. They do not establish human satisfaction, real-world search success, or live model performance.</p>
+</footer>
+<script>
+const { changes: data, queries } = /* RESULTS */null;
+const el = id => document.getElementById(id);
+function node(tag, text, className) {
+  const result = document.createElement(tag);
+  if (text != null) result.textContent = text;
+  if (className) result.className = className;
+  return result;
+}
+const pct = (n, total) => (100 * n / total).toFixed(1).replace(/\.0$/,"")+"%";
+const number = n => n.toLocaleString("en-US");
+const cmd = data.commands;
+function metric(label, current, prior) {
+  const box = node("div",null,"metric");
+  box.append(node("h3",label), node("b",current), node("span","Previously "+prior));
+  el("stats").append(box);
+}
+metric("Command visible", pct(cmd.after.visible,cmd.n), pct(cmd.before.visible,cmd.n));
+metric("Median count time", data.thread.count.after.median+" ms", data.thread.count.before.median+" ms");
+metric("Startup at p95", data.startup.after.p95+" ms", data.startup.before.p95+" ms");
+el("safety").textContent = number(data.success.after)+" of "+number(data.sessions)+" scripted workflows completed on the updated build. The runner recorded "+data.errors.after+" browser or instrumentation errors. Both drafts returned in "+data.retainedDrafts.after+" of 100 reload checks.";
+const selected = { browser:"all", percentile:"median" };
+function renderTime() {
+  const {browser:b,percentile:m} = selected;
+  const startup = b === "all" ? data : data.speedByBrowser[b];
+  const search = b === "all" ? data.thread : data.searchByBrowser[b];
+  const out = el("charts");
+  out.replaceChildren();
+  for (const [title,values] of [
+    ["Routine startup", startup.startup],
+    ["Delayed startup", startup.delayed],
+    ["Find result count", search.count],
+    ["Matching row visible", search.visible],
+    ["Largest frame gap in Find", search.frameGap]
+  ]) {
+    const before = values.before[m], after = values.after[m];
+    const chart = node("div",null,"chart");
+    const titleBox = node("div"), bars = node("div");
+    titleBox.append(node("strong",title),node("small",values.n+" paired sessions"));
+    for (const value of [before,after]) {
+      const bar = node("div",null,"bar"), line = node("div",null,"line"), fill = node("i");
+      fill.style.width = value / Math.max(1, before, after) * 100 + "%";
+      line.append(fill);
+      bar.append(line,node("span",value+" ms"));
+      bars.append(bar);
+    }
+    const diff = after - before;
+    const delta = node("div",(diff > 0 ? "+" : "")+diff+" ms","delta"+(diff>0?" worse":""));
+    chart.append(titleBox,bars,delta);
+    out.append(chart);
+  }
+}
+for (const id of Object.keys(selected)) {
+  const group = el(id);
+  group.addEventListener("click",ev=>{
+    const button = ev.target.closest("button");
+    if (!button) return;
+    selected[id] = button.dataset.value;
+    group.querySelectorAll("button").forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
+    renderTime();
+  });
+}
+renderTime();
+el("discovery").textContent = "The intended action ranked first in "+number(cmd.after.first)+" sessions, up from "+number(cmd.before.first)+". Of the updated results, "+cmd.after.direct+" were direct matches and "+cmd.after.review+" required review. Each of the 200 study phrases ran five times.";
+const prior = data.priorPhrases, novel = data.newPhrases;
+el("extra").textContent = "The previous follow-up set went from "+prior.before.visible+"/40 to "+prior.after.visible+"/40. A further set written after freezing the builds went from "+novel.before.visible+"/40 to "+novel.after.visible+"/40. The first two sets informed the fixes.";
+function rank(value) {
+  return !value.rank ? "Missed" : "#"+value.rank+(value.review?" · Review":" · Direct");
+}
+function showQueries(){
+  const search = el("filter").value.toLowerCase().trim();
+  const group = el("sample").value, status = el("status").value;
+  const rows = queries.filter(p=>p.set===group);
+  const improved = p => p.after.rank && (!p.before.rank || p.before.rank > p.after.rank);
+  const filters = {all:()=>true,improved,missing:p=>!p.after.rank,
+    review:p=>p.after.review,direct:p=>p.after.rank && !p.after.review};
+  const shown = rows.filter(p=>filters[status](p) && (p.query+" "+p.target).toLowerCase().includes(search));
+  shown.sort((a,b)=>Number(!!a.after.rank)-Number(!!b.after.rank)||
+    Number(!!improved(b))-Number(!!improved(a))||a.target.localeCompare(b.target));
+  const body = el("results");
+  body.replaceChildren();
+  for (const p of shown) {
+    const line = node("tr");
+    line.append(node("td",p.query),node("td",p.target),
+      node("td",rank(p.before),p.before.rank?"":"worse"),
+      node("td",rank(p.after),improved(p)?"ok":p.after.rank?"":"worse"));
+    body.append(line);
+  }
+  el("counts").textContent = "Showing "+shown.length+" of "+rows.length+" phrases";
+  el("list").scrollTop=0;
+}
+for (const id of ["filter","sample","status"]) el(id).addEventListener("input",showQueries);
+showQueries();
+const time = v => v.start.slice(11,19)+"–"+v.end.slice(11,19);
+el("dates").textContent = "The previous run covered "+time(data.times.before)+" UTC. The updated run covered "+time(data.times.after)+" UTC. Both used Chromium "+data.engines.chromium+" and WebKit "+data.engines.webkit+".";
+</script>
+</body>
+</html>

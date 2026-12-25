@@ -1,0 +1,568 @@
+{
+  "builds": {
+    "before": "f4120f57862b336d326d58b464df37cfcb9380b28a2707305c991b5ec2e342ab",
+    "after": "3b78c8007e0fb47931224e7b9d998f013435f6cfd0a20dc24352abe601b8d960"
+  },
+  "comparisons": [
+    {
+      "query": "bring in our existing codebase",
+      "target": "Add New Project",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 1,
+        "first": "Add New Project",
+        "review": true
+      }
+    },
+    {
+      "query": "open my other repo from disk",
+      "target": "Add New Project",
+      "before": {
+        "rank": 1,
+        "first": "Add New Project",
+        "review": true
+      },
+      "after": {
+        "rank": 1,
+        "first": "Add New Project",
+        "review": true
+      }
+    },
+    {
+      "query": "start from a clean slate",
+      "target": "New thread",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 1,
+        "first": "New thread",
+        "review": true
+      }
+    },
+    {
+      "query": "ask a new question in a fresh conversation",
+      "target": "New thread",
+      "before": {
+        "rank": 1,
+        "first": "New thread",
+        "review": true
+      },
+      "after": {
+        "rank": 1,
+        "first": "New thread",
+        "review": true
+      }
+    },
+    {
+      "query": "take me back one edit",
+      "target": "Quick Rewind & Git Checkpoints",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 1,
+        "first": "Quick Rewind & Git Checkpoints",
+        "review": true
+      }
+    },
+    {
+      "query": "revert what you just wrote",
+      "target": "Quick Rewind & Git Checkpoints",
+      "before": {
+        "rank": 1,
+        "first": "Quick Rewind & Git Checkpoints",
+        "review": true
+      },
+      "after": {
+        "rank": 1,
+        "first": "Quick Rewind & Git Checkpoints",
+        "review": true
+      }
+    },
+    {
+      "query": "how expensive was that last run",
+      "target": "Show Thread Usage & Cost",
+      "before": {
+        "rank": 1,
+        "first": "Show Thread Usage & Cost",
+        "review": true
+      },
+      "after": {
+        "rank": 1,
+        "first": "Show Thread Usage & Cost",
+        "review": true
+      }
+    },
+    {
+      "query": "can you break down our token usage",
+      "target": "Show Thread Usage & Cost",
+      "before": {
+        "rank": 1,
+        "first": "Show Thread Usage & Cost",
+        "review": true
+      },
+      "after": {
+        "rank": 1,
+        "first": "Show Thread Usage & Cost",
+        "review": true
+      }
+    },
+    {
+      "query": "give me a copy of the chat for my records",
+      "target": "Export Thread as Markdown",
+      "before": {
+        "rank": 1,
+        "first": "Export Thread as Markdown",
+        "review": true
+      },
+      "after": {
+        "rank": 1,
+        "first": "Export Thread as Markdown",
+        "review": true
+      }
+    },
+    {
+      "query": "turn this discussion into a text file",
+      "target": "Export Thread as Markdown",
+      "before": {
+        "rank": 0,
+        "first": "Open Team Forum",
+        "review": false
+      },
+      "after": {
+        "rank": 0,
+        "first": "Open Team Forum",
+        "review": false
+      }
+    },
+    {
+      "query": "keep this branch untouched while we try it",
+      "target": "New Isolated Worktree Thread",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 1,
+        "first": "New Isolated Worktree Thread",
+        "review": true
+      }
+    },
+    {
+      "query": "work on two versions in parallel",
+      "target": "New Isolated Worktree Thread",
+      "before": {
+        "rank": 1,
+        "first": "New Isolated Worktree Thread",
+        "review": true
+      },
+      "after": {
+        "rank": 1,
+        "first": "New Isolated Worktree Thread",
+        "review": true
+      }
+    },
+    {
+      "query": "pick up where we stopped last night",
+      "target": "View or Edit Project Handoff (.bldy/HANDOFF.md)",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 1,
+        "first": "View or Edit Project Handoff (.bldy/HANDOFF.md)",
+        "review": true
+      }
+    },
+    {
+      "query": "bring me up to speed on yesterday's work",
+      "target": "View or Edit Project Handoff (.bldy/HANDOFF.md)",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      }
+    },
+    {
+      "query": "find a thread I put away last month",
+      "target": "Search Archive",
+      "before": {
+        "rank": 0,
+        "first": "Find in Current Thread",
+        "review": false
+      },
+      "after": {
+        "rank": 1,
+        "first": "Search Archive",
+        "review": true
+      }
+    },
+    {
+      "query": "I accidentally hid a conversation",
+      "target": "Search Archive",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      }
+    },
+    {
+      "query": "where do I change the reasoning level",
+      "target": "Switch Model & Reasoning Effort",
+      "before": {
+        "rank": 1,
+        "first": "Switch Model & Reasoning Effort",
+        "review": true
+      },
+      "after": {
+        "rank": 1,
+        "first": "Switch Model & Reasoning Effort",
+        "review": true
+      }
+    },
+    {
+      "query": "can you spend longer thinking before answering",
+      "target": "Switch Model & Reasoning Effort",
+      "before": {
+        "rank": 0,
+        "first": "Show Thread Usage & Cost",
+        "review": false
+      },
+      "after": {
+        "rank": 0,
+        "first": "Show Thread Usage & Cost",
+        "review": false
+      }
+    },
+    {
+      "query": "which message mentioned this error",
+      "target": "Find in Current Thread",
+      "before": {
+        "rank": 1,
+        "first": "Find in Current Thread",
+        "review": true
+      },
+      "after": {
+        "rank": 1,
+        "first": "Find in Current Thread",
+        "review": true
+      }
+    },
+    {
+      "query": "serach this discussion",
+      "target": "Find in Current Thread",
+      "before": {
+        "rank": 0,
+        "first": "Open Team Forum",
+        "review": false
+      },
+      "after": {
+        "rank": 0,
+        "first": "Open Team Forum",
+        "review": false
+      }
+    },
+    {
+      "query": "check this every other week",
+      "target": "New Scheduled Automation",
+      "before": {
+        "rank": 1,
+        "first": "New Scheduled Automation",
+        "review": true
+      },
+      "after": {
+        "rank": 1,
+        "first": "New Scheduled Automation",
+        "review": true
+      }
+    },
+    {
+      "query": "can you do this on weekdays at 8",
+      "target": "New Scheduled Automation",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      }
+    },
+    {
+      "query": "open the terminaal",
+      "target": "Toggle Local Terminal",
+      "before": {
+        "rank": 1,
+        "first": "Toggle Local Terminal",
+        "review": true
+      },
+      "after": {
+        "rank": 1,
+        "first": "Toggle Local Terminal",
+        "review": true
+      }
+    },
+    {
+      "query": "can I type a command in a shell here",
+      "target": "Toggle Local Terminal",
+      "before": {
+        "rank": 1,
+        "first": "Toggle Local Terminal",
+        "review": true
+      },
+      "after": {
+        "rank": 1,
+        "first": "Toggle Local Terminal",
+        "review": true
+      }
+    },
+    {
+      "query": "list the key combinations for navigating",
+      "target": "Keyboard Shortcuts",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      }
+    },
+    {
+      "query": "how can I work without a mouse",
+      "target": "Keyboard Shortcuts",
+      "before": {
+        "rank": 1,
+        "first": "Keyboard Shortcuts",
+        "review": true
+      },
+      "after": {
+        "rank": 1,
+        "first": "Keyboard Shortcuts",
+        "review": true
+      }
+    },
+    {
+      "query": "switch to a lighter theme",
+      "target": "Switch Light / Dark Mode",
+      "before": {
+        "rank": 1,
+        "first": "Switch Light / Dark Mode",
+        "review": true
+      },
+      "after": {
+        "rank": 1,
+        "first": "Switch Light / Dark Mode",
+        "review": true
+      }
+    },
+    {
+      "query": "make the background white",
+      "target": "Switch Light / Dark Mode",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      }
+    },
+    {
+      "query": "where can I update my login",
+      "target": "Settings & Providers",
+      "before": {
+        "rank": 1,
+        "first": "Settings & Providers",
+        "review": true
+      },
+      "after": {
+        "rank": 1,
+        "first": "Settings & Providers",
+        "review": true
+      }
+    },
+    {
+      "query": "connect a different provider account",
+      "target": "Settings & Providers",
+      "before": {
+        "rank": 1,
+        "first": "Settings & Providers",
+        "review": true
+      },
+      "after": {
+        "rank": 1,
+        "first": "Settings & Providers",
+        "review": true
+      }
+    },
+    {
+      "query": "set guidelines for future edits",
+      "target": "Project Rules & Memory (AGENTS.md)",
+      "before": {
+        "rank": 1,
+        "first": "Project Rules & Memory (AGENTS.md)",
+        "review": true
+      },
+      "after": {
+        "rank": 1,
+        "first": "Project Rules & Memory (AGENTS.md)",
+        "review": true
+      }
+    },
+    {
+      "query": "remember how this project should be formatted",
+      "target": "Project Rules & Memory (AGENTS.md)",
+      "before": {
+        "rank": 1,
+        "first": "Project Rules & Memory (AGENTS.md)",
+        "review": true
+      },
+      "after": {
+        "rank": 1,
+        "first": "Project Rules & Memory (AGENTS.md)",
+        "review": true
+      }
+    },
+    {
+      "query": "edit the team of specialists",
+      "target": "Manage Expert Squad & Store",
+      "before": {
+        "rank": 1,
+        "first": "Manage Expert Squad & Store",
+        "review": true
+      },
+      "after": {
+        "rank": 1,
+        "first": "Manage Expert Squad & Store",
+        "review": true
+      }
+    },
+    {
+      "query": "manage exprts",
+      "target": "Manage Expert Squad & Store",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 1,
+        "first": "Manage Expert Squad & Store",
+        "review": true
+      }
+    },
+    {
+      "query": "brainstorming with the team",
+      "target": "Open Team Forum",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 1,
+        "first": "Open Team Forum",
+        "review": true
+      }
+    },
+    {
+      "query": "ask for a second opinion on the design",
+      "target": "Open Team Forum",
+      "before": {
+        "rank": 1,
+        "first": "Open Team Forum",
+        "review": true
+      },
+      "after": {
+        "rank": 1,
+        "first": "Open Team Forum",
+        "review": true
+      }
+    },
+    {
+      "query": "bring up the right panel",
+      "target": "Toggle Right Inspector",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 1,
+        "first": "Toggle Right Inspector",
+        "review": true
+      }
+    },
+    {
+      "query": "let me inspect the changed files",
+      "target": "Toggle Right Inspector",
+      "before": {
+        "rank": 1,
+        "first": "Toggle Right Inspector",
+        "review": true
+      },
+      "after": {
+        "rank": 1,
+        "first": "Toggle Right Inspector",
+        "review": true
+      }
+    },
+    {
+      "query": "clear room for another message",
+      "target": "Compact Current Thread",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 1,
+        "first": "Compact Current Thread",
+        "review": true
+      }
+    },
+    {
+      "query": "fit a longer conversation into this window",
+      "target": "Compact Current Thread",
+      "before": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      },
+      "after": {
+        "rank": 0,
+        "first": null,
+        "review": false
+      }
+    }
+  ]
+}

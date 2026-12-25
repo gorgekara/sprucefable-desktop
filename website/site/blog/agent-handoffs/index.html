@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#1c172a" />
+    <title>
+      How to hand off a coding task from Codex to Antigravity | SpruceFable
+    </title>
+    <meta
+      name="description"
+      content="Write a project handoff that tells the next agent what changed, what you checked and where to start. Includes a worked example and a reusable template."
+    />
+    <link rel="canonical" href="https://sprucefable.com/blog/agent-handoffs/" />
+    <link rel="icon" href="/assets/mark.svg" />
+    <meta
+      property="og:title"
+      content="How to hand off a coding task from Codex to Antigravity | SpruceFable"
+    />
+    <meta
+      property="og:description"
+      content="Write a project handoff that tells the next agent what changed, what you checked and where to start. Includes a worked example and a reusable template."
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://sprucefable.com/blog/agent-handoffs/"
+    />
+    <meta property="og:site_name" content="SpruceFable" />
+    <meta
+      property="og:image"
+      content="https://sprucefable.com/assets/agent-handoffs.jpg"
+    />
+    <meta
+      property="og:image:alt"
+      content="How to hand off a coding task from Codex to Antigravity — SpruceFable"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="robots" content="max-image-preview:large" />
+    <link
+      rel="preload"
+      href="/assets/fraunces.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/dm.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "url": "https://sprucefable.com/blog/agent-handoffs/",
+            "mainEntityOfPage": "https://sprucefable.com/blog/agent-handoffs/",
+            "headline": "How to hand off a coding task from Codex to Antigravity",
+            "description": "Write a project handoff that tells the next agent what changed, what you checked and where to start. Includes a worked example and a reusable template.",
+            "author": {
+              "@type": "Organization",
+              "@id": "https://sprucefable.com/#publisher",
+              "name": "SpruceFable",
+              "url": "https://sprucefable.com/"
+            },
+            "publisher": {
+              "@id": "https://sprucefable.com/#publisher"
+            },
+            "datePublished": "2026-12-24",
+            "dateModified": "2026-12-24",
+            "inLanguage": "en",
+            "image": "https://sprucefable.com/assets/agent-handoffs.jpg",
+            "isPartOf": {
+              "@type": "Blog",
+              "url": "https://sprucefable.com/blog/",
+              "name": "SpruceFable blog"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "SpruceFable",
+                "item": "https://sprucefable.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blog",
+                "item": "https://sprucefable.com/blog/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "How to hand off a coding task from Codex to Antigravity",
+                "item": "https://sprucefable.com/blog/agent-handoffs/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="doc reading">
+    <a class="skip" href="#content">Skip to content</a>
+    <header>
+      <a class="brand" href="/"
+        ><svg aria-hidden="true"><use href="/assets/woodland.svg#grove" /></svg
+        >SpruceFable</a
+      >
+      <nav aria-label="Main">
+        <a href="/#features">Features</a><a href="/#experts">Experts</a
+        ><a href="/blog/">Blog</a><a href="/compare/">Compare</a
+        ><a href="/#faq">FAQ</a>
+      </nav>
+      <a class="guide" href="/#workspace">Try the demo</a>
+    </header>
+    <main id="content">
+      <div class="crumb">
+        <a href="/">Home</a><span>/</span><a href="/blog/">Blog</a>
+      </div>
+      <article>
+        <h1>How to hand off a coding task from Codex to Antigravity</h1>
+        <p class="byline">
+          By SpruceFable ·
+          <time datetime="2026-12-24">December 24, 2026</time> · 7 min read
+        </p>
+        <div class="reader">
+          <aside aria-label="On this page">
+            <details open>
+              <summary>On this page</summary>
+              <a href="#what-belongs-in-an-agent-handoff"
+                >What belongs in an agent handoff?</a
+              >
+              <a href="#how-do-i-send-it-in-the-mac-app"
+                >How do I send it in the Mac app?</a
+              >
+              <a href="#does-a-handoff-move-my-code"
+                >Does a handoff move my code?</a
+              >
+              <a href="#project-instructions-or-handoff-notes"
+                >Project instructions or handoff notes?</a
+              >
+              <a href="#what-should-i-leave-out">What should I leave out?</a>
+              <a href="#what-if-the-next-agent-starts-in-the-wrong-place"
+                >What if the next agent starts in the wrong place?</a
+              >
+              <a href="#a-handoff-template-you-can-reuse"
+                >A handoff template you can reuse</a
+              >
+              <a href="#try-a-two-minute-rehearsal"
+                >Try a two-minute rehearsal</a
+              >
+            </details>
+          </aside>
+          <div class="prose">
+            <p class="lead">
+              To move a coding task from Codex to Antigravity in SpruceFable,
+              save a short project handoff, select the target model and choose
+              <strong>Hand over in new thread</strong>. Check the prepared
+              message before sending it. The next agent needs a starting point
+              it can verify.
+            </p>
+
+            <p>
+              Suppose you ask Codex to add offline search to a hiking app. The
+              results look good on your laptop. Then a hiker tries to find Peña
+              Ridge with an English keyboard and comes up empty. You want a
+              second agent to investigate without reworking the search screen.
+            </p>
+            <p>
+              What should you send? “Finish offline search” leaves the second
+              agent to work out what “finish” means. A transcript includes every
+              discarded idea, including the proposal to use a web API. A handoff
+              can settle that question in one line and reserve the rest of the
+              message for the bug.
+            </p>
+
+            <h2 id="what-belongs-in-an-agent-handoff">
+              What belongs in an agent handoff?
+            </h2>
+            <p>
+              A useful handoff identifies the current checkout, the behavior
+              that must stay intact, the evidence you have so far and the first
+              thing the next agent should verify. Include the decision behind
+              any constraint that a reasonable developer might otherwise
+              challenge.
+            </p>
+            <p>Here’s the brief for our example project, Trailhead.</p>
+            <blockquote>
+              <p>
+                <strong>Goal.</strong> A hiker can search saved trails with no
+                connection. Searching for <code>pena</code> should return “Peña
+                Ridge” with its original spelling.
+              </p>
+              <p>
+                <strong>Current state.</strong> In
+                <code>feat/trail-search</code>, <code>search.ts</code> now
+                filters saved trail names on the device. It lowercases the query
+                and each name before comparing them. There are uncommitted
+                changes.
+              </p>
+              <p>
+                <strong>Decision.</strong> Keep the original saved names. Other
+                screens use those names as map labels. Change only the values
+                used for matching.
+              </p>
+              <p>
+                <strong>Evidence.</strong> With Peña Ridge saved,
+                <code>ridge</code> returns the trail. Typing
+                <code>pena</code> returns nothing. The three passing checks
+                cover listing all trails, partial matches and no matches. None
+                checks accents.
+              </p>
+              <p>
+                <strong>Next task.</strong> Reproduce the missing result, add a
+                failing test for it and propose a fix. Show me the diff and test
+                output before committing. Leave the saved data and map UI alone.
+              </p>
+            </blockquote>
+            <p>
+              Each sentence rules out a plausible wrong turn. A passing test
+              count could persuade the next agent that search works. The
+              description of those three checks makes the missing case obvious.
+              The map constraint prevents a tempting shortcut, permanently
+              changing stored names to match a search key.
+            </p>
+
+            <h2 id="how-do-i-send-it-in-the-mac-app">
+              How do I send it in the Mac app?
+            </h2>
+            <ol>
+              <li>
+                <strong>Confirm the project and branch.</strong> Open the thread
+                with the latest work. Check the folder and Git branch in the
+                workspace. If two agents have separate checkouts, record the
+                path that contains the change.
+              </li>
+              <li>
+                <strong>Open the project handoff.</strong> In the Summary panel,
+                select <strong>View / Edit</strong> under Handoff. SpruceFable
+                normally keeps the document at <code>.bldy/HANDOFF.md</code> in
+                the project. If it can’t write there, it can use an app-managed
+                copy. The app shows the file location.
+              </li>
+              <li>
+                <strong>Save the facts you want to carry forward.</strong> Put
+                temporary constraints and corrections in the manual notes
+                section. Save your edits before syncing or requesting an
+                <strong>AI Handover Brief</strong>. Check an automatically
+                generated summary against the actual changes and test output.
+              </li>
+              <li>
+                <strong>Choose the receiving model.</strong> Select an available
+                Antigravity model for the handover. For the reverse trip, choose
+                a Codex model. Which choices appear depends on the providers
+                you’ve connected.
+              </li>
+              <li>
+                <strong>Prepare the new thread.</strong> Click
+                <strong>Hand over in new thread</strong>. The composer asks the
+                next model to read the handoff file. Check the draft and add the
+                specific next task. Send when you’re satisfied with the context
+                and destination.
+              </li>
+            </ol>
+            <p>
+              If a new thread opens with the message waiting for you, that’s
+              your chance to change it. You can ask for a read-only diagnosis
+              first, especially if the original agent is still writing files.
+            </p>
+
+            <h2 id="does-a-handoff-move-my-code">
+              Does a handoff move my code?
+            </h2>
+            <p>
+              The brief describes your project. The files available to the
+              receiving agent depend on the checkout it opens. A second worktree
+              created from the latest commit won’t contain uncommitted edits
+              made in the first one. Sending a handoff won’t change that.
+            </p>
+            <p>
+              Ask the receiving agent to start by identifying the file and
+              reproducing the symptom. For Trailhead, that means finding the
+              local filter, confirming the selected branch and checking a search
+              for <code>pena</code>. If it finds a call to the old web API
+              instead, stop. You may be looking at two different versions of
+              <code>search.ts</code>.
+            </p>
+            <pre><code>git status --short --branch
+git worktree list
+git diff -- search.ts
+git diff --cached -- search.ts</code></pre>
+            <p>
+              These commands show the selected branch, linked worktrees and
+              changes to the example file, including staged edits. Adapt the
+              path to your project. If the change has already been committed,
+              include the commit ID and point the next agent at that revision.
+            </p>
+            <p>
+              When two checkouts are intentional, decide how the change will
+              reach the second one. One option is to finish reviewing the first
+              branch, commit the agreed changes and start the second task from
+              that commit. The
+              <a href="/blog/git-worktrees/">parallel worktree guide</a> walks
+              through a case where neither task has to wait.
+            </p>
+
+            <h2 id="project-instructions-or-handoff-notes">
+              Project instructions or handoff notes?
+            </h2>
+            <p>
+              Use the lifetime of the information to decide. If every future
+              contributor needs the instruction, put it in your project rules.
+              If the next person needs it to finish one piece of work, put it in
+              the handoff.
+            </p>
+            <table>
+              <caption>
+                Where a Trailhead decision belongs
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Keep in <code>AGENTS.md</code></th>
+                  <th scope="col">Keep in the handoff</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    Run the offline tests before changing saved-trail behavior.
+                  </td>
+                  <td>
+                    Today’s run covered three cases. Add the accent case next.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Preserve the spelling of imported place names.</td>
+                  <td>The current proposal changes the comparison key only.</td>
+                </tr>
+                <tr>
+                  <td>Use the local fixture data for search tests.</td>
+                  <td>Peña Ridge is the failing example in this branch.</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              Move a decision out of the handoff once the team adopts it as a
+              lasting rule. Otherwise the next agent can end up choosing between
+              an old note and the current codebase.
+            </p>
+
+            <h2 id="what-should-i-leave-out">What should I leave out?</h2>
+            <p>
+              Skip pasted credentials, private customer records, complete logs
+              and screenshots with unrelated account information. Give a path to
+              a synthetic fixture or a command that reproduces the issue. A
+              single failing assertion is usually more useful than the entire
+              terminal history.
+            </p>
+            <p>
+              SpruceFable stores project history locally, but the selected
+              provider receives your request and relevant context when you use
+              it. A handoff to another provider is a good moment to review what
+              you’re sharing. See
+              <a href="/privacy/">how SpruceFable handles project data</a>.
+            </p>
+
+            <h2 id="what-if-the-next-agent-starts-in-the-wrong-place">
+              What if the next agent starts in the wrong place?
+            </h2>
+            <p>
+              Ask for a one-paragraph restatement before authorizing the next
+              edit. In Trailhead, a useful response would name the saved trail,
+              describe the expected spelling, identify the local filter and
+              propose a way to reproduce the failure. If the first response
+              suggests adding a network fallback, the offline constraint has
+              been lost. Correct it in the brief before going further.
+            </p>
+            <p>
+              A different symptom points to a different cause. If the agent says
+              it can’t find the handoff file, inspect the file location shown by
+              the Mac app. The project could be open in a different folder, or
+              SpruceFable could be using the app-managed copy. Use
+              <strong>Copy markdown</strong> to inspect the actual text, then
+              include just the relevant parts in your message if the agent can’t
+              read the file directly.
+            </p>
+            <p>
+              If the file opens but describes yesterday’s work, compare the last
+              update with the branch and latest changes. Save any handwritten
+              notes first. Sync the handoff, then correct obsolete assumptions
+              and remove completed work from the next task. Check the resulting
+              message once more before sending.
+            </p>
+            <p>
+              Finally, a second agent may disagree with the first one for good
+              reason. Ask it to provide the smallest example that conflicts with
+              the brief. In this case, two names that differ only by an accent
+              would raise a real question about ranking. Add that example to the
+              open questions and decide the intended behavior before changing
+              the filter again.
+            </p>
+
+            <h2 id="a-handoff-template-you-can-reuse">
+              A handoff template you can reuse
+            </h2>
+            <p>
+              Fill in only the lines that change what the next agent should do.
+              If a check didn’t run, explain what stopped it. Leave an
+              unresolved product decision as a question for the next person.
+            </p>
+            <pre><code>Goal
+What should the user be able to do?
+
+Checkout
+Which project, branch and folder have the latest work?
+Are there any staged or uncommitted edits?
+
+Changes and decisions
+Which files changed? What must stay the same, and why?
+
+Evidence
+What did you run? Which case still fails?
+What have you been unable to check?
+
+Next step
+What should the next agent try first?
+Where should it stop for review?</code></pre>
+
+            <h2 id="try-a-two-minute-rehearsal">Try a two-minute rehearsal</h2>
+            <p>
+              Open the <a href="/?demo=handoff#workspace">sample handoff</a>.
+              Replace the next task with “Use the saved trail Peña Ridge. Check
+              whether a search for pena returns the correct name and preserves
+              the accent.” Then select <strong>Continue in Antigravity</strong>.
+            </p>
+            <p>
+              The example shows the edited task in a scripted response. It stays
+              in your tab, so you can experiment without sharing a repository.
+              In a real project, ask for the before-and-after result, check the
+              file diff and save the outcome for the next session.
+            </p>
+            <p>
+              To see what the evidence should look like, follow the same bug
+              through
+              <a href="/blog/review-ai-code/">a review of the search patch</a>.
+              The most useful line in the next handoff might be the one that
+              says exactly what you still haven’t tested.
+            </p>
+
+            <div class="next">
+              <strong>Read next</strong
+              ><a href="/blog/git-worktrees/"
+                >How to run two AI agents in parallel with Git worktrees</a
+              >
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+    <footer>
+      <a class="brand" href="/"
+        ><svg aria-hidden="true"><use href="/assets/woodland.svg#grove" /></svg
+        >SpruceFable</a
+      >
+      <a href="/blog/">Blog</a><a href="/compare/">Compare</a
+      ><a href="/setup/">X setup</a><a href="/privacy/">Privacy</a>
+    </footer>
+  </body>
+</html>

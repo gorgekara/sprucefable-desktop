@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#1c172a" />
+    <title>
+      How to run two AI agents in parallel with Git worktrees | SpruceFable
+    </title>
+    <meta
+      name="description"
+      content="Give each coding agent a separate checkout, test two changes side by side and review the result. Includes Git commands and a guide to shared resources."
+    />
+    <link rel="canonical" href="https://sprucefable.com/blog/git-worktrees/" />
+    <link rel="icon" href="/assets/mark.svg" />
+    <meta
+      property="og:title"
+      content="How to run two AI agents in parallel with Git worktrees | SpruceFable"
+    />
+    <meta
+      property="og:description"
+      content="Give each coding agent a separate checkout, test two changes side by side and review the result. Includes Git commands and a guide to shared resources."
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://sprucefable.com/blog/git-worktrees/"
+    />
+    <meta property="og:site_name" content="SpruceFable" />
+    <meta
+      property="og:image"
+      content="https://sprucefable.com/assets/git-worktrees.jpg"
+    />
+    <meta
+      property="og:image:alt"
+      content="How to run two AI agents in parallel with Git worktrees — SpruceFable"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="robots" content="max-image-preview:large" />
+    <link
+      rel="preload"
+      href="/assets/fraunces.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/dm.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "url": "https://sprucefable.com/blog/git-worktrees/",
+            "mainEntityOfPage": "https://sprucefable.com/blog/git-worktrees/",
+            "headline": "How to run two AI agents in parallel with Git worktrees",
+            "description": "Give each coding agent a separate checkout, test two changes side by side and review the result. Includes Git commands and a guide to shared resources.",
+            "author": {
+              "@type": "Organization",
+              "@id": "https://sprucefable.com/#publisher",
+              "name": "SpruceFable",
+              "url": "https://sprucefable.com/"
+            },
+            "publisher": {
+              "@id": "https://sprucefable.com/#publisher"
+            },
+            "datePublished": "2026-12-24",
+            "dateModified": "2026-12-24",
+            "inLanguage": "en",
+            "image": "https://sprucefable.com/assets/git-worktrees.jpg",
+            "isPartOf": {
+              "@type": "Blog",
+              "url": "https://sprucefable.com/blog/",
+              "name": "SpruceFable blog"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "SpruceFable",
+                "item": "https://sprucefable.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blog",
+                "item": "https://sprucefable.com/blog/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "How to run two AI agents in parallel with Git worktrees",
+                "item": "https://sprucefable.com/blog/git-worktrees/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="doc reading">
+    <a class="skip" href="#content">Skip to content</a>
+    <header>
+      <a class="brand" href="/"
+        ><svg aria-hidden="true"><use href="/assets/woodland.svg#grove" /></svg
+        >SpruceFable</a
+      >
+      <nav aria-label="Main">
+        <a href="/#features">Features</a><a href="/#experts">Experts</a
+        ><a href="/blog/">Blog</a><a href="/compare/">Compare</a
+        ><a href="/#faq">FAQ</a>
+      </nav>
+      <a class="guide" href="/#workspace">Try the demo</a>
+    </header>
+    <main id="content">
+      <div class="crumb">
+        <a href="/">Home</a><span>/</span><a href="/blog/">Blog</a>
+      </div>
+      <article>
+        <h1>How to run two AI agents in parallel with Git worktrees</h1>
+        <p class="byline">
+          By SpruceFable ·
+          <time datetime="2026-12-24">December 24, 2026</time> · 7 min read
+        </p>
+        <div class="reader">
+          <aside aria-label="On this page">
+            <details open>
+              <summary>On this page</summary>
+              <a href="#which-tasks-can-run-at-the-same-time"
+                >Which tasks can run at the same time?</a
+              >
+              <a href="#why-use-a-worktree-instead-of-two-branches"
+                >Why use a worktree instead of two branches?</a
+              >
+              <a href="#option-1-create-isolated-threads-in-sprucefable"
+                >Option 1. Create isolated threads in SpruceFable</a
+              >
+              <a href="#option-2-create-both-worktrees-in-a-terminal"
+                >Option 2. Create both worktrees in a terminal</a
+              >
+              <a href="#what-can-still-collide">What can still collide?</a>
+              <a href="#how-do-i-review-both-branches"
+                >How do I review both branches?</a
+              >
+              <a href="#what-if-both-agents-edit-the-same-file"
+                >What if both agents edit the same file?</a
+              >
+              <a href="#test-the-combined-result">Test the combined result</a>
+              <a href="#when-is-one-worktree-enough"
+                >When is one worktree enough?</a
+              >
+            </details>
+          </aside>
+          <div class="prose">
+            <p class="lead">
+              Give each AI agent a separate Git worktree and branch, start both
+              from the same known commit and review their changes independently.
+              A worktree isolates files on disk. Both agents can still reach the
+              same database, port or external service.
+            </p>
+
+            <p>
+              Imagine that you have one afternoon before a trip. You want
+              offline trail search to work with accented names. You also want
+              the trail detail screen to put distance above the description on
+              small phones. An agent can tackle each change. You’ll want to know
+              which edit caused a failure when you try them together.
+            </p>
+            <p>
+              Here’s how to set that up in SpruceFable or in a terminal. The
+              examples use a sample Git repository named <code>trailhead</code>.
+              Replace the paths and branch names with your own.
+            </p>
+
+            <h2 id="which-tasks-can-run-at-the-same-time">
+              Which tasks can run at the same time?
+            </h2>
+            <p>
+              The best pair has two acceptance tests you can run independently.
+              Start by writing down what each agent can change. If you can’t
+              give one agent a stable input until the other has finished, agree
+              on that input first.
+            </p>
+            <table>
+              <caption>
+                Two independent tasks in Trailhead
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Assignment</th>
+                  <th scope="col">Search agent</th>
+                  <th scope="col">Layout agent</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Owns</th>
+                  <td>Search logic and its tests</td>
+                  <td>The trail detail view and its styles</td>
+                </tr>
+                <tr>
+                  <th scope="row">Must preserve</th>
+                  <td>The stored trail names</td>
+                  <td>The order on wide screens</td>
+                </tr>
+                <tr>
+                  <th scope="row">Done when</th>
+                  <td>Typing “pena” finds “Peña Ridge” offline.</td>
+                  <td>A narrow phone shows distance before the description.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Stop if</th>
+                  <td>The saved trail format needs to change.</td>
+                  <td>The view needs a new field from the trail API.</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              Both agents can read the same sample trail. Neither owns the
+              underlying data model. If one proposes moving distance from a
+              number to a formatted string, pause and decide how the other parts
+              of the app will consume that value.
+            </p>
+
+            <h2 id="why-use-a-worktree-instead-of-two-branches">
+              Why use a worktree instead of two branches?
+            </h2>
+            <p>
+              Two branches give you two histories. With one working directory, a
+              checkout changes the files that every process in that directory
+              sees. An agent may start reading one version of a file, then write
+              its changes after a second agent has switched branches.
+            </p>
+            <p>
+              A linked worktree gives the second branch its own directory,
+              checked-out files and staging area. The worktrees share the
+              repository’s history. You can keep a dev server running in one
+              directory while inspecting another, and you can compare the
+              finished commits from either checkout. The
+              <a href="https://git-scm.com/docs/git-worktree"
+                >Git worktree manual</a
+              >
+              describes which details Git keeps per worktree.
+            </p>
+
+            <h2 id="option-1-create-isolated-threads-in-sprucefable">
+              Option 1. Create isolated threads in SpruceFable
+            </h2>
+            <ol>
+              <li>
+                Open a project that already has a Git commit. Check the current
+                branch and any pending edits. Decide which commit both agents
+                should start from.
+              </li>
+              <li>
+                Use <strong>New isolated Git worktree thread</strong> in the
+                project sidebar, or use <code>/worktree</code> in the composer.
+                Start the search task on its own branch. Check the worktree name
+                in the thread before asking for edits.
+              </li>
+              <li>
+                Go back to the original project context and create the second
+                worktree thread for the layout change. Confirm that the two
+                folders differ. You can also choose
+                <strong>Fork in Git worktree</strong> when an existing
+                conversation already contains useful context.
+              </li>
+              <li>
+                Choose the provider for each thread. Give each one the relevant
+                column from the table above and ask for a list of changed files
+                and checks. Keep both threads open while the agents work.
+              </li>
+            </ol>
+            <p>
+              One useful instruction for the layout agent is “Show the detail
+              screen at 320 and 1024 pixels wide. Use the existing trail fixture
+              and leave the data model alone. If distance isn’t available, tell
+              me where it goes missing.” This gives the agent an explicit point
+              at which to come back to you.
+            </p>
+
+            <h2 id="option-2-create-both-worktrees-in-a-terminal">
+              Option 2. Create both worktrees in a terminal
+            </h2>
+            <p>
+              Use this method if you prefer to manage the branches yourself.
+              Start inside the repository. The following commands assume both
+              new branch names and both sibling directories are available. They
+              leave your original checkout in place.
+            </p>
+            <pre><code>git status --short --branch
+git worktree list
+base=$(git rev-parse HEAD)
+git worktree add -b feat/search ../trail-search "$base"
+git worktree add -b feat/layout ../trail-layout "$base"</code></pre>
+            <p>
+              Capturing <code>HEAD</code> once makes the starting point
+              explicit. The new checkouts start from the committed snapshot. If
+              a fixture exists only as an untracked file in the original folder,
+              neither agent will see it. Decide whether it belongs in the
+              repository or needs a separate setup step.
+            </p>
+            <p>Verify where each agent will work before you launch it.</p>
+            <pre><code>git -C ../trail-search status --short --branch
+git -C ../trail-layout status --short --branch
+git -C ../trail-search rev-parse HEAD
+git -C ../trail-layout rev-parse HEAD</code></pre>
+            <p>
+              Expect two different branch names and the same starting commit ID.
+              Open one agent in <code>../trail-search</code> and the other in
+              <code>../trail-layout</code>. Run the project’s documented setup
+              in each folder, including installing dependencies if needed.
+            </p>
+
+            <h2 id="what-can-still-collide">What can still collide?</h2>
+            <p>
+              It’s easy to have two correct checkouts and one misleading
+              preview. Suppose the search agent starts a server on port 4100.
+              The layout agent’s server switches to a free port, but a browser
+              test still points at 4100. The screenshot looks unchanged because
+              the test is looking at the search branch.
+            </p>
+            <ul>
+              <li>
+                <strong>Ports.</strong> Set a different port for each server.
+                Record the actual preview URL in each thread. Check the browser
+                test’s base URL before taking screenshots.
+              </li>
+              <li>
+                <strong>Test data.</strong> Give each task a disposable data set
+                when either test suite modifies records. A reset from one suite
+                can erase the other suite’s fixtures.
+              </li>
+              <li>
+                <strong>Generated files.</strong> Check whether the build writes
+                outside the checkout. A global output directory can contain a
+                mixture of assets from both branches.
+              </li>
+              <li>
+                <strong>External actions.</strong> Keep shared publishing,
+                migrations and deployments under a single owner. Ask the agents
+                to prepare changes for review and stop there.
+              </li>
+            </ul>
+            <p>
+              For this example, save a screenshot of the detail page with the
+              branch name and viewport width in its filename. Save the search
+              test output alongside the commit ID. You can now tell which
+              evidence belongs to which version.
+            </p>
+
+            <h2 id="how-do-i-review-both-branches">
+              How do I review both branches?
+            </h2>
+            <p>
+              First look at each worktree’s status, including untracked files.
+              Check both staged and unstaged changes. In SpruceFable, select the
+              corresponding thread and open Changes. In a terminal, run these
+              commands for each directory.
+            </p>
+            <pre><code>git -C ../trail-search status --short
+git -C ../trail-search diff
+git -C ../trail-search diff --cached</code></pre>
+            <p>
+              After each task has a reviewed commit, compare its full change
+              against the original starting point. These commands use the
+              <code>base</code> variable from the same shell session. If you
+              opened another terminal, use the starting commit ID you recorded
+              earlier.
+            </p>
+            <pre><code>git diff --stat "$base"...feat/search
+git diff --stat "$base"...feat/layout</code></pre>
+            <p>
+              Pay special attention to files that appear in both lists. A shared
+              dependency lockfile or generated snapshot often reveals more
+              overlap than the task descriptions suggest. Read the full patch
+              for those files before integrating either change.
+            </p>
+
+            <h2 id="what-if-both-agents-edit-the-same-file">
+              What if both agents edit the same file?
+            </h2>
+            <p>
+              Separate checkouts buy you time to decide how the changes should
+              fit together. They can’t decide which implementation is right.
+              Imagine the search agent changes the trail component to show a
+              no-results message. Meanwhile the layout agent rearranges the same
+              component to fit a phone. Each diff is sensible on its own.
+            </p>
+            <p>
+              Ask both agents to pause edits to that component. Identify which
+              change affects the component’s public behavior. If the layout
+              agent moved markup around but left the inputs unchanged, you could
+              review that movement first. Give the search agent the updated
+              version and ask it to add the message in the new layout. Keep the
+              search logic and its tests intact.
+            </p>
+            <p>
+              When the two tasks change a shared interface, write down one
+              example of the data going in and the expected result coming out.
+              Give both agents that example. In the final review, check the
+              caller and the implementation side by side. Git can combine lines
+              in different files without warning even when the resulting program
+              passes the wrong value.
+            </p>
+            <p>
+              Record who owns the final edit. If both agents independently
+              attempt to resolve the same disagreement, you’ll have another pair
+              of conflicting proposals to review.
+            </p>
+
+            <h2 id="test-the-combined-result">Test the combined result</h2>
+            <p>
+              Use your normal integration branch or pull request workflow to
+              bring the reviewed changes together. Then run an interaction that
+              crosses the boundary between the two tasks. In Trailhead, switch
+              off the network, search for “pena”, open Peña Ridge and check the
+              distance on a narrow screen. A search result can be correct but
+              still open the wrong detail page if a component uses the filtered
+              list position as an ID.
+            </p>
+            <p>
+              Record the tested commit, the fixture and what happened. When both
+              changes have landed and the worktrees are clean, stop the servers
+              and use <code>git worktree remove</code> on each finished
+              directory. Run <code>git worktree list</code> to confirm which
+              folders remain. If Git reports pending work, inspect it before
+              cleaning up.
+            </p>
+
+            <h2 id="when-is-one-worktree-enough">
+              When is one worktree enough?
+            </h2>
+            <p>
+              Use one checkout when a second agent only needs to read a stable
+              patch and comment on it. Pause edits, tell the reviewer which
+              version to inspect and ask for findings. An extra checkout becomes
+              worthwhile when either agent needs to switch branches, write files
+              or run a build that changes what the other sees.
+            </p>
+            <p>
+              If the next job depends on a decision from the first one, a
+              <a href="/blog/agent-handoffs/">short project handoff</a> may save
+              more time. If both branches are ready, use the
+              <a href="/blog/review-ai-code/">AI code review checklist</a> to
+              check what the agents proved.
+            </p>
+
+            <div class="next">
+              <strong>Read next</strong
+              ><a href="/blog/review-ai-code/"
+                >How to review AI-generated code before you commit</a
+              >
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+    <footer>
+      <a class="brand" href="/"
+        ><svg aria-hidden="true"><use href="/assets/woodland.svg#grove" /></svg
+        >SpruceFable</a
+      >
+      <a href="/blog/">Blog</a><a href="/compare/">Compare</a
+      ><a href="/setup/">X setup</a><a href="/privacy/">Privacy</a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SpruceFable</title>
+    <script>
+      (function () {
+        try {
+          var rawBoot = localStorage.getItem("bldy_theme_boot_v1");
+          if (rawBoot) {
+            var b = JSON.parse(rawBoot);
+            if (b && b.mode === "light") {
+              document.documentElement.classList.remove("dark");
+              document.documentElement.classList.add("light");
+            }
+            if (b && b.bgApp) document.documentElement.style.setProperty("--bg-app", b.bgApp);
+            if (b && b.bgSidebar) document.documentElement.style.setProperty("--bg-sidebar", b.bgSidebar);
+            if (b && b.bgCanvas) {
+              document.documentElement.style.setProperty("--bg-canvas", b.bgCanvas);
+              document.documentElement.style.backgroundColor = b.bgCanvas;
+            }
+            if (b && b.ink) {
+              document.documentElement.style.setProperty("--ink", b.ink);
+              document.documentElement.style.color = b.ink;
+            }
+            return;
+          }
+          var rawCfg = localStorage.getItem("bldy_theme_config_v1");
+          var isLight = localStorage.getItem("bldy_theme_v2") === "light";
+          if (rawCfg) {
+            var parsed = JSON.parse(rawCfg);
+            var hasCustomCanvas = Boolean(parsed && parsed.customOverrides && parsed.customOverrides.bgCanvas);
+            if (!hasCustomCanvas && parsed && parsed.presetId) {
+              isLight =
+                parsed.presetId === "codex-light" ||
+                parsed.presetId === "studio-light" ||
+                parsed.presetId === "warm-paper" ||
+                parsed.presetId === "snow-frost" ||
+                parsed.presetId === "high-contrast-light";
+            }
+          }
+          if (isLight) {
+            document.documentElement.classList.remove("dark");
+            document.documentElement.classList.add("light");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/client/main.tsx"></script>
+  </body>
+</html>

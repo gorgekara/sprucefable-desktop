@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#1c172a" />
+    <title>Connect X and schedule posts on Mac | SpruceFable</title>
+    <meta
+      name="description"
+      content="Set up your X account once, then draft and schedule posts from your Mac."
+    />
+    <link rel="canonical" href="https://sprucefable.com/setup/" />
+    <link rel="icon" href="/assets/mark.svg" />
+    <meta
+      property="og:title"
+      content="Connect X and schedule posts on Mac | SpruceFable"
+    />
+    <meta
+      property="og:description"
+      content="Set up your X account once, then draft and schedule posts from your Mac."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://sprucefable.com/setup/" />
+    <meta property="og:site_name" content="SpruceFable" />
+    <meta
+      property="og:image"
+      content="https://sprucefable.com/assets/lookout-preview.jpg"
+    />
+    <meta
+      property="og:image:alt"
+      content="SpruceFable’s Mac workspace beneath a sunset sky and a forest lookout tower"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="robots" content="max-image-preview:large" />
+    <link
+      rel="preload"
+      href="/assets/fraunces.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/dm.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "url": "https://sprucefable.com/setup/",
+            "name": "Connect X and schedule posts on Mac | SpruceFable",
+            "description": "Set up your X account once, then draft and schedule posts from your Mac.",
+            "publisher": {
+              "@type": "Organization",
+              "@id": "https://sprucefable.com/#publisher",
+              "name": "SpruceFable",
+              "url": "https://sprucefable.com/"
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="doc">
+    <a class="skip" href="#content">Skip to content</a>
+    <header>
+      <a class="brand" href="/"
+        ><svg aria-hidden="true"><use href="/assets/woodland.svg#grove" /></svg
+        >SpruceFable</a
+      >
+      <nav aria-label="Main">
+        <a href="/#features">Features</a><a href="/#experts">Experts</a
+        ><a href="/blog/">Blog</a><a href="/compare/">Compare</a
+        ><a href="/#faq">FAQ</a>
+      </nav>
+      <a class="guide" href="/#workspace">Try the demo</a>
+    </header>
+    <main id="content">
+      <h1>Connect X to Spruce Fable</h1>
+      <p>
+        Set up your X account once, then draft and schedule posts from your Mac.
+      </p>
+      <h2>1. Connect your account</h2>
+      <p>
+        In Spruce Fable, open
+        <strong>Spruce → X (Twitter) Growth &amp; Strategy</strong>. If needed,
+        add the expert from the Expert store. Click
+        <strong>Connect X</strong> below the name, then
+        <strong>Continue with X</strong>. If a handle appears instead, click it
+        and choose <strong>Add account</strong>.
+      </p>
+      <p>
+        Check the handle in your browser and approve access to read your profile
+        and posts, publish posts and stay connected for scheduling. Keep Spruce
+        Fable open on the same Mac until your handle appears. Sign-in never
+        posts anything. Cloud scheduling uses Spruce Fable’s X app, so you don’t
+        need developer credentials.
+      </p>
+      <h2>2. Schedule a post</h2>
+      <p>
+        Ask the expert for a draft and select
+        <strong>Review and schedule</strong>. Check the account, text, date and
+        time zone. Click <strong>Schedule post</strong> and check that it
+        appears in <strong>Schedule</strong>. When the account says
+        <strong>Cloud</strong>, you can close the app and put your Mac to sleep
+        after the post is saved.
+      </p>
+      <p>
+        <strong>Post now</strong> and sending <strong>post it</strong> in the X
+        expert DM publish immediately. Cloud accounts have a limit of 25
+        publishing attempts per rolling 24 hours.
+      </p>
+      <h2>3. Manage your queue</h2>
+      <p>
+        Open <strong>Schedule</strong> to edit or cancel before publishing
+        begins. Switching accounts leaves posts with their original account.
+        Cancel pending posts before disconnecting. Check X before retrying if
+        delivery is uncertain.
+      </p>
+      <details>
+        <summary>Advanced · Local scheduling with your own app</summary>
+        <p>
+          Local scheduling requires your Mac to be awake, online and running
+          Spruce Fable at the scheduled time. Choose
+          <strong>Advanced</strong> under Connect X and copy the exact callback
+          URL shown. Existing local schedules stay local. To change modes,
+          cancel pending posts, disconnect, reconnect and schedule them again.
+        </p>
+        <ol>
+          <li>
+            Open the <a href="https://console.x.com/">X Developer Console</a> on
+            the same Mac and check your API access, credits and spending limits.
+            X may charge for usage.
+          </li>
+          <li>
+            Choose <strong>Apps</strong> and create or select your app. Open
+            <strong>Authentication settings</strong> and choose
+            <strong>Native app</strong> (public client). Leave email and direct
+            message access off.
+          </li>
+          <li>
+            Paste the address into <strong>Callback URI / redirect URL</strong>.
+            Enter your app’s public HTTPS website in the separate
+            <strong>Website URL</strong> field. Save your changes.
+          </li>
+          <li>
+            Under <strong>Keys and tokens</strong>, copy the OAuth 2.0
+            <strong>Client ID</strong>. Keep passwords, client secrets and
+            access tokens out of chat.
+          </li>
+        </ol>
+
+        <p>
+          Paste the public Client ID into Spruce Fable. Choose
+          <strong>Create sign-in link → Authorize on X</strong>. Check the
+          handle and permissions, then approve on X. Keep the app open until the
+          connected handle appears. Connecting does not publish a post.
+        </p>
+      </details>
+      <h2>Troubleshooting</h2>
+      <details>
+        <summary>Redirect mismatch or expired link</summary>
+        <p>
+          Compare the full callback URL including its port and trailing slash
+          with the address in Spruce Fable. Use the same computer for both
+          steps. Create a fresh link after a restart or after ten minutes.
+        </p>
+      </details>
+      <details>
+        <summary>Invalid client or missing permissions</summary>
+        <p>
+          Check that the app is a Native app and the ID is for OAuth 2.0. The
+          four-key form only works with eligible older apps. For 401 or 403
+          errors, check the account, permissions and post content. Use Reconnect
+          X for cloud or Update credentials for local scheduling.
+        </p>
+      </details>
+      <details>
+        <summary>Post failed or delivery uncertain</summary>
+        <p>
+          For 402 or 429 errors, check API credits and rate limits. If delivery
+          is uncertain, check your X profile before posting again. Reconnecting
+          does not retry a failed post.
+        </p>
+      </details>
+      <p><a href="/privacy/">How Spruce Fable handles connected accounts</a></p>
+    </main>
+    <footer>
+      <a class="brand" href="/"
+        ><svg aria-hidden="true"><use href="/assets/woodland.svg#grove" /></svg
+        >SpruceFable</a
+      >
+      <a href="/blog/">Blog</a><a href="/compare/">Compare</a
+      ><a href="/setup/">X setup</a><a href="/privacy/">Privacy</a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sprucefable.com/sitemap.xml

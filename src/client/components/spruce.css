@@ -1,0 +1,525 @@
+.spruce {
+  font-size: 13px;
+  color: var(--ink);
+}
+.spruce button,
+.spruce h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+.spruce button {
+  cursor: pointer;
+}
+.spruce button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.spruce button:hover:not(:disabled),
+.spruce button[aria-current="true"],
+.spruce button[aria-pressed="true"] {
+  background: var(--bg-subtle-hover);
+}
+.spruce button[aria-current="true"],
+.spruce .accent {
+  color: var(--accent-ink);
+}
+.spruce h3,
+.spruce .muted {
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+.spruce h3 {
+  justify-content: space-between;
+  margin-top: 6px;
+  font-weight: 600;
+}
+div.spruce > button,
+.spruce dialog button[aria-pressed] {
+  width: 100%;
+}
+.spruce dialog {
+  margin: auto;
+  width: min(460px, 94vw);
+}
+.spruce input {
+  width: 100%;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--bg-surface);
+}
+.spruce input {
+  padding: 9px 12px;
+  margin-bottom: 8px;
+}
+.spruce button:focus-visible,
+.spruce input:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.spruce textarea {
+  outline: none;
+}
+.spruce button.primary,
+.spruce button.primary:hover:not(:disabled) {
+  background: var(--accent);
+  color: white;
+}
+.spruce-day {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 12px 0;
+}
+.spruce-day:before,
+.spruce-day:after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--border);
+}
+.spruce-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0;
+  max-height: 28vh;
+  overflow: auto;
+}
+.spruce-file {
+  display: flex;
+  align-items: center;
+  width: min(100%, 260px);
+  padding: 8px;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-canvas);
+}
+.spruce-file svg {
+  flex-shrink: 0;
+  color: var(--ink-secondary);
+}
+.spruce-file img {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+.spruce dialog.spruce-preview {
+  width: auto;
+  max-width: 92vw;
+}
+.spruce dialog.spruce-preview img {
+  width: auto;
+  height: auto;
+  max-height: 74vh;
+  max-width: 100%;
+  object-fit: contain;
+}
+.spruce-drop {
+  position: absolute;
+  inset: 12px;
+  z-index: 5;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--accent);
+  border-radius: 16px;
+  background: var(--bg-surface);
+  font-weight: 600;
+}
+.spruce dialog.spruce-models {
+  width: min(570px, 94vw);
+}
+.spruce-model-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: center;
+  gap: 10px;
+  padding: 8px 2px;
+  border-bottom: 1px solid var(--border);
+}
+.spruce-picker {
+  position: relative;
+  min-width: 0;
+}
+.spruce-picker select {
+  width: 100%;
+  appearance: none;
+  cursor: pointer;
+  background: var(--bg-canvas);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 8px 28px 8px 10px;
+  text-overflow: ellipsis;
+}
+.spruce-picker select:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.spruce-picker svg {
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--ink-muted);
+}
+@media (max-width: 500px) {
+  .spruce-model-row {
+    grid-template-columns: 1fr;
+  }
+}
+.spruce-own > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  max-width: 82%;
+  margin-left: auto;
+}
+.spruce-own .spruce-files {
+  justify-content: flex-end;
+  max-width: 100%;
+}
+.spruce-copy > div {
+  font-size: 14px;
+  line-height: 1.55;
+}
+.spruce-copy > div > * + * {
+  margin-top: 7px;
+}
+.spruce article time.muted {
+  font-size: 10.5px;
+}
+.spruce-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 2px 0 4px;
+}
+.spruce-own .spruce-actions {
+  justify-content: flex-end;
+}
+@media (hover: hover) and (pointer: fine) {
+  .spruce
+    article:not(:hover):not(:focus-within)
+    .spruce-actions button:not([aria-pressed="true"]) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+.spruce-react {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1px;
+}
+.spruce .composer-shell .spruce-files {
+  margin: 0;
+  padding: 10px 12px 0;
+}
+.spruce-tools button {
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  justify-content: center;
+  color: var(--ink-secondary);
+}
+.spruce-tools button.spruce-model-action {
+  width: auto;
+  max-width: 60%;
+  gap: 5px;
+  padding: 0 6px;
+  font-size: 12px;
+}
+.spruce-tools button.spruce-send,
+.spruce-tools button.spruce-send:hover:not(:disabled) {
+  border-radius: 50%;
+  background: var(--action-bg);
+  color: var(--action-fg);
+}
+.spruce-tools button.spruce-send:disabled {
+  opacity: 0.25;
+}
+.spruce-react button,
+.spruce-emoji-grid button {
+  padding: 0;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+.spruce-react button[aria-pressed="true"] {
+  width: auto;
+  height: 22px;
+  border-radius: 12px;
+  padding: 0 6px;
+  font-size: 12px;
+  gap: 3px;
+  border: 1px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent-ink);
+}
+.spruce-react button span {
+  font-size: 11px;
+  font-weight: 600;
+}
+.spruce-emoji-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  max-height: 42vh;
+  overflow: auto;
+  padding: 3px;
+}
+.spruce-emoji-grid button {
+  width: 100%;
+  height: 40px;
+  font-size: 22px;
+}
+.spruce-emoji-grid button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+@media (hover: none), (pointer: coarse) {
+  .spruce-react button,
+  .spruce-emoji-grid button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .spruce-emoji-grid {
+    grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  }
+}
+
+/* The same SVG characters also appear outside Spruce. Keep their gestures local. */
+.spruce-cast,
+.spruce-cast > span,
+.spruce-welcome > span,
+.spruce-history,
+.spruce-latest {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.spruce-cast > span + span {
+  margin-left: -5px;
+}
+.spruce-cast .speaking {
+  z-index: 1;
+  transform: translateY(-2px) scale(1.14);
+}
+.spruce-welcome > span {
+  position: relative;
+  padding-bottom: 7px;
+}
+.spruce-welcome > span::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 18%;
+  width: 64%;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink-muted);
+  opacity: 0.2;
+  filter: blur(1px);
+}
+.spruce-dots {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+  padding: 4px;
+  color: var(--accent-ink);
+}
+.spruce-dots i {
+  background: currentColor;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+}
+.spruce-typing .spruce-dots {
+  background: var(--bg-subtle-hover);
+  border-radius: 12px;
+  padding: 10px;
+}
+.spruce
+  article:not(:hover):not(:focus-within)
+  .spruce-history
+  .expert-char-svg
+  * {
+  animation: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .spruce-welcome > span,
+  .spruce-latest,
+  .spruce-typing,
+  .spruce-cast {
+    transform-origin: center bottom;
+    animation: spruce-hello 0.58s ease-out backwards;
+  }
+  .spruce-latest,
+  .spruce-typing {
+    animation-duration: 0.36s;
+  }
+  .spruce-welcome .expert-char-body,
+  .spruce-cast .expert-char-svg:not(.expert-char-working) .expert-char-body {
+    animation: spruce-drift calc(var(--ec-breathe-dur) + 1s) ease-in-out
+      var(--ec-delay) infinite;
+  }
+  .spruce-welcome > span::after {
+    animation: spruce-shadow 3.6s ease-in-out infinite;
+  }
+  .spruce-welcome .expert-char-eyes,
+  .spruce-cast .expert-char-eyes {
+    animation:
+      expert-char-blink var(--ec-blink-dur) ease-in-out var(--ec-delay) infinite,
+      spruce-look 6.5s ease-in-out var(--ec-delay) infinite;
+  }
+  .spruce .expert-char-aerial {
+    transform-origin: 16px 8px;
+    animation: spruce-aerial 3.4s ease-in-out var(--ec-delay) infinite;
+  }
+  .spruce .expert-char-working .expert-char-aerial {
+    animation-duration: 0.9s;
+  }
+  .spruce .expert-char-working .expert-char-body {
+    animation: spruce-type 1.25s ease-in-out infinite;
+  }
+  .spruce .expert-char-working .expert-char-beacon {
+    animation-duration: 0.7s;
+  }
+  .spruce-welcome > span:hover .expert-char-svg,
+  .spruce button:is(:hover, :focus-visible) .expert-char-svg {
+    animation: spruce-nod 0.54s ease-out;
+  }
+  .spruce-dots i {
+    animation: spruce-tap 1.15s ease-in-out infinite;
+  }
+  .spruce-dots i:nth-child(2) {
+    animation-delay: 0.13s;
+  }
+  .spruce-dots i:nth-child(3) {
+    animation-delay: 0.26s;
+  }
+}
+@keyframes spruce-hello {
+  0% {
+    transform: translateY(5px) scale(0.8, 0.73);
+  }
+  36% {
+    transform: translateY(-6px) rotate(-8deg) scale(1.04);
+  }
+  68% {
+    transform: translateY(1px) rotate(4deg) scale(1.04, 0.95);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes spruce-drift {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  35% {
+    transform: translateY(-2px) rotate(2deg);
+  }
+  58% {
+    transform: translateY(-1.4px) rotate(5deg);
+  }
+  78% {
+    transform: translateY(0.4px) rotate(-1deg);
+  }
+}
+@keyframes spruce-shadow {
+  50% {
+    transform: scaleX(0.72);
+    opacity: 0.11;
+  }
+}
+@keyframes spruce-look {
+  0%,
+  18%,
+  43%,
+  70%,
+  92%,
+  100% {
+    translate: 0 0;
+  }
+  23%,
+  38% {
+    translate: 1px -0.45px;
+  }
+  75%,
+  87% {
+    translate: -0.85px 0.4px;
+  }
+}
+@keyframes spruce-aerial {
+  0%,
+  55%,
+  100% {
+    transform: rotate(0);
+  }
+  65% {
+    transform: rotate(19deg);
+  }
+  76% {
+    transform: rotate(-13deg);
+  }
+  87% {
+    transform: rotate(6deg);
+  }
+}
+@keyframes spruce-type {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  24% {
+    transform: translateY(-2px) rotate(4deg);
+  }
+  45% {
+    transform: translateY(0.5px) scale(1.04, 0.94);
+  }
+  64% {
+    transform: translateY(-1.5px) rotate(3deg);
+  }
+  84% {
+    transform: rotate(-2deg);
+  }
+}
+@keyframes spruce-nod {
+  25% {
+    transform: scale(1.12) rotate(-10deg);
+  }
+  52% {
+    transform: scale(1.07) rotate(8deg);
+  }
+  80% {
+    transform: rotate(-3deg);
+  }
+}
+@keyframes spruce-tap {
+  0%,
+  50%,
+  100% {
+    transform: none;
+    opacity: 0.55;
+  }
+  25% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spruce .expert-char-wrap,
+  .spruce .expert-char-svg,
+  .spruce .expert-char-svg * {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,322 @@
+{
+  "durability": [
+    {
+      "engine": "chromium",
+      "swaps": 0,
+      "before": "Also check whether the invoice shows the discount.",
+      "after": "Also check whether the invoice shows the discount.",
+      "stillSwappable": false,
+      "savedFirst": false,
+      "savedSecond": true
+    },
+    {
+      "engine": "chromium",
+      "swaps": 1,
+      "before": "Check the refund flow on mobile and send me the test results.",
+      "after": "Check the refund flow on mobile and send me the test results.",
+      "stillSwappable": false,
+      "savedFirst": true,
+      "savedSecond": false
+    },
+    {
+      "engine": "webkit",
+      "swaps": 0,
+      "before": "Also check whether the invoice shows the discount.",
+      "after": "Also check whether the invoice shows the discount.",
+      "stillSwappable": false,
+      "savedFirst": false,
+      "savedSecond": true
+    },
+    {
+      "engine": "webkit",
+      "swaps": 1,
+      "before": "Check the refund flow on mobile and send me the test results.",
+      "after": "Check the refund flow on mobile and send me the test results.",
+      "stillSwappable": false,
+      "savedFirst": true,
+      "savedSecond": false
+    }
+  ],
+  "corrections": [
+    {
+      "target": "Add New Project",
+      "query": "ad project",
+      "rank": 1,
+      "hint": null,
+      "correctedRank": null
+    },
+    {
+      "target": "Add New Project",
+      "query": "proejct",
+      "rank": 0,
+      "hint": "project",
+      "correctedRank": 3
+    },
+    {
+      "target": "New thread",
+      "query": "new thred",
+      "rank": 0,
+      "hint": null,
+      "correctedRank": null
+    },
+    {
+      "target": "New thread",
+      "query": "new caht",
+      "rank": 0,
+      "hint": null,
+      "correctedRank": null
+    },
+    {
+      "target": "Quick Rewind & Git Checkpoints",
+      "query": "rewimd",
+      "rank": 0,
+      "hint": "rewind",
+      "correctedRank": 1
+    },
+    {
+      "target": "Quick Rewind & Git Checkpoints",
+      "query": "checkpionts",
+      "rank": 0,
+      "hint": "checkpoints",
+      "correctedRank": 1
+    },
+    {
+      "target": "Show Thread Usage & Cost",
+      "query": "usgae",
+      "rank": 0,
+      "hint": "usage",
+      "correctedRank": 2
+    },
+    {
+      "target": "Show Thread Usage & Cost",
+      "query": "cosst",
+      "rank": 0,
+      "hint": "cost",
+      "correctedRank": 1
+    },
+    {
+      "target": "Export Thread as Markdown",
+      "query": "expotr",
+      "rank": 0,
+      "hint": "export",
+      "correctedRank": 1
+    },
+    {
+      "target": "Export Thread as Markdown",
+      "query": "markdwon",
+      "rank": 0,
+      "hint": "markdown",
+      "correctedRank": 1
+    },
+    {
+      "target": "New Isolated Worktree Thread",
+      "query": "worktre",
+      "rank": 1,
+      "hint": null,
+      "correctedRank": null
+    },
+    {
+      "target": "New Isolated Worktree Thread",
+      "query": "isolted",
+      "rank": 0,
+      "hint": "isolated",
+      "correctedRank": 1
+    },
+    {
+      "target": "View or Edit Project Handoff (.bldy/HANDOFF.md)",
+      "query": "handof",
+      "rank": 1,
+      "hint": null,
+      "correctedRank": null
+    },
+    {
+      "target": "View or Edit Project Handoff (.bldy/HANDOFF.md)",
+      "query": "hndoff",
+      "rank": 0,
+      "hint": "handoff",
+      "correctedRank": 1
+    },
+    {
+      "target": "Search Archive",
+      "query": "arhcive",
+      "rank": 0,
+      "hint": "archive",
+      "correctedRank": 1
+    },
+    {
+      "target": "Search Archive",
+      "query": "archve",
+      "rank": 0,
+      "hint": "archive",
+      "correctedRank": 1
+    },
+    {
+      "target": "Switch Model & Reasoning Effort",
+      "query": "modle",
+      "rank": 0,
+      "hint": "model",
+      "correctedRank": 1
+    },
+    {
+      "target": "Switch Model & Reasoning Effort",
+      "query": "reasoinng",
+      "rank": 0,
+      "hint": "reasoning",
+      "correctedRank": 1
+    },
+    {
+      "target": "Find in Current Thread",
+      "query": "serach messages",
+      "rank": 0,
+      "hint": null,
+      "correctedRank": null
+    },
+    {
+      "target": "Find in Current Thread",
+      "query": "fnid",
+      "rank": 0,
+      "hint": null,
+      "correctedRank": null
+    },
+    {
+      "target": "New Scheduled Automation",
+      "query": "schedul",
+      "rank": 1,
+      "hint": null,
+      "correctedRank": null
+    },
+    {
+      "target": "New Scheduled Automation",
+      "query": "automaiton",
+      "rank": 0,
+      "hint": "automation",
+      "correctedRank": 2
+    },
+    {
+      "target": "Toggle Local Terminal",
+      "query": "termial",
+      "rank": 0,
+      "hint": "terminal",
+      "correctedRank": 1
+    },
+    {
+      "target": "Toggle Local Terminal",
+      "query": "termainl",
+      "rank": 0,
+      "hint": null,
+      "correctedRank": null
+    },
+    {
+      "target": "Keyboard Shortcuts",
+      "query": "shorcuts",
+      "rank": 0,
+      "hint": "shortcuts",
+      "correctedRank": 1
+    },
+    {
+      "target": "Keyboard Shortcuts",
+      "query": "keybaord",
+      "rank": 0,
+      "hint": "keyboard",
+      "correctedRank": 1
+    },
+    {
+      "target": "Switch Light / Dark Mode",
+      "query": "theem",
+      "rank": 0,
+      "hint": null,
+      "correctedRank": null
+    },
+    {
+      "target": "Switch Light / Dark Mode",
+      "query": "drak mode",
+      "rank": 0,
+      "hint": null,
+      "correctedRank": null
+    },
+    {
+      "target": "Settings & Providers",
+      "query": "settigns",
+      "rank": 0,
+      "hint": "settings",
+      "correctedRank": 1
+    },
+    {
+      "target": "Settings & Providers",
+      "query": "provders",
+      "rank": 0,
+      "hint": "providers",
+      "correctedRank": 1
+    },
+    {
+      "target": "Project Rules & Memory (AGENTS.md)",
+      "query": "memroy",
+      "rank": 0,
+      "hint": "memory",
+      "correctedRank": 1
+    },
+    {
+      "target": "Project Rules & Memory (AGENTS.md)",
+      "query": "rulse",
+      "rank": 0,
+      "hint": "rules",
+      "correctedRank": 1
+    },
+    {
+      "target": "Manage Expert Squad & Store",
+      "query": "exprts",
+      "rank": 0,
+      "hint": null,
+      "correctedRank": null
+    },
+    {
+      "target": "Manage Expert Squad & Store",
+      "query": "sqaud",
+      "rank": 0,
+      "hint": "squad",
+      "correctedRank": 1
+    },
+    {
+      "target": "Open Team Forum",
+      "query": "forun",
+      "rank": 0,
+      "hint": "forum",
+      "correctedRank": 1
+    },
+    {
+      "target": "Open Team Forum",
+      "query": "fourm",
+      "rank": 0,
+      "hint": "forum",
+      "correctedRank": 1
+    },
+    {
+      "target": "Toggle Right Inspector",
+      "query": "inspecotr",
+      "rank": 0,
+      "hint": "inspector",
+      "correctedRank": 1
+    },
+    {
+      "target": "Toggle Right Inspector",
+      "query": "sideabr",
+      "rank": 0,
+      "hint": null,
+      "correctedRank": null
+    },
+    {
+      "target": "Compact Current Thread",
+      "query": "compcat",
+      "rank": 0,
+      "hint": "compact",
+      "correctedRank": 1
+    },
+    {
+      "target": "Compact Current Thread",
+      "query": "cotnext",
+      "rank": 0,
+      "hint": null,
+      "correctedRank": null
+    }
+  ]
+}

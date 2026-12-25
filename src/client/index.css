@@ -1,0 +1,1060 @@
+@import "tailwindcss";
+@import "./components/modal.css";
+@import "./components/brief.css";
+@import "./components/projectStart.css";
+@source not "../../tests";
+
+/* Dark-first Codex neutral carbon palette (default) */
+:root {
+  color-scheme: dark;
+  --bg-app: #111111;
+  --bg-sidebar: #141414;
+  --bg-canvas: #181818;
+  --bg-surface: #212121;
+  --bg-surface-hover: #2a2a2a;
+  --bg-elevated: #242424;
+  --bg-subtle: rgba(255, 255, 255, 0.042);
+  --bg-subtle-hover: rgba(255, 255, 255, 0.078);
+  --border: rgba(255, 255, 255, 0.075);
+  --border-strong: rgba(255, 255, 255, 0.13);
+  --rim-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-popover: 0 12px 32px -6px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-composer: 0 4px 18px -6px rgba(0, 0, 0, 0.45);
+  --shadow-modal: 0 24px 60px -14px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.09);
+
+  --ink: #f3f3f3;
+  --action-bg: color-mix(in srgb, var(--ink) 24%, var(--bg-surface));
+  --action-fg: var(--ink);
+  --ink-secondary: #b4b4b4;
+  --ink-muted: #969696;
+  --ink-faint: #666666;
+
+  --accent: #0d74db;
+  --accent-hover: #0b64bc;
+  --accent-ink: #64a6e8;
+  --on-accent: #ffffff;
+  --accent-soft: rgba(13, 116, 219, 0.15);
+  --accent-ring: rgba(74, 151, 228, 0.72);
+  --toggle-off-bg: rgba(255, 255, 255, 0.16);
+
+  --danger: #f87171;
+  --danger-solid: #dc2626;
+  --danger-soft: rgba(248, 113, 113, 0.12);
+  --success: #34d399;
+  --success-soft: rgba(52, 211, 153, 0.12);
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.12);
+
+  --code-bg: #141414;
+  --code-header: rgba(255, 255, 255, 0.028);
+  --diff-add-bg: rgba(16, 185, 129, 0.12);
+  --diff-add-ink: #6ee7b7;
+  --diff-del-bg: rgba(248, 113, 113, 0.12);
+  --diff-del-ink: #fca5a5;
+  --canvas-glow: none;
+}
+
+html[data-pale-accent] :is(button, [role="button"], input[type="submit"]) {
+  --accent: var(--action-bg);
+  --accent-hover: color-mix(in srgb, var(--ink) 30%, var(--bg-surface));
+  --on-accent: var(--action-fg);
+}
+
+html.light {
+  color-scheme: light;
+  --bg-app: #f0f0f0;
+  --bg-sidebar: #f5f5f5;
+  --bg-canvas: #ffffff;
+  --bg-surface: #f7f7f7;
+  --bg-surface-hover: #efefef;
+  --bg-elevated: #ffffff;
+  --bg-subtle: rgba(15, 23, 42, 0.04);
+  --bg-subtle-hover: rgba(15, 23, 42, 0.075);
+  --border: rgba(15, 23, 42, 0.085);
+  --border-strong: rgba(15, 23, 42, 0.14);
+  --rim-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --shadow-popover: 0 10px 28px -6px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.08);
+  --shadow-composer: 0 2px 12px -4px rgba(15, 23, 42, 0.08);
+  --shadow-modal: 0 20px 50px -12px rgba(15, 23, 42, 0.2), 0 0 0 1px rgba(15, 23, 42, 0.08);
+
+  --ink: #171717;
+  --action-bg: var(--ink);
+  --action-fg: var(--bg-canvas);
+  --ink-secondary: #525252;
+  --ink-muted: #666666;
+  --ink-faint: #9ca3af;
+
+  --accent: #0169cc;
+  --accent-hover: #0158ab;
+  --accent-ink: #0152a0;
+  --on-accent: #ffffff;
+  --accent-soft: rgba(1, 105, 204, 0.1);
+  --accent-ring: rgba(1, 105, 204, 0.72);
+  --toggle-off-bg: #cbd5e1;
+
+  --danger: #b91c1c;
+  --danger-solid: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.09);
+  --success: #047857;
+  --success-soft: rgba(5, 150, 105, 0.1);
+  --warning: #92400e;
+  --warning-soft: rgba(217, 119, 6, 0.1);
+
+  --code-bg: #f5f5f5;
+  --code-header: rgba(15, 23, 42, 0.03);
+  --diff-add-bg: rgba(5, 150, 105, 0.1);
+  --diff-add-ink: #065f46;
+  --diff-del-bg: rgba(220, 38, 38, 0.09);
+  --diff-del-ink: #991b1b;
+  --canvas-glow: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+}
+
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-app);
+  color: var(--ink);
+  font-size: 14px;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  scrollbar-width: thin;
+  scrollbar-color: rgba(138, 144, 158, 0.28) transparent;
+}
+
+code,
+pre,
+.font-mono {
+  font-family: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    outline: none;
+  }
+}
+
+:focus,
+button:focus,
+a:focus,
+input:focus,
+textarea:focus,
+select:focus,
+[tabindex]:focus {
+  outline: none !important;
+  outline-offset: 0 !important;
+}
+
+/* Keep the ring visible inside scroll containers and on filled controls. */
+:focus-visible,
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid currentColor !important;
+  outline-offset: -2px !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .thread-feed, .pending-turn { animation: chat-arrive 120ms ease-out; }
+  @keyframes chat-arrive {
+    from { opacity: .68; }
+    to { opacity: 1; }
+  }
+  .setup-mark { animation: setup-arrive 260ms cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes setup-arrive {
+    from { opacity: .3; transform: translateY(3px) scale(.93); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+.studio-canvas {
+  background-color: var(--bg-canvas);
+  background-image: var(--canvas-glow);
+}
+
+.thread-titlebar {
+  position: relative;
+  z-index: 1;
+}
+
+.studio-canvas:has(> .thread-feed[data-scrolled]) > .thread-titlebar {
+  box-shadow: 0 14px 46px -10px rgb(0 0 0 / 24%);
+}
+
+.thread-feed {
+  scroll-padding-top: 12px;
+}
+
+.thread-feed[data-scrolled] {
+  mask-image: linear-gradient(to bottom, transparent, black 10px);
+}
+
+.composer-shell {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-composer);
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+/* Text fields use their own border or a bottom accent instead of the inset ring. */
+@media (forced-colors: none) {
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="button"], [type="submit"], [type="reset"], [type="image"]):focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: none !important;
+    outline-width: 0 !important;
+    caret-color: var(--accent-ink);
+    border-color: var(--accent-ink);
+    box-shadow: inset 0 -2px var(--accent-ink);
+  }
+
+  /* Embedded fields already have a focus cue on the surrounding control. */
+  .composer-shell > textarea:focus-visible,
+  .lucide-search + input:focus-visible {
+    box-shadow: none;
+  }
+
+  .lucide-search:has(+ input:focus-visible) {
+    color: var(--accent-ink);
+  }
+}
+
+.composer-shell:focus-within {
+  border-color: color-mix(in srgb, var(--ink) 22%, var(--border-strong));
+  box-shadow: var(--shadow-composer);
+}
+
+html.light .composer-shell:focus-within {
+  border-color: color-mix(in srgb, var(--ink) 24%, var(--border-strong));
+  box-shadow: var(--shadow-composer);
+}
+
+/* Global UI corner radius scales (Tailwind v4 radius tokens) */
+html[data-theme-radius="compact"] {
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.375rem;
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.625rem;
+  --radius-3xl: 0.75rem;
+}
+
+html[data-theme-radius="soft"] {
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.75rem;
+}
+
+.studio-popover {
+  background-color: var(--bg-elevated);
+  box-shadow: var(--shadow-popover);
+  backdrop-filter: blur(14px);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Sidebar rows: full-width titles with opaque hover action overlay */
+.sidebar-thread-row {
+  --row-bg: var(--bg-sidebar);
+}
+
+.sidebar-thread-row:hover,
+.sidebar-thread-row:has(.sidebar-row-actions:focus-within) {
+  --row-bg: var(--bg-surface);
+  --row-bg: color-mix(in srgb, var(--ink) 6%, var(--bg-sidebar));
+  background-color: var(--row-bg);
+}
+
+.sidebar-thread-row[data-selected="true"] {
+  --row-bg: var(--bg-surface-hover);
+  --row-bg: color-mix(in srgb, var(--ink) 9%, var(--bg-sidebar));
+  background-color: var(--row-bg);
+}
+
+.popover-action-row {
+  --row-bg: var(--bg-elevated);
+}
+
+.popover-action-row:hover,
+.popover-action-row:has(.sidebar-row-actions:focus-within),
+.popover-action-row[data-highlighted="true"] {
+  --row-bg: var(--bg-surface-hover);
+  --row-bg: color-mix(in srgb, var(--ink) 7%, var(--bg-elevated));
+  background-color: var(--row-bg);
+}
+
+.sidebar-row-actions {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--row-bg) 22px,
+    var(--row-bg) 100%
+  );
+}
+
+/* Native macOS SpruceFable.app integrated traffic lights inside the sidebar top bar */
+html.mac-app .mac-sidebar-header {
+  padding-left: var(--mac-traffic-inset, 84px);
+  padding-right: 10px;
+}
+
+html.mac-app .mac-sidebar-brand {
+  display: none;
+}
+
+html.mac-app .mac-collapsed-header {
+  padding-left: var(--mac-traffic-inset, 84px);
+}
+
+html.mac-app .mac-collapsed-expand {
+  left: var(--mac-traffic-inset, 84px);
+}
+
+/* Collapse traffic-light inset and restore brand mark when SpruceFable.app enters macOS Full Screen */
+html.mac-app.mac-fullscreen .mac-sidebar-header {
+  padding-left: 12px;
+}
+
+html.mac-app.mac-fullscreen .mac-sidebar-brand {
+  display: flex;
+}
+
+html.mac-app.mac-fullscreen .mac-collapsed-header {
+  padding-left: 16px;
+}
+
+html.mac-app.mac-fullscreen .mac-collapsed-expand {
+  left: 16px;
+}
+
+/* Native desktop slim scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb, rgba(138, 144, 158, 0.26));
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover, rgba(138, 144, 158, 0.44));
+}
+
+/* Living Expert Character Animations */
+@keyframes expert-char-breathe {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-1px);
+  }
+}
+
+@keyframes expert-char-bob {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-2.2px) scale(1.04);
+  }
+}
+
+@keyframes expert-char-blink {
+  0%,
+  90%,
+  96%,
+  100% {
+    transform: scaleY(1);
+  }
+  93% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes expert-eye-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.48;
+    transform: scale(0.92);
+  }
+}
+
+@keyframes expert-beacon {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.16);
+  }
+}
+
+@keyframes expert-star-twinkle {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.14) rotate(14deg);
+    opacity: 0.82;
+  }
+}
+
+@keyframes expert-scan {
+  0%,
+  100% {
+    transform: translateX(0px);
+  }
+  30% {
+    transform: translateX(-0.9px);
+  }
+  70% {
+    transform: translateX(0.9px);
+  }
+}
+
+@keyframes expert-wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-6deg);
+  }
+  75% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes expert-sway {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes expert-orbit {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(5deg) scale(1.03);
+  }
+}
+
+@keyframes expert-led-chase {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  35% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes expert-float-star {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: translateY(-1.2px) scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes expert-hover-pop {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  45% {
+    transform: scale(1.12) rotate(-4deg);
+  }
+  75% {
+    transform: scale(1.06) rotate(2deg);
+  }
+  100% {
+    transform: scale(1.07) rotate(0deg);
+  }
+}
+
+.expert-char-svg {
+  overflow: visible;
+}
+
+.expert-char-body {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: expert-char-breathe var(--ec-breathe-dur, 3.6s) ease-in-out var(--ec-delay, 0s) infinite;
+}
+
+.expert-char-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: expert-char-blink var(--ec-blink-dur, 5.4s) ease-in-out var(--ec-delay, 0s) infinite;
+}
+
+.expert-char-beacon {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: expert-beacon 2.4s ease-in-out var(--ec-delay, 0s) infinite;
+}
+
+.expert-char-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: expert-star-twinkle 3s ease-in-out var(--ec-delay, 0s) infinite;
+}
+
+.expert-char-float-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: expert-float-star 2.6s ease-in-out var(--ec-delay, 0s) infinite;
+}
+
+.expert-char-scan {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: expert-scan 4.2s ease-in-out var(--ec-delay, 0s) infinite;
+}
+
+.expert-char-wiggle {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: expert-wiggle 3.4s ease-in-out var(--ec-delay, 0s) infinite;
+}
+
+.expert-char-sway {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: expert-sway 3.2s ease-in-out var(--ec-delay, 0s) infinite;
+}
+
+.expert-char-orbit {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: expert-orbit 4.4s ease-in-out var(--ec-delay, 0s) infinite;
+}
+
+.expert-char-led-1 {
+  animation: expert-led-chase 1.8s ease-in-out 0s infinite;
+}
+
+.expert-char-led-2 {
+  animation: expert-led-chase 1.8s ease-in-out 0.35s infinite;
+}
+
+.expert-char-led-3 {
+  animation: expert-led-chase 1.8s ease-in-out 0.7s infinite;
+}
+
+/* Expressive hover pop on standalone or parent-group hover */
+.expert-char-wrap:hover .expert-char-svg,
+.group:hover .expert-char-svg {
+  animation: expert-hover-pop 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Active working / debating state */
+.expert-char-working .expert-char-body {
+  animation: expert-char-bob 1.15s ease-in-out var(--ec-delay, 0s) infinite;
+}
+
+.expert-char-working .expert-char-eyes {
+  animation: expert-eye-pulse 1.05s ease-in-out infinite;
+}
+
+.expert-char-working-frame {
+  box-shadow: 0 0 0 1px var(--accent-ring), 0 0 12px var(--accent-soft);
+}
+
+/* Expert Invocation Stage live mission animations */
+@keyframes expert-card-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes expert-signal-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+@keyframes expert-radar-ping {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+@keyframes expert-dot-wave {
+  0%,
+  80%,
+  100% {
+    opacity: 0.28;
+    transform: scale(0.85);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+.expert-stage-card {
+  animation: expert-card-enter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.expert-signal-beam {
+  animation: expert-signal-sweep 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.expert-radar-ring {
+  animation: expert-radar-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.expert-dot-1 {
+  animation: expert-dot-wave 1.3s ease-in-out 0s infinite;
+}
+
+.expert-dot-2 {
+  animation: expert-dot-wave 1.3s ease-in-out 0.18s infinite;
+}
+
+.expert-dot-3 {
+  animation: expert-dot-wave 1.3s ease-in-out 0.36s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  /* Keep active loading spinners gently visible as a functional progress cue */
+  .animate-spin {
+    animation-duration: 2.4s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
+
+@media (forced-colors: active) {
+  button,
+  input,
+  textarea,
+  select,
+  .composer-shell,
+  .studio-modal,
+  .studio-popover {
+    border: 1px solid CanvasText !important;
+  }
+
+  [role="option"][data-active="true"],
+  [role="option"][aria-selected="true"] {
+    outline: 2px solid Highlight !important;
+    outline-offset: -2px;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid Highlight !important;
+    outline-offset: 2px;
+  }
+}
+
+@keyframes qaRecSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(320%);
+  }
+}
+
+.qa-rec-sweep {
+  animation: qaRecSweep 1.85s ease-in-out infinite;
+}
+
+/* Full tactile stepped slider animations (Reasoning & Expert Team) */
+@keyframes sfSliderSweep {
+  0% {
+    transform: translateX(-110%) skewX(-20deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+@keyframes sfSliderEdgeFlare {
+  0% {
+    transform: translate(-50%, -50%) scale(0.45);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.35);
+    opacity: 0;
+  }
+}
+
+@keyframes sfSliderSpark {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.98;
+  }
+  100% {
+    transform: translate(var(--sf-dx, 14px), var(--sf-dy, -8px)) scale(0.15);
+    opacity: 0;
+  }
+}
+
+@keyframes sfSliderMaxPop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.016, 1.055);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes sfSliderLabelPop {
+  0% {
+    transform: translateY(3px) scale(0.95);
+    opacity: 0.45;
+  }
+  55% {
+    transform: translateY(-1px) scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes sfSliderDragSheen {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.sf-slider-sweep {
+  animation: sfSliderSweep 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.sf-slider-edge-flare {
+  animation: sfSliderEdgeFlare 360ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.sf-slider-spark {
+  animation: sfSliderSpark 430ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.sf-slider-max-pop {
+  animation: sfSliderMaxPop 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sf-slider-label-pop {
+  animation: sfSliderLabelPop 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sf-slider-drag-sheen {
+  background-size: 200% 100%;
+  animation: sfSliderDragSheen 1.15s linear infinite;
+}
+
+/* Interactive live execution checklist animations (2x2 matrix spinner + status shimmer) */
+@keyframes sfMatrixDot {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: scale(0.84);
+  }
+  28% {
+    opacity: 1;
+    transform: scale(1.16);
+  }
+  58% {
+    opacity: 0.42;
+    transform: scale(0.92);
+  }
+}
+
+.sf-matrix-dot-1 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sfMatrixDot 1.12s ease-in-out 0ms infinite;
+}
+
+.sf-matrix-dot-2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sfMatrixDot 1.12s ease-in-out 280ms infinite;
+}
+
+.sf-matrix-dot-3 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sfMatrixDot 1.12s ease-in-out 560ms infinite;
+}
+
+.sf-matrix-dot-4 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sfMatrixDot 1.12s ease-in-out 840ms infinite;
+}
+
+@keyframes sfProgressGlint {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+.sf-progress-glint {
+  animation: sfProgressGlint 1.9s ease-in-out infinite;
+}
+
+.sidebar-layout {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--bg-subtle);
+  border-radius: 9px;
+}
+.sidebar-layout button, .project-tree-button {
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 550;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+.sidebar-layout button {
+  justify-content: center;
+  padding: 0 10px;
+  font-size: 12px;
+}
+.sidebar-layout button:hover, .project-tree-button:hover {
+  color: var(--ink);
+  background: var(--bg-subtle-hover);
+}
+.sidebar-layout button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--bg-elevated);
+  box-shadow: 0 0 0 1px var(--border), 0 1px 3px var(--border);
+}
+.project-tree-label[aria-current="true"] {color:var(--accent-ink)}
+.sidebar-layout button:focus-visible, .project-tree-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* Size comparison tiles against the chat column, even with sidebars open. */
+.comparison-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(192px, 46%), 1fr));
+}
+.comparison-grid > * {
+  min-width: 0;
+}
+.comparison-grid > * > button:first-child {
+  max-height: 320px;
+}
+
+/* Keep the artwork clickable through the caption except at the controls. */
+.image-preview [data-image-caption] {
+  padding: 18px 6px 5px 10px;
+  background: linear-gradient(transparent, rgb(0 0 0 / 74%) 42%, rgb(0 0 0 / 84%));
+}
+.image-preview [data-image-caption] :is(button, a) {
+  pointer-events: auto;
+  color: white;
+}
+@media (hover: hover) and (pointer: fine) {
+  .image-preview:not(:hover):not(:has(:focus-visible)) [data-image-caption] {
+    opacity: 0;
+  }
+  .image-preview:not(:hover):not(:has(:focus-visible)) [data-image-caption] :is(button, a) {
+    pointer-events: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .image-preview [data-image-caption] {
+    transition: opacity 140ms ease;
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .image-preview [data-image-caption] :is(button, a) {
+    width: 44px;
+    height: 44px;
+  }
+  .comparison-grid [data-image-caption] {
+    flex-direction: column;
+    gap: 0;
+    padding: 22px 4px 0;
+    background: linear-gradient(transparent, rgb(0 0 0 / 75%) 26%, rgb(0 0 0 / 84%));
+  }
+  .comparison-grid [data-image-caption] > :first-child {
+    max-width: 100%;
+  }
+}
+
+/* Keep the slide inside the queue so it never covers the input. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes composer-queue-enter {
+    from { transform: translateY(100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .composer-queue {
+    animation: composer-queue-enter 220ms cubic-bezier(.2,.8,.2,1);
+  }
+  .composer-queue-row + .composer-queue-row {
+    animation: composer-queue-enter 180ms cubic-bezier(.2,.8,.2,1);
+  }
+}
+
+.talk-live {
+  padding: 10px 14px 7px;
+  color: var(--ink);
+  animation: chat-arrive 160ms ease-out;
+}
+.talk-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-ink);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-ink) 14%, transparent);
+}
+.talk-wave {
+  display: grid;
+  grid-template-columns: repeat(48, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  flex: 1;
+  height: 30px;
+  mask-image: linear-gradient(90deg, transparent, black 15%, black 98%);
+}
+.talk-wave i {
+  width: min(62%, 4px);
+  height: 100%;
+  border-radius: 5px;
+  background: var(--accent-ink);
+  background: color-mix(in srgb, var(--accent-ink), #a78bfa 32%);
+  transform: scaleY(.09);
+  transition: transform 65ms linear;
+}
+.talk-wave[data-live="false"] i { animation: talk-wave 1.1s ease-in-out infinite; }
+@keyframes talk-wave {
+  0%, 100% { transform: scaleY(.1); opacity: .45; }
+  50% { transform: scaleY(.6); opacity: 1; }
+}
+.talk-send, .talk-end {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 140ms, transform 140ms;
+}
+.talk-send { background: var(--accent); color: var(--on-accent); }
+.talk-end { background: var(--bg-subtle-hover); color: var(--ink-secondary); }
+.talk-end:hover { background: var(--danger-soft); color: var(--danger); }
+.talk-send:hover { transform: scale(1.06); }
+@media (prefers-reduced-motion: reduce) {
+  .talk-live, .talk-wave[data-live] i, .talk-send, .talk-end { animation: none; transition: none; }
+  .talk-send:hover { transform: none; }
+}

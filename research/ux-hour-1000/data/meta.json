@@ -1,0 +1,31 @@
+{
+  "mode": "hour",
+  "count": 1000,
+  "scheduledMs": 3600000,
+  "node": "v26.7.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "revision": "87506f1cfee2c0a9ff36be34cab628a57bc53f8e",
+  "engines": {
+    "chromium": "159.0.8154.6",
+    "webkit": "27.2"
+  },
+  "asset": [
+    {
+      "name": "XSchedule-DHVrUj5G.js",
+      "sha256": "360a9d38afb7a76de0036424ef2cafe68f744466f01c75ee680765b386b7084b"
+    },
+    {
+      "name": "index-BPflAGQg.js",
+      "sha256": "927b019e02d1d3074b278ba1de7b6da7e16f124be1d4e17395424d7671644852"
+    }
+  ],
+  "start": "2026-12-24T17:22:42.045Z",
+  "deadline": "2026-12-24T18:22:42.045Z",
+  "end": "2026-12-24T18:22:42.058Z",
+  "elapsedMs": 3600005,
+  "peak": 2,
+  "completed": 1000,
+  "failed": 0,
+  "problems": 0
+}

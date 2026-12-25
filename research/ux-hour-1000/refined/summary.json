@@ -1,0 +1,851 @@
+{
+  "n": 1000,
+  "engines": {
+    "chromium": "159.0.8154.6",
+    "webkit": "27.2"
+  },
+  "start": "2026-12-24T20:28:25.278Z",
+  "end": "2026-12-24T21:28:25.294Z",
+  "elapsedMs": 3600002,
+  "heartbeats": 61,
+  "integrity": [],
+  "withinSession": 1000,
+  "failures": [],
+  "workflows": {
+    "setup": {
+      "n": 100,
+      "pass": 100,
+      "frameGap": {
+        "n": 100,
+        "median": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "action": {
+        "n": 0,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    "followup": {
+      "n": 100,
+      "pass": 100,
+      "frameGap": {
+        "n": 100,
+        "median": 18,
+        "p95": 33,
+        "max": 50
+      },
+      "action": {
+        "n": 100,
+        "median": 183,
+        "p95": 197,
+        "max": 200
+      }
+    },
+    "restore": {
+      "n": 100,
+      "pass": 100,
+      "frameGap": {
+        "n": 100,
+        "median": 0,
+        "p95": 0,
+        "max": 17
+      },
+      "action": {
+        "n": 0,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    "history": {
+      "n": 100,
+      "pass": 100,
+      "frameGap": {
+        "n": 100,
+        "median": 20,
+        "p95": 37,
+        "max": 39
+      },
+      "action": {
+        "n": 100,
+        "median": 188,
+        "p95": 267,
+        "max": 269
+      }
+    },
+    "retry": {
+      "n": 100,
+      "pass": 100,
+      "frameGap": {
+        "n": 100,
+        "median": 18,
+        "p95": 26,
+        "max": 33
+      },
+      "action": {
+        "n": 100,
+        "median": 839,
+        "p95": 850,
+        "max": 860
+      }
+    },
+    "find": {
+      "n": 100,
+      "pass": 100,
+      "frameGap": {
+        "n": 100,
+        "median": 17,
+        "p95": 33,
+        "max": 35
+      },
+      "action": {
+        "n": 100,
+        "median": 128,
+        "p95": 301,
+        "max": 305
+      }
+    },
+    "draft": {
+      "n": 100,
+      "pass": 100,
+      "frameGap": {
+        "n": 100,
+        "median": 17,
+        "p95": 35,
+        "max": 41
+      },
+      "action": {
+        "n": 100,
+        "median": 178,
+        "p95": 941,
+        "max": 955
+      }
+    },
+    "attachment": {
+      "n": 100,
+      "pass": 100,
+      "frameGap": {
+        "n": 100,
+        "median": 19,
+        "p95": 33,
+        "max": 50
+      },
+      "action": {
+        "n": 100,
+        "median": 242,
+        "p95": 259,
+        "max": 269
+      }
+    },
+    "switch": {
+      "n": 100,
+      "pass": 100,
+      "frameGap": {
+        "n": 100,
+        "median": 25,
+        "p95": 39,
+        "max": 42
+      },
+      "action": {
+        "n": 100,
+        "median": 426,
+        "p95": 718,
+        "max": 725
+      }
+    },
+    "rejection": {
+      "n": 100,
+      "pass": 100,
+      "frameGap": {
+        "n": 100,
+        "median": 19,
+        "p95": 33,
+        "max": 50
+      },
+      "action": {
+        "n": 100,
+        "median": 134,
+        "p95": 155,
+        "max": 170
+      }
+    }
+  },
+  "ready": {
+    "0": {
+      "n": 400,
+      "median": 105,
+      "p95": 117,
+      "max": 145
+    },
+    "120": {
+      "n": 400,
+      "median": 438,
+      "p95": 457,
+      "max": 462
+    }
+  },
+  "readyBySize": {
+    "12": {
+      "n": 78,
+      "median": 99,
+      "p95": 116,
+      "max": 117
+    },
+    "120": {
+      "n": 117,
+      "median": 105,
+      "p95": 115,
+      "max": 129
+    },
+    "1000": {
+      "n": 205,
+      "median": 106,
+      "p95": 119,
+      "max": 145
+    }
+  },
+  "paged": 1000,
+  "scrollShift": {
+    "n": 100,
+    "median": 0.3,
+    "p95": 0.9,
+    "max": 0.9
+  },
+  "setup": {
+    "focus": 100,
+    "choices": 100,
+    "reduced": 25,
+    "motion": 75,
+    "time": {
+      "n": 100,
+      "median": 157,
+      "p95": 290,
+      "max": 292
+    }
+  },
+  "retryBeforeOptional": 100,
+  "retryTime": {
+    "n": 100,
+    "median": 850,
+    "p95": 890,
+    "max": 1086
+  },
+  "ordinaryDraft": 100,
+  "firstTab": {
+    "chromium": {
+      "Skip to composer": 50
+    },
+    "webkit": {
+      "Skip to composer": 50
+    }
+  },
+  "duplicateCheck": 100,
+  "feedback": {
+    "n": 200,
+    "median": 12,
+    "p95": 16,
+    "max": 20
+  },
+  "survivedRejection": 100,
+  "bothSurvivedReload": 100,
+  "onlyActiveSurvived": 0,
+  "missingAttachment": 100,
+  "followup": 100,
+  "findBySize": {
+    "12": {
+      "n": 25,
+      "match": {
+        "n": 25,
+        "median": 33,
+        "p95": 69,
+        "max": 72
+      },
+      "visible": {
+        "n": 25,
+        "median": 35,
+        "p95": 74,
+        "max": 75
+      },
+      "frameGap": {
+        "n": 25,
+        "median": 17,
+        "p95": 21,
+        "max": 21
+      },
+      "nodesAtOpen": {
+        "n": 25,
+        "median": 591,
+        "p95": 591,
+        "max": 591
+      },
+      "nodesAfterClose": {
+        "n": 25,
+        "median": 591,
+        "p95": 591,
+        "max": 591
+      },
+      "rowsRetained": 25,
+      "smooth": 0
+    },
+    "120": {
+      "n": 25,
+      "match": {
+        "n": 25,
+        "median": 143,
+        "p95": 245,
+        "max": 248
+      },
+      "visible": {
+        "n": 25,
+        "median": 145,
+        "p95": 247,
+        "max": 250
+      },
+      "frameGap": {
+        "n": 25,
+        "median": 19,
+        "p95": 33,
+        "max": 33
+      },
+      "nodesAtOpen": {
+        "n": 25,
+        "median": 1769,
+        "p95": 1769,
+        "max": 1769
+      },
+      "nodesAfterClose": {
+        "n": 25,
+        "median": 1769,
+        "p95": 1769,
+        "max": 1769
+      },
+      "rowsRetained": 0,
+      "smooth": 0
+    },
+    "1000": {
+      "n": 50,
+      "match": {
+        "n": 50,
+        "median": 193,
+        "p95": 249,
+        "max": 255
+      },
+      "visible": {
+        "n": 50,
+        "median": 195,
+        "p95": 253,
+        "max": 257
+      },
+      "frameGap": {
+        "n": 50,
+        "median": 21,
+        "p95": 34,
+        "max": 35
+      },
+      "nodesAtOpen": {
+        "n": 50,
+        "median": 1769,
+        "p95": 1769,
+        "max": 1769
+      },
+      "nodesAfterClose": {
+        "n": 50,
+        "median": 1769,
+        "p95": 1769,
+        "max": 1769
+      },
+      "rowsRetained": 0,
+      "smooth": 0
+    }
+  },
+  "longByEngine": {
+    "chromium": {
+      "n": 23,
+      "match": {
+        "n": 23,
+        "median": 141,
+        "p95": 240,
+        "max": 241
+      },
+      "visible": {
+        "n": 23,
+        "median": 143,
+        "p95": 242,
+        "max": 244
+      },
+      "frameGap": {
+        "n": 23,
+        "median": 17,
+        "p95": 17,
+        "max": 33
+      },
+      "nodesAtOpen": {
+        "n": 23,
+        "median": 1769,
+        "p95": 1769,
+        "max": 1769
+      },
+      "nodesAfterClose": {
+        "n": 23,
+        "median": 1769,
+        "p95": 1769,
+        "max": 1769
+      },
+      "rowsRetained": 0,
+      "smooth": 0
+    },
+    "webkit": {
+      "n": 27,
+      "match": {
+        "n": 27,
+        "median": 201,
+        "p95": 250,
+        "max": 255
+      },
+      "visible": {
+        "n": 27,
+        "median": 204,
+        "p95": 253,
+        "max": 257
+      },
+      "frameGap": {
+        "n": 27,
+        "median": 28,
+        "p95": 34,
+        "max": 35
+      },
+      "nodesAtOpen": {
+        "n": 27,
+        "median": 1769,
+        "p95": 1769,
+        "max": 1769
+      },
+      "nodesAfterClose": {
+        "n": 27,
+        "median": 1769,
+        "p95": 1769,
+        "max": 1769
+      },
+      "rowsRetained": 0,
+      "smooth": 0
+    }
+  },
+  "reducedSearch": {
+    "n": 25,
+    "match": {
+      "n": 25,
+      "median": 69,
+      "p95": 245,
+      "max": 249
+    },
+    "visible": {
+      "n": 25,
+      "median": 74,
+      "p95": 247,
+      "max": 251
+    },
+    "frameGap": {
+      "n": 25,
+      "median": 17,
+      "p95": 33,
+      "max": 35
+    },
+    "nodesAtOpen": {
+      "n": 25,
+      "median": 1769,
+      "p95": 1769,
+      "max": 1769
+    },
+    "nodesAfterClose": {
+      "n": 25,
+      "median": 1769,
+      "p95": 1769,
+      "max": 1769
+    },
+    "rowsRetained": 7,
+    "smooth": 0
+  },
+  "searchWithShortcut": 40,
+  "palette": {
+    "n": 1000,
+    "measured": 1000,
+    "first": 1000,
+    "top5": 1000,
+    "any": 1000,
+    "empty": 0,
+    "other": 0,
+    "retry": 0,
+    "exact": 1000
+  },
+  "paletteOpen": {
+    "n": 1000,
+    "median": 40,
+    "p95": 52,
+    "max": 62
+  },
+  "focusBack": 1000,
+  "byStyle": {
+    "everyday": {
+      "n": 200,
+      "measured": 200,
+      "first": 200,
+      "top5": 200,
+      "any": 200,
+      "empty": 0,
+      "other": 0,
+      "retry": 0,
+      "exact": 200
+    },
+    "typo": {
+      "n": 200,
+      "measured": 200,
+      "first": 200,
+      "top5": 200,
+      "any": 200,
+      "empty": 0,
+      "other": 0,
+      "retry": 0,
+      "exact": 200
+    },
+    "outcome": {
+      "n": 200,
+      "measured": 200,
+      "first": 200,
+      "top5": 200,
+      "any": 200,
+      "empty": 0,
+      "other": 0,
+      "retry": 0,
+      "exact": 200
+    },
+    "keyword": {
+      "n": 200,
+      "measured": 200,
+      "first": 200,
+      "top5": 200,
+      "any": 200,
+      "empty": 0,
+      "other": 0,
+      "retry": 0,
+      "exact": 200
+    },
+    "label": {
+      "n": 200,
+      "measured": 200,
+      "first": 200,
+      "top5": 200,
+      "any": 200,
+      "empty": 0,
+      "other": 0,
+      "retry": 0,
+      "exact": 200
+    }
+  },
+  "byJobType": {
+    "other": {
+      "n": 300,
+      "measured": 300,
+      "first": 300,
+      "top5": 300,
+      "any": 300,
+      "empty": 0,
+      "other": 0,
+      "retry": 0,
+      "exact": 300
+    },
+    "developers": {
+      "n": 700,
+      "measured": 700,
+      "first": 700,
+      "top5": 700,
+      "any": 700,
+      "empty": 0,
+      "other": 0,
+      "retry": 0,
+      "exact": 700
+    }
+  },
+  "byLevel": {
+    "Beginner": {
+      "n": 200,
+      "measured": 200,
+      "first": 200,
+      "top5": 200,
+      "any": 200,
+      "empty": 0,
+      "other": 0,
+      "retry": 0,
+      "exact": 200
+    },
+    "Advanced": {
+      "n": 200,
+      "measured": 200,
+      "first": 200,
+      "top5": 200,
+      "any": 200,
+      "empty": 0,
+      "other": 0,
+      "retry": 0,
+      "exact": 200
+    },
+    "Expert": {
+      "n": 200,
+      "measured": 200,
+      "first": 200,
+      "top5": 200,
+      "any": 200,
+      "empty": 0,
+      "other": 0,
+      "retry": 0,
+      "exact": 200
+    },
+    "Newcomer": {
+      "n": 200,
+      "measured": 200,
+      "first": 200,
+      "top5": 200,
+      "any": 200,
+      "empty": 0,
+      "other": 0,
+      "retry": 0,
+      "exact": 200
+    },
+    "Practitioner": {
+      "n": 200,
+      "measured": 200,
+      "first": 200,
+      "top5": 200,
+      "any": 200,
+      "empty": 0,
+      "other": 0,
+      "retry": 0,
+      "exact": 200
+    }
+  },
+  "byGoal": {
+    "Toggle Local Terminal": {
+      "n": 50,
+      "measured": 50,
+      "first": 50,
+      "top5": 50,
+      "any": 50,
+      "empty": 0,
+      "other": 0,
+      "retry": 0,
+      "exact": 50
+    },
+    "Project Rules & Memory (AGENTS.md)": {
+      "n": 50,
+      "measured": 50,
+      "first": 50,
+      "top5": 50,
+      "any": 50,
+      "empty": 0,
+      "other": 0,
+      "retry": 0,
+      "exact": 50
+    },
+    "Export Thread as Markdown": {
+      "n": 50,
+      "measured": 50,
+      "first": 50,
+      "top5": 50,
+      "any": 50,
+      "empty": 0,
+      "other": 0,
+      "retry": 0,
+      "exact": 50
+    },
+    "Switch Light / Dark Mode": {
+      "n": 50,
+      "measured": 50,
+      "first": 50,
+      "top5": 50,
+      "any": 50,
+      "empty": 0,
+      "other": 0,
+      "retry": 0,
+      "exact": 50
+    },
+    "Toggle Right Inspector": {
+      "n": 50,
+      "measured": 50,
+      "first": 50,
+      "top5": 50,
+      "any": 50,
+      "empty": 0,
+      "other": 0,
+      "retry": 0,
+      "exact": 50
+    },
+    "Search Archive": {
+      "n": 50,
+      "measured": 50,
+      "first": 50,
+      "top5": 50,
+      "any": 50,
+      "empty": 0,
+      "other": 0,
+      "retry": 0,
+      "exact": 50
+    },
+    "New Isolated Worktree Thread": {
+      "n": 50,
+      "measured": 50,
+      "first": 50,
+      "top5": 50,
+      "any": 50,
+      "empty": 0,
+      "other": 0,
+      "retry": 0,
+      "exact": 50
+    },
+    "Manage Expert Squad & Store": {
+      "n": 50,
+      "measured": 50,
+      "first": 50,
+      "top5": 50,
+      "any": 50,
+      "empty": 0,
+      "other": 0,
+      "retry": 0,
+      "exact": 50
+    },
+    "View or Edit Project Handoff (.bldy/HANDOFF.md)": {
+      "n": 50,
+      "measured": 50,
+      "first": 50,
+      "top5": 50,
+      "any": 50,
+      "empty": 0,
+      "other": 0,
+      "retry": 0,
+      "exact": 50
+    },
+    "Settings & Providers": {
+      "n": 50,
+      "measured": 50,
+      "first": 50,
+      "top5": 50,
+      "any": 50,
+      "empty": 0,
+      "other": 0,
+      "retry": 0,
+      "exact": 50
+    },
+    "Find in Current Thread": {
+      "n": 50,
+      "measured": 50,
+      "first": 50,
+      "top5": 50,
+      "any": 50,
+      "empty": 0,
+      "other": 0,
+      "retry": 0,
+      "exact": 50
+    },
+    "Add New Project": {
+      "n": 50,
+      "measured": 50,
+      "first": 50,
+      "top5": 50,
+      "any": 50,
+      "empty": 0,
+      "other": 0,
+      "retry": 0,
+      "exact": 50
+    },
+    "Compact Current Thread": {
+      "n": 50,
+      "measured": 50,
+      "first": 50,
+      "top5": 50,
+      "any": 50,
+      "empty": 0,
+      "other": 0,
+      "retry": 0,
+      "exact": 50
+    },
+    "New thread": {
+      "n": 50,
+      "measured": 50,
+      "first": 50,
+      "top5": 50,
+      "any": 50,
+      "empty": 0,
+      "other": 0,
+      "retry": 0,
+      "exact": 50
+    },
+    "New Scheduled Automation": {
+      "n": 50,
+      "measured": 50,
+      "first": 50,
+      "top5": 50,
+      "any": 50,
+      "empty": 0,
+      "other": 0,
+      "retry": 0,
+      "exact": 50
+    },
+    "Open Team Forum": {
+      "n": 50,
+      "measured": 50,
+      "first": 50,
+      "top5": 50,
+      "any": 50,
+      "empty": 0,
+      "other": 0,
+      "retry": 0,
+      "exact": 50
+    },
+    "Show Thread Usage & Cost": {
+      "n": 50,
+      "measured": 50,
+      "first": 50,
+      "top5": 50,
+      "any": 50,
+      "empty": 0,
+      "other": 0,
+      "retry": 0,
+      "exact": 50
+    },
+    "Keyboard Shortcuts": {
+      "n": 50,
+      "measured": 50,
+      "first": 50,
+      "top5": 50,
+      "any": 50,
+      "empty": 0,
+      "other": 0,
+      "retry": 0,
+      "exact": 50
+    },
+    "Quick Rewind & Git Checkpoints": {
+      "n": 50,
+      "measured": 50,
+      "first": 50,
+      "top5": 50,
+      "any": 50,
+      "empty": 0,
+      "other": 0,
+      "retry": 0,
+      "exact": 50
+    },
+    "Switch Model & Reasoning Effort": {
+      "n": 50,
+      "measured": 50,
+      "first": 50,
+      "top5": 50,
+      "any": 50,
+      "empty": 0,
+      "other": 0,
+      "retry": 0,
+      "exact": 50
+    }
+  },
+  "mixedRank": []
+}

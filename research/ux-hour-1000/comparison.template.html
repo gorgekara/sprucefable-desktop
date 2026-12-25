@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpruceFable · Before and after</title>
+<style>
+*{box-sizing:border-box} :root{--bg:#fafaf6;--ink:#132924;--txt:#384b46;--gray:#526460;--rule:#d5ddd7;--green:#00634f;--light:#e1f2e9;--blue:#345e95;--before:#929f9c;--red:#953d1d}
+body{margin:auto;max-width:1190px;padding:0 4vw 3rem;background:var(--bg);color:var(--txt);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+header,nav,.flex,fieldset,legend,.tools,.switch{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+header,.flex{justify-content:space-between}header,section{border-bottom:1px solid var(--rule)}header{padding:1.6rem 0}section{padding:3rem 0}
+header b{font-size:1.15rem;letter-spacing:-.03em}header b:before{content:"";display:inline-block;background:var(--green);width:14px;height:14px;border-radius:4px;transform:rotate(45deg);margin:0 .8rem 0 .15rem}
+a{color:var(--green);text-underline-offset:.2em;text-decoration:none;font-weight:550;font-size:.9rem}a:hover{text-decoration:underline}
+p,h1,h2,h3,figure{margin:0}h1,h2,h3,strong,b{color:var(--ink)}h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.045em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(2.6rem,5.2vw,4.75rem);margin:1.35rem 0;max-width:920px}h2{font-size:clamp(2rem,3.7vw,3rem);margin:.7rem 0 1.2rem}h3{font-size:1rem}
+p{max-width:77ch}p+p{margin-top:1rem}.sub{font-size:1.12rem}
+.kicker,th,label,.label{font:600 .74rem/1.45 ui-monospace,monospace;color:var(--green);letter-spacing:.065em;text-transform:uppercase}
+.metrics,.pair,.grid{display:grid;gap:2rem}.metrics{grid-template-columns:repeat(3,1fr);margin:2.6rem 0 1.5rem}.metrics>div{border-top:2px solid var(--green);padding:1.1rem 0 0}
+.value{display:flex;align-items:baseline;gap:.55rem;letter-spacing:-.045em;font:400 clamp(2rem,3.4vw,3rem)/1.3 Georgia,serif;color:var(--green);margin:.2rem 0}
+.value i{font-style:normal;font-size:.72em;color:var(--gray)}.value i:after{content:" →";font-size:.8em}
+.note,small,figcaption,footer{color:var(--gray);font-size:.9rem;line-height:1.55}.note{margin-top:.85rem}
+.pair{grid-template-columns:1.12fr 1fr;margin:1.75rem 0 0;align-items:center}.grid{grid-template-columns:repeat(2,1fr);margin-top:1.8rem;gap:1.4rem}
+.grid h3{font-size:1.08rem;margin:0 0 .35rem}.grid article{padding-top:.8rem;border-top:1px solid var(--rule)}
+aside{border-left:3px solid var(--green);padding:1.4rem 1.45rem;background:#edf4ee}aside h3{margin-bottom:.6rem}
+button,select,input{font:inherit;color:var(--ink);font-size:.92rem;border-radius:.5rem;border:1px solid #9caaa4;background:white;min-height:42px;padding:.5rem .8rem;max-width:100%}
+button,select{cursor:pointer}button:disabled{opacity:.45;cursor:default}button:hover:not(:disabled){background:var(--light)}
+button[aria-pressed=true],button[aria-pressed=true]:hover{background:var(--green);color:white;border-color:var(--green)}
+:focus-visible{outline:3px solid #106eb9;outline-offset:3px}.switch{gap:.4rem}
+.tools{align-items:end;margin:1.5rem 0 1rem;gap:.75rem}.tools>div{flex:auto;min-width:0}select,input{width:100%;height:44px}label{display:block;margin-bottom:.3rem}
+table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{text-align:left;padding:.72rem .6rem;border-bottom:1px solid var(--rule);vertical-align:top;overflow-wrap:anywhere}th{background:#edf1eb;font-size:.71rem}td{font-size:.94rem}td:first-child{font-weight:550;color:var(--ink)}td:last-child{color:var(--green);font-weight:650}
+#queryTable th:nth-child(1){width:30%}#queryTable th:nth-child(2){width:34%}#queryTable .miss{color:var(--red)}#queryTable .review{color:var(--blue)}#queryTable{margin-top:.7rem}
+#timeline{margin-top:1.25rem}#timeline th:first-child{width:47%}
+.legend{display:flex;gap:1.3rem;margin:0 0 1rem;flex-wrap:wrap}.legend span:before{content:"";display:inline-block;vertical-align:baseline;width:.7rem;height:.7rem;border-radius:2px;margin-right:.4rem;background:var(--before)}.legend span:last-child:before{background:var(--green)}
+.bars{display:grid;gap:1.15rem}.datum{display:grid;gap:.7rem;grid-template-columns:7.6rem 1fr 4rem;align-items:center;font-size:.9rem}.datum b{grid-row:1/3}.datum .track{height:10px;background:#e6eae4;border-radius:2px}.track i{display:block;background:var(--before);height:100%;border-radius:2px}.track:nth-child(4) i{background:var(--green)}.datum span{text-align:right;line-height:1}.datum span:last-child{color:var(--green);font-weight:650}
+.controls{margin:1.5rem 0 1rem}.proof{border:1px solid var(--rule);border-radius:.65rem;display:block;width:100%;height:auto}
+figure .switch{margin:0 0 1rem}figcaption{margin-top:.7rem}footer{padding:2rem 0}footer p{max-width:90ch}
+@media(max-width:860px){.pair{grid-template-columns:1fr}.metrics,.grid{gap:1rem}.value{flex-wrap:wrap}header{gap:.8rem}}
+@media(max-width:640px){body{padding:0 5vw 2rem}.metrics,.grid{grid-template-columns:1fr}nav{gap:.7rem}nav a{font-size:.8rem}section{padding:2rem 0}.metrics{margin-top:1.8rem}.metrics>div{padding-top:.75rem}.tools>div{flex-basis:100%}th,td{padding:.6rem .25rem;font-size:.8rem}.datum{grid-template-columns:6.4rem 1fr 3.4rem;font-size:.82rem;gap:.45rem}#queryTable thead{display:none}#queryTable tr{display:block;padding:.6rem 0;border-top:1px solid var(--rule)}#queryTable td{display:block;border:0;padding:.2rem 0;font-size:.92rem}#queryTable td:before{content:attr(data-label);display:inline-block;width:4.5rem;color:var(--gray);font-size:.78rem;font-weight:500}.flex{gap:.7rem}.switch button{padding:.4rem .65rem}aside{padding:1rem}}
+</style>
+</head>
+<body>
+<header><b>SpruceFable</b><nav aria-label="Sections"><a href="#changes">Six changes</a><a href="#commands">Commands</a><a href="#speed">Speed</a><a href="#screens">Screens</a></nav></header>
+<main>
+<section>
+<div class="kicker" id="meta"></div>
+<h1>Both drafts survived every reload.</h1>
+<p class="sub">The same 1,000 scripted sessions ran on each build. The updated app kept competing drafts separate, respected changes of mind in prompt checks and brought distant messages into view faster.</p>
+<div class="metrics">
+<div><h3>Both unsent drafts recovered</h3><div class="value" id="saved"></div><small>100 reloads after a rejected send while a new message was being written.</small></div>
+<div><h3>Intended command visible</h3><div class="value" id="visible"></div><small id="visibleNote"></small></div>
+<div><h3>Time to an old message</h3><div class="value" id="time"></div><small>Median time to see the matching message across both engines in 1,000-message conversations.</small></div>
+</div>
+<p class="note" id="limits"></p>
+</section>
+<section id="changes">
+<div class="kicker">01 / Implementation</div>
+<h2>What changed for the user</h2>
+<div class="grid">
+<article><h3>1. Draft recovery</h3><p>Swap drafts, close the app and return to both messages. Files require reattachment. Interrupted sends carry a delivery warning and never resend automatically on reopen.</p></article>
+<article><h3>2. Reversible decisions</h3><p id="decisions"></p></article>
+<article><h3>3. Command discovery</h3><p>Search by goal, use a spelling correction or review a suggested action in its project or thread. An inferred result opens for review before it can run.</p></article>
+<article><h3>4. Transcript navigation</h3><p id="window"></p></article>
+<article><h3>5. Follow-up suggestions</h3><p id="follow"></p></article>
+<article><h3>6. Contextual help</h3><p>Relevant local shortcuts appear after a pause in typing. Using or dismissing one retires that tip on the device. Browser tests checked the shortcut, draft preservation and dismissal.</p></article>
+</div>
+<p class="note">The instruction and follow-up checks each reuse 20 authored cases. They evaluate prompt assembly and text rules. No live model response was scored.</p>
+</section>
+<section id="commands">
+<div class="kicker">02 / Search behavior</div><h2>Which words find an action?</h2>
+<div class="switch" role="group" aria-label="Count matches"><button id="all" aria-pressed="true">Include suggestions</button><button id="direct" aria-pressed="false">One selection only</button></div>
+<div class="pair">
+<div><div class="legend note"><span>Original build</span><span>Updated build</span></div><div id="bars" class="bars"></div><p class="note">Each style includes 40 phrases repeated five times. Bars show the share of searches that surfaced the target at any rank.</p></div>
+<aside><h3 id="count"></h3><p id="explain" aria-live="polite"></p><p id="fresh"></p></aside>
+</div>
+<div class="tools">
+<div><label for="search">Find a phrase or command</label><input id="search" type="search" placeholder="Try “cost” or “terminal”"></div>
+<div><label for="style">Set</label><select id="style"><option value="">All 240 phrases</option><option value="main">Original 200</option><option value="extra">40 additional phrases</option></select></div>
+<div><label for="outcome">Result on updated build</label><select id="outcome"><option value="">All results</option><option value="new">Newly found</option><option value="review">Review needed</option><option value="miss">Missing</option><option value="direct">Direct</option></select></div><button id="reset">Reset</button>
+</div>
+<div class="flex"><strong id="pages" aria-live="polite"></strong><div class="switch"><button id="prev">Previous</button><button id="next">Next</button></div></div>
+<table id="queryTable" aria-label="Command ranks"><thead><tr><th>Query</th><th>Intended command</th><th>Original</th><th>Updated</th></tr></thead><tbody id="items"></tbody></table>
+<p class="note">The table always shows the observed rank. “Review” means that selecting the result first fills in the command name. The script did not execute commands.</p>
+</section>
+<section id="speed">
+<div class="kicker">03 / Timing</div><h2>From opening Find to reading the result</h2>
+<p id="speedText"></p>
+<table id="timeline"><thead><tr><th>Median or count</th><th>Original</th><th>Updated</th></tr></thead><tbody id="times"></tbody></table>
+<p class="note">Opening time measures the first frame containing the newest row. Search timing includes driver work and injected network delays. The largest gap is measured between animation frames during each Find task. It includes browser scheduling.</p>
+</section>
+<section id="screens">
+<div class="kicker">04 / Browser evidence</div><h2>Compare the same screen</h2>
+<div class="flex controls">
+<div class="switch" id="scenes" role="group" aria-label="Scenario"><button data-scene="after">Drafts after reload</button><button data-scene="cost">Cost question</button><button data-scene="hint">Misspelling</button></div>
+<div class="switch" id="versions" role="group" aria-label="Build"><button data-version="before">Original</button><button data-version="after">Updated</button></div>
+</div>
+<figure><img class="proof" id="screen" width="1100" height="700" alt=""><figcaption id="caption" aria-live="polite"></figcaption></figure>
+</section>
+</main>
+<footer><p id="footer"></p><p>Controlled browser sessions covered 20 roles, five experience levels, five viewport sizes and two engines. The same seeded profiles ran in the same order. Comparisons describe these scenarios. They do not measure real-world satisfaction or adoption. Approval preferences are model instructions and do not change tool permissions.</p></footer>
+<script>
+const payload=/* DATA */null;
+if(!payload)document.body.textContent="Use compare.mjs to build this report from the study files.";
+else{
+const {changes:c,queries,shots,partial}=payload;
+const $=s=>document.getElementById(s),put=(s,t)=>$(s).textContent=t;
+const number=n=>n.toLocaleString("en-US"),percent=(a,n)=>Number((100*a/n).toFixed(1))+"%";
+function metric(id,before,after){const i=document.createElement("i");i.textContent=before;$(id).append(i,after)}
+const {before:b,after:a}=c.command, t=c.long.visible;
+put("meta",(partial?"Preview":"Two one-hour runs")+"   /   "+c.date.slice(0,10)+"   /   "+number(c.count)+" matched sessions per build");
+metric("saved",c.drafts.before+" / 100",c.drafts.after+" / 100");
+metric("visible",percent(b.target,b.n),percent(a.target,a.n));
+metric("time",number(t.before)+" ms",number(t.after)+" ms");
+put("visibleNote",a.review+" of the updated matches first ask for review. "+a.direct+" are available in a single selection.");
+put("limits","700 developer profiles and 300 other profiles per run. The app ran against disposable local data with simulated providers. The measured queries informed development.");
+put("decisions","The composer shows the active preference and lets the user change it. The latest request to stop and ask was respected in "+c.precision.after.override+" of 12 checks, up from "+c.precision.before.override+".");
+put("window","Find opens the matching passage directly with up to 21 messages. Closing it returned the median page to "+c.long.closed.after+" messages, down from "+number(c.long.closed.before)+".");
+put("follow","The inspector links an unresolved issue to its source and allows dismissal. Correct decisions rose from "+c.precision.before.follow+" to "+c.precision.after.follow+" out of 20. False alarms fell from "+c.precision.before.falsePositive+" to "+c.precision.after.falsePositive+".");
+const styles={label:"Product terms",keyword:"Keywords",everyday:"Everyday",outcome:"Goals",typo:"Typos"};
+for(const [key,name] of Object.entries(styles))$("style").add(new Option(name,key));
+function draw(type){
+ $("all").setAttribute("aria-pressed",String(type==="target"));$("direct").setAttribute("aria-pressed",String(type==="direct"));
+ $("bars").replaceChildren();
+ for(const [key,name] of Object.entries(styles)){
+  const row=document.createElement("div");row.className="datum";
+  const title=document.createElement("b");title.textContent=name;row.append(title);
+  for(const v of ["before","after"]){
+   const data=c.byStyle[key][v];const pct=percent(data[type],data.n);
+   const track=document.createElement("div"),line=document.createElement("i"),label=document.createElement("span");
+   line.style.width=pct;track.className="track";track.append(line);label.textContent=pct;
+   label.setAttribute("aria-label",v+" "+pct);row.append(track,label);
+  }
+  $("bars").append(row)
+ }
+ put("count",a[type]+" / "+number(c.count)+" searches");
+ put("explain",type==="target"?c.gained+" new matches. "+c.lost+" previously found targets disappeared. A suggested action needs another selection to run.":"One-selection matches changed from "+b.direct+" to "+a.direct+". Additional suggestions are excluded from these bars. The extra review step gives the user a chance to check the inferred action.");
+ put("fresh","In a separate Chromium test of 40 additional phrases, the original build found "+c.fresh.before[type]+" and the updated build found "+c.fresh.after[type]+" under this rule. These phrases were written after both builds were frozen.");
+}
+$("all").onclick=()=>draw("target");$("direct").onclick=()=>draw("direct");draw("target");
+let page=0;
+function table(){
+ const s=$("style").value,q=$("search").value.toLowerCase().trim(),o=$("outcome").value;
+ const list=queries.filter(r=>(!s||(s==="main"?r.style!=="extra":r.style===s))&&(!q||(r.query+" "+r.target).toLowerCase().includes(q))&&
+ (!o||(o==="new"?!r.before.rank&&r.after.rank:o==="miss"?!r.after.rank:o==="review"?r.after.review:r.after.rank&&!r.after.review)));
+ const start=page*8,end=Math.min(start+8,list.length);
+ put("pages",list.length?(start+1)+"–"+end+" of "+list.length+" phrases":"No matching phrases");
+ $("prev").disabled=page===0;$("next").disabled=end===list.length;
+ $("items").replaceChildren();
+ const rank=d=>d.rank?"#"+d.rank+(d.review?" · Review":""):"Missing";
+ for(const r of list.slice(start,end)){
+  const row=$("items").insertRow();
+  for(const [idx,txt] of [r.query,r.target,rank(r.before),rank(r.after)].entries()){
+   const cell=row.insertCell();cell.textContent=txt;cell.dataset.label=["Phrase","Action","Original","Updated"][idx];
+   if(idx===3)cell.className=r.after.review?"review":!r.after.rank?"miss":"";
+  }
+ }
+}
+const refresh=()=>{page=0;table()};
+$("search").oninput=refresh;$("style").onchange=refresh;$("outcome").onchange=refresh;
+$("prev").onclick=()=>{page--;table()};$("next").onclick=()=>{page++;table()};
+$("reset").onclick=()=>{$("style").value=$("search").value=$("outcome").value="";refresh()};table();
+put("speedText","The target was visible sooner in "+t.faster+" of "+t.n+" matched long-thread searches. Visibility requires the center of the message to be inside the viewport and unobstructed.");
+for(const [name,item,suffix] of [
+ ["First frame, no added delay",c.routine[0]," ms"],["First frame, 120 ms per selected read",c.routine[120]," ms"],
+ ["Send feedback",c.feedback," ms"],["Palette open",c.paletteOpen," ms"],
+ ["Find, Chromium · "+c.byEngine.chromium.visible.n+" long threads",c.byEngine.chromium.visible," ms"],
+ ["Find, WebKit · "+c.byEngine.webkit.visible.n+" long threads",c.byEngine.webkit.visible," ms"],
+ ["Largest frame gap per long search",c.long.gap," ms"],["Messages shown during long search",c.long.rendered,""],
+ ["Elements after closing Find",c.long.nodes,""],["Smooth scroll requests with reduced motion",c.reducedSmooth," / 25"],
+ ["Skip control reached on first Tab",c.firstTab," / 100"]]){
+ const row=$("times").insertRow();row.insertCell().textContent=name;
+ for(const v of ["before","after"])row.insertCell().textContent=number(item[v])+suffix;
+}
+let scene="after",version="after";
+const captions={
+ after:["Only the invoice message is available after reload.","The refund draft is still available through Swap drafts. The invoice message is active."],
+ cost:["The cost question has no matching options.","The palette suggests thread usage and cost and names the thread before review."],
+ hint:["The spelling correction is a line of text.","A selectable correction and an export suggestion appear together."]
+};
+function show(){
+ for(const btn of document.querySelectorAll("[data-scene]"))btn.setAttribute("aria-pressed",String(btn.dataset.scene===scene));
+ for(const btn of document.querySelectorAll("[data-version]"))btn.setAttribute("aria-pressed",String(btn.dataset.version===version));
+ $("screen").src=shots[scene][version];$("screen").alt=captions[scene][version==="after"?1:0];put("caption",$("screen").alt);
+}
+for(const btn of document.querySelectorAll("[data-scene]"))btn.onclick=()=>{scene=btn.dataset.scene;show()};
+for(const btn of document.querySelectorAll("[data-version]"))btn.onclick=()=>{version=btn.dataset.version;show()};show();
+put("footer",partial?"Collection in progress.": "Original run 17:22:42–18:22:42 UTC. Updated run "+c.date.slice(11,19)+"–"+c.end.slice(11,19)+" UTC on "+c.date.slice(0,10)+". The updated run completed "+number(c.workflows.after)+" scripted workflows and recorded "+c.browserErrors.after+" browser or runner errors.");
+}
+</script>
+</body>
+</html>

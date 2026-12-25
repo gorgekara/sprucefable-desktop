@@ -1,0 +1,93 @@
+.project-start {
+  container-type: inline-size;
+}
+
+.project-start-mark {
+  width: clamp(34px, 6cqi, 40px);
+  height: auto;
+  overflow: visible;
+  opacity: 0.38;
+}
+
+.project-start h2 {
+  margin: 28px 0 24px;
+  font-size: clamp(26px, 5.3cqi, 36px);
+  font-weight: 550;
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+.project-start-picker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(100%, 320px);
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  transition: background 150ms, border-color 150ms;
+}
+
+.project-start-picker:hover {
+  background: var(--bg-subtle-hover);
+  border-color: var(--border-strong);
+}
+
+.project-start-picker:has(select:focus-visible) {
+  outline: 2px solid var(--accent-ring);
+  outline-offset: 3px;
+}
+
+.project-start-picker:has(select:disabled) {
+  opacity: 0.55;
+}
+
+.project-start-glint {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-start-mark g path:first-child {
+    stroke-dasharray: 1;
+    animation: spruce-draw 1s cubic-bezier(.45, 0, .18, 1) both;
+  }
+
+  .project-start-mark g path:nth-child(2) {
+    --offset: 3px;
+    animation: spruce-settle 600ms 220ms both;
+  }
+
+  .project-start-mark g path:nth-child(3) {
+    --offset: -3px;
+    animation: spruce-settle 600ms 450ms both;
+  }
+
+  .project-start-glint {
+    stroke-dasharray: .16 1;
+    animation: spruce-glint 7s 950ms ease-in-out infinite;
+  }
+}
+
+@keyframes spruce-draw {
+  from { stroke-dashoffset: 1; opacity: 0; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@keyframes spruce-settle {
+  from { transform: translateY(var(--offset)); opacity: 0; }
+  70% { transform: translateY(calc(var(--offset) * -.1)); opacity: 1; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes spruce-glint {
+  0% { stroke-dashoffset: .16; opacity: 0; }
+  9% { opacity: .95; }
+  21%, 100% { stroke-dashoffset: -1; opacity: 0; }
+}

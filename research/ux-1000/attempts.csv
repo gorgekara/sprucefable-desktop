@@ -1,0 +1,3001 @@
+id,role,level,key,q,rank,retry,recovered
+1,student,first visit,project,import folder,1,,0
+1,student,first visit,chat,ask a question,1,,0
+1,student,first visit,undo,undo,1,,0
+2,student,occasional,project,import folder,1,,0
+2,student,occasional,chat,start chat,1,,0
+2,student,occasional,undo,roll back,1,,0
+3,student,regular,project,open folder,1,,0
+3,student,regular,chat,new chat,1,,0
+3,student,regular,undo,restore files,1,,0
+4,student,power,project,open repo,1,,0
+4,student,power,chat,create conversation,1,,0
+4,student,power,undo,rewind,1,,0
+5,student,first visit,project,import folder,1,,0
+5,student,first visit,chat,start chat,1,,0
+5,student,first visit,undo,roll back,1,,0
+6,student,occasional,project,open folder,1,,0
+6,student,occasional,chat,new chat,1,,0
+6,student,occasional,undo,restore files,1,,0
+7,student,regular,project,open repo,1,,0
+7,student,regular,chat,create conversation,1,,0
+7,student,regular,undo,rewind,1,,0
+8,student,power,project,new workspace,1,,0
+8,student,power,chat,new thread,1,,0
+8,student,power,undo,rewind,1,,0
+9,student,first visit,project,open folder,1,,0
+9,student,first visit,chat,new chat,1,,0
+9,student,first visit,undo,restore files,1,,0
+10,student,occasional,project,open repo,1,,0
+10,student,occasional,chat,create conversation,1,,0
+10,student,occasional,undo,rewind,1,,0
+11,student,regular,project,new workspace,1,,0
+11,student,regular,chat,new thread,1,,0
+11,student,regular,undo,rewind,1,,0
+12,student,power,project,add project,1,,0
+12,student,power,chat,new thread,1,,0
+12,student,power,undo,rewind,1,,0
+13,student,first visit,project,open repo,1,,0
+13,student,first visit,chat,create conversation,1,,0
+13,student,first visit,undo,undo changes,1,,0
+14,student,occasional,project,new workspace,1,,0
+14,student,occasional,chat,new thread,1,,0
+14,student,occasional,undo,undo changes,1,,0
+15,student,regular,project,add project,1,,0
+15,student,regular,chat,new thread,1,,0
+15,student,regular,undo,undo,1,,0
+16,student,power,project,add project,1,,0
+16,student,power,chat,new thread,1,,0
+16,student,power,undo,roll back,1,,0
+17,student,first visit,project,new workspace,1,,0
+17,student,first visit,chat,ask a question,1,,0
+17,student,first visit,undo,undo changes,1,,0
+18,student,occasional,project,add project,1,,0
+18,student,occasional,chat,ask a question,1,,0
+18,student,occasional,undo,undo,1,,0
+19,student,regular,project,add project,1,,0
+19,student,regular,chat,start chat,1,,0
+19,student,regular,undo,roll back,1,,0
+20,student,power,project,add project,1,,0
+20,student,power,chat,new chat,1,,0
+20,student,power,undo,restore files,1,,0
+21,student,first visit,project,import folder,1,,0
+21,student,first visit,chat,new chat,1,,0
+21,student,first visit,undo,undo changes,1,,0
+22,student,occasional,project,open folder,1,,0
+22,student,occasional,chat,create conversation,1,,0
+22,student,occasional,undo,undo changes,1,,0
+23,student,regular,project,open repo,1,,0
+23,student,regular,chat,new thread,1,,0
+23,student,regular,undo,undo,1,,0
+24,student,power,project,new workspace,1,,0
+24,student,power,chat,new thread,1,,0
+24,student,power,undo,roll back,1,,0
+25,student,first visit,project,open folder,1,,0
+25,student,first visit,chat,create conversation,1,,0
+25,student,first visit,undo,undo changes,1,,0
+26,student,occasional,project,open repo,1,,0
+26,student,occasional,chat,new thread,1,,0
+26,student,occasional,undo,undo,1,,0
+27,student,regular,project,new workspace,1,,0
+27,student,regular,chat,new thread,1,,0
+27,student,regular,undo,roll back,1,,0
+28,student,power,project,add project,1,,0
+28,student,power,chat,new thread,1,,0
+28,student,power,undo,restore files,1,,0
+29,student,first visit,project,open repo,1,,0
+29,student,first visit,chat,ask a question,1,,0
+29,student,first visit,undo,undo,1,,0
+30,student,occasional,project,new workspace,1,,0
+30,student,occasional,chat,ask a question,1,,0
+30,student,occasional,undo,roll back,1,,0
+31,student,regular,project,add project,1,,0
+31,student,regular,chat,start chat,1,,0
+31,student,regular,undo,restore files,1,,0
+32,student,power,project,add project,1,,0
+32,student,power,chat,new chat,1,,0
+32,student,power,undo,rewind,1,,0
+33,student,first visit,project,new workspace,1,,0
+33,student,first visit,chat,ask a question,1,,0
+33,student,first visit,undo,roll back,1,,0
+34,student,occasional,project,add project,1,,0
+34,student,occasional,chat,start chat,1,,0
+34,student,occasional,undo,restore files,1,,0
+35,student,regular,project,add project,1,,0
+35,student,regular,chat,new chat,1,,0
+35,student,regular,undo,rewind,1,,0
+36,student,power,project,add project,1,,0
+36,student,power,chat,create conversation,1,,0
+36,student,power,undo,rewind,1,,0
+37,student,first visit,project,import folder,1,,0
+37,student,first visit,chat,start chat,1,,0
+37,student,first visit,undo,restore files,1,,0
+38,student,occasional,project,import folder,1,,0
+38,student,occasional,chat,new chat,1,,0
+38,student,occasional,undo,rewind,1,,0
+39,student,regular,project,open folder,1,,0
+39,student,regular,chat,create conversation,1,,0
+39,student,regular,undo,rewind,1,,0
+40,student,power,project,open repo,1,,0
+40,student,power,chat,new thread,1,,0
+40,student,power,undo,rewind,1,,0
+41,student,first visit,project,open folder,1,,0
+41,student,first visit,chat,ask a question,1,,0
+41,student,first visit,undo,roll back,1,,0
+42,student,occasional,project,open repo,1,,0
+42,student,occasional,chat,ask a question,1,,0
+42,student,occasional,undo,restore files,1,,0
+43,student,regular,project,new workspace,1,,0
+43,student,regular,chat,start chat,1,,0
+43,student,regular,undo,rewind,1,,0
+44,student,power,project,add project,1,,0
+44,student,power,chat,new chat,1,,0
+44,student,power,undo,rewind,1,,0
+45,student,first visit,project,open repo,1,,0
+45,student,first visit,chat,ask a question,1,,0
+45,student,first visit,undo,restore files,1,,0
+46,student,occasional,project,new workspace,1,,0
+46,student,occasional,chat,start chat,1,,0
+46,student,occasional,undo,rewind,1,,0
+47,student,regular,project,add project,1,,0
+47,student,regular,chat,new chat,1,,0
+47,student,regular,undo,rewind,1,,0
+48,student,power,project,add project,1,,0
+48,student,power,chat,create conversation,1,,0
+48,student,power,undo,rewind,1,,0
+49,student,first visit,project,new workspace,1,,0
+49,student,first visit,chat,start chat,1,,0
+49,student,first visit,undo,undo changes,1,,0
+50,student,occasional,project,add project,1,,0
+50,student,occasional,chat,new chat,1,,0
+50,student,occasional,undo,undo changes,1,,0
+51,student,regular,project,add project,1,,0
+51,student,regular,chat,create conversation,1,,0
+51,student,regular,undo,undo,1,,0
+52,student,power,project,add project,1,,0
+52,student,power,chat,new thread,1,,0
+52,student,power,undo,roll back,1,,0
+53,student,first visit,project,import folder,1,,0
+53,student,first visit,chat,new chat,1,,0
+53,student,first visit,undo,undo changes,1,,0
+54,student,occasional,project,import folder,1,,0
+54,student,occasional,chat,create conversation,1,,0
+54,student,occasional,undo,undo,1,,0
+55,student,regular,project,open folder,1,,0
+55,student,regular,chat,new thread,1,,0
+55,student,regular,undo,roll back,1,,0
+56,student,power,project,open repo,1,,0
+56,student,power,chat,new thread,1,,0
+56,student,power,undo,restore files,1,,0
+57,student,first visit,project,import folder,1,,0
+57,student,first visit,chat,create conversation,1,,0
+57,student,first visit,undo,undo,1,,0
+58,student,occasional,project,open folder,1,,0
+58,student,occasional,chat,new thread,1,,0
+58,student,occasional,undo,roll back,1,,0
+59,student,regular,project,open repo,1,,0
+59,student,regular,chat,new thread,1,,0
+59,student,regular,undo,restore files,1,,0
+60,student,power,project,new workspace,1,,0
+60,student,power,chat,new thread,1,,0
+60,student,power,undo,rewind,1,,0
+61,student,first visit,project,open repo,1,,0
+61,student,first visit,chat,start chat,1,,0
+61,student,first visit,undo,undo changes,1,,0
+62,student,occasional,project,new workspace,1,,0
+62,student,occasional,chat,new chat,1,,0
+62,student,occasional,undo,undo,1,,0
+63,student,regular,project,add project,1,,0
+63,student,regular,chat,create conversation,1,,0
+63,student,regular,undo,roll back,1,,0
+64,student,power,project,add project,1,,0
+64,student,power,chat,new thread,1,,0
+64,student,power,undo,restore files,1,,0
+65,student,first visit,project,new workspace,1,,0
+65,student,first visit,chat,new chat,1,,0
+65,student,first visit,undo,undo,1,,0
+66,student,occasional,project,add project,1,,0
+66,student,occasional,chat,create conversation,1,,0
+66,student,occasional,undo,roll back,1,,0
+67,student,regular,project,add project,1,,0
+67,student,regular,chat,new thread,1,,0
+67,student,regular,undo,restore files,1,,0
+68,student,power,project,add project,1,,0
+68,student,power,chat,new thread,1,,0
+68,student,power,undo,rewind,1,,0
+69,student,first visit,project,import folder,1,,0
+69,student,first visit,chat,create conversation,1,,0
+69,student,first visit,undo,roll back,1,,0
+70,student,occasional,project,import folder,1,,0
+70,student,occasional,chat,new thread,1,,0
+70,student,occasional,undo,restore files,1,,0
+71,student,regular,project,open folder,1,,0
+71,student,regular,chat,new thread,1,,0
+71,student,regular,undo,rewind,1,,0
+72,student,power,project,open repo,1,,0
+72,student,power,chat,new thread,1,,0
+72,student,power,undo,rewind,1,,0
+73,student,first visit,project,import folder,1,,0
+73,student,first visit,chat,ask a question,1,,0
+73,student,first visit,undo,restore files,1,,0
+74,student,occasional,project,open folder,1,,0
+74,student,occasional,chat,ask a question,1,,0
+74,student,occasional,undo,rewind,1,,0
+75,student,regular,project,open repo,1,,0
+75,student,regular,chat,start chat,1,,0
+75,student,regular,undo,rewind,1,,0
+76,student,power,project,new workspace,1,,0
+76,student,power,chat,new chat,1,,0
+76,student,power,undo,rewind,1,,0
+77,student,first visit,project,open folder,1,,0
+77,student,first visit,chat,ask a question,1,,0
+77,student,first visit,undo,undo changes,1,,0
+78,student,occasional,project,open repo,1,,0
+78,student,occasional,chat,start chat,1,,0
+78,student,occasional,undo,undo changes,1,,0
+79,student,regular,project,new workspace,1,,0
+79,student,regular,chat,new chat,1,,0
+79,student,regular,undo,undo,1,,0
+80,student,power,project,add project,1,,0
+80,student,power,chat,create conversation,1,,0
+80,student,power,undo,roll back,1,,0
+81,student,first visit,project,new workspace,1,,0
+81,student,first visit,chat,create conversation,1,,0
+81,student,first visit,undo,restore files,1,,0
+82,student,occasional,project,add project,1,,0
+82,student,occasional,chat,new thread,1,,0
+82,student,occasional,undo,rewind,1,,0
+83,student,regular,project,add project,1,,0
+83,student,regular,chat,new thread,1,,0
+83,student,regular,undo,rewind,1,,0
+84,student,power,project,add project,1,,0
+84,student,power,chat,new thread,1,,0
+84,student,power,undo,rewind,1,,0
+85,student,first visit,project,import folder,1,,0
+85,student,first visit,chat,ask a question,1,,0
+85,student,first visit,undo,undo changes,1,,0
+86,student,occasional,project,import folder,1,,0
+86,student,occasional,chat,ask a question,1,,0
+86,student,occasional,undo,undo changes,1,,0
+87,student,regular,project,open folder,1,,0
+87,student,regular,chat,start chat,1,,0
+87,student,regular,undo,undo,1,,0
+88,student,power,project,open repo,1,,0
+88,student,power,chat,new chat,1,,0
+88,student,power,undo,roll back,1,,0
+89,student,first visit,project,import folder,1,,0
+89,student,first visit,chat,ask a question,1,,0
+89,student,first visit,undo,undo changes,1,,0
+90,student,occasional,project,open folder,1,,0
+90,student,occasional,chat,start chat,1,,0
+90,student,occasional,undo,undo,1,,0
+91,student,regular,project,open repo,1,,0
+91,student,regular,chat,new chat,1,,0
+91,student,regular,undo,roll back,1,,0
+92,student,power,project,new workspace,1,,0
+92,student,power,chat,create conversation,1,,0
+92,student,power,undo,restore files,1,,0
+93,student,first visit,project,open folder,1,,0
+93,student,first visit,chat,start chat,1,,0
+93,student,first visit,undo,undo,1,,0
+94,student,occasional,project,open repo,1,,0
+94,student,occasional,chat,new chat,1,,0
+94,student,occasional,undo,roll back,1,,0
+95,student,regular,project,new workspace,1,,0
+95,student,regular,chat,create conversation,1,,0
+95,student,regular,undo,restore files,1,,0
+96,student,power,project,add project,1,,0
+96,student,power,chat,new thread,1,,0
+96,student,power,undo,rewind,1,,0
+97,student,first visit,project,open repo,1,,0
+97,student,first visit,chat,new chat,1,,0
+97,student,first visit,undo,roll back,1,,0
+98,student,occasional,project,new workspace,1,,0
+98,student,occasional,chat,create conversation,1,,0
+98,student,occasional,undo,restore files,1,,0
+99,student,regular,project,add project,1,,0
+99,student,regular,chat,new thread,1,,0
+99,student,regular,undo,rewind,1,,0
+100,student,power,project,add project,1,,0
+100,student,power,chat,new thread,1,,0
+100,student,power,undo,rewind,1,,0
+101,founder,first visit,chat,ask a question,1,,0
+101,founder,first visit,cost,how much did this cost,1,,0
+101,founder,first visit,team,edit team,1,,0
+102,founder,occasional,chat,ask a question,1,,0
+102,founder,occasional,cost,spending,1,,0
+102,founder,occasional,team,manage agents,1,,0
+103,founder,regular,chat,start chat,1,,0
+103,founder,regular,cost,token usage,1,,0
+103,founder,regular,team,specialists,1,,0
+104,founder,power,chat,new chat,1,,0
+104,founder,power,cost,cost,1,,0
+104,founder,power,team,expert squad,1,,0
+105,founder,first visit,chat,ask a question,1,,0
+105,founder,first visit,cost,spending,1,,0
+105,founder,first visit,team,manage agents,1,,0
+106,founder,occasional,chat,start chat,1,,0
+106,founder,occasional,cost,token usage,1,,0
+106,founder,occasional,team,specialists,1,,0
+107,founder,regular,chat,new chat,1,,0
+107,founder,regular,cost,cost,1,,0
+107,founder,regular,team,expert squad,1,,0
+108,founder,power,chat,create conversation,1,,0
+108,founder,power,cost,thread cost,1,,0
+108,founder,power,team,expert squad,1,,0
+109,founder,first visit,chat,start chat,1,,0
+109,founder,first visit,cost,token usage,1,,0
+109,founder,first visit,team,specialists,1,,0
+110,founder,occasional,chat,new chat,1,,0
+110,founder,occasional,cost,cost,1,,0
+110,founder,occasional,team,expert squad,1,,0
+111,founder,regular,chat,create conversation,1,,0
+111,founder,regular,cost,thread cost,1,,0
+111,founder,regular,team,expert squad,1,,0
+112,founder,power,chat,new thread,1,,0
+112,founder,power,cost,thread cost,1,,0
+112,founder,power,team,expert squad,1,,0
+113,founder,first visit,chat,new chat,1,,0
+113,founder,first visit,cost,cost,1,,0
+113,founder,first visit,team,add expert,1,,0
+114,founder,occasional,chat,create conversation,1,,0
+114,founder,occasional,cost,thread cost,1,,0
+114,founder,occasional,team,add expert,1,,0
+115,founder,regular,chat,new thread,1,,0
+115,founder,regular,cost,thread cost,1,,0
+115,founder,regular,team,edit team,1,,0
+116,founder,power,chat,new thread,1,,0
+116,founder,power,cost,thread cost,1,,0
+116,founder,power,team,manage agents,1,,0
+117,founder,first visit,chat,create conversation,1,,0
+117,founder,first visit,cost,how much did this cost,1,,0
+117,founder,first visit,team,add expert,1,,0
+118,founder,occasional,chat,new thread,1,,0
+118,founder,occasional,cost,how much did this cost,1,,0
+118,founder,occasional,team,edit team,1,,0
+119,founder,regular,chat,new thread,1,,0
+119,founder,regular,cost,spending,1,,0
+119,founder,regular,team,manage agents,1,,0
+120,founder,power,chat,new thread,1,,0
+120,founder,power,cost,token usage,1,,0
+120,founder,power,team,specialists,1,,0
+121,founder,first visit,chat,ask a question,1,,0
+121,founder,first visit,cost,token usage,1,,0
+121,founder,first visit,team,add expert,1,,0
+122,founder,occasional,chat,start chat,1,,0
+122,founder,occasional,cost,cost,1,,0
+122,founder,occasional,team,add expert,1,,0
+123,founder,regular,chat,new chat,1,,0
+123,founder,regular,cost,thread cost,1,,0
+123,founder,regular,team,edit team,1,,0
+124,founder,power,chat,create conversation,1,,0
+124,founder,power,cost,thread cost,1,,0
+124,founder,power,team,manage agents,1,,0
+125,founder,first visit,chat,start chat,1,,0
+125,founder,first visit,cost,cost,1,,0
+125,founder,first visit,team,add expert,1,,0
+126,founder,occasional,chat,new chat,1,,0
+126,founder,occasional,cost,thread cost,1,,0
+126,founder,occasional,team,edit team,1,,0
+127,founder,regular,chat,create conversation,1,,0
+127,founder,regular,cost,thread cost,1,,0
+127,founder,regular,team,manage agents,1,,0
+128,founder,power,chat,new thread,1,,0
+128,founder,power,cost,thread cost,1,,0
+128,founder,power,team,specialists,1,,0
+129,founder,first visit,chat,new chat,1,,0
+129,founder,first visit,cost,how much did this cost,1,,0
+129,founder,first visit,team,edit team,1,,0
+130,founder,occasional,chat,create conversation,1,,0
+130,founder,occasional,cost,how much did this cost,1,,0
+130,founder,occasional,team,manage agents,1,,0
+131,founder,regular,chat,new thread,1,,0
+131,founder,regular,cost,spending,1,,0
+131,founder,regular,team,specialists,1,,0
+132,founder,power,chat,new thread,1,,0
+132,founder,power,cost,token usage,1,,0
+132,founder,power,team,expert squad,1,,0
+133,founder,first visit,chat,create conversation,1,,0
+133,founder,first visit,cost,how much did this cost,1,,0
+133,founder,first visit,team,manage agents,1,,0
+134,founder,occasional,chat,new thread,1,,0
+134,founder,occasional,cost,spending,1,,0
+134,founder,occasional,team,specialists,1,,0
+135,founder,regular,chat,new thread,1,,0
+135,founder,regular,cost,token usage,1,,0
+135,founder,regular,team,expert squad,1,,0
+136,founder,power,chat,new thread,1,,0
+136,founder,power,cost,cost,1,,0
+136,founder,power,team,expert squad,1,,0
+137,founder,first visit,chat,ask a question,1,,0
+137,founder,first visit,cost,spending,1,,0
+137,founder,first visit,team,specialists,1,,0
+138,founder,occasional,chat,ask a question,1,,0
+138,founder,occasional,cost,token usage,1,,0
+138,founder,occasional,team,expert squad,1,,0
+139,founder,regular,chat,start chat,1,,0
+139,founder,regular,cost,cost,1,,0
+139,founder,regular,team,expert squad,1,,0
+140,founder,power,chat,new chat,1,,0
+140,founder,power,cost,thread cost,1,,0
+140,founder,power,team,expert squad,1,,0
+141,founder,first visit,chat,start chat,1,,0
+141,founder,first visit,cost,how much did this cost,1,,0
+141,founder,first visit,team,manage agents,1,,0
+142,founder,occasional,chat,new chat,1,,0
+142,founder,occasional,cost,how much did this cost,1,,0
+142,founder,occasional,team,specialists,1,,0
+143,founder,regular,chat,create conversation,1,,0
+143,founder,regular,cost,spending,1,,0
+143,founder,regular,team,expert squad,1,,0
+144,founder,power,chat,new thread,1,,0
+144,founder,power,cost,token usage,1,,0
+144,founder,power,team,expert squad,1,,0
+145,founder,first visit,chat,new chat,1,,0
+145,founder,first visit,cost,how much did this cost,1,,0
+145,founder,first visit,team,specialists,1,,0
+146,founder,occasional,chat,create conversation,1,,0
+146,founder,occasional,cost,spending,1,,0
+146,founder,occasional,team,expert squad,1,,0
+147,founder,regular,chat,new thread,1,,0
+147,founder,regular,cost,token usage,1,,0
+147,founder,regular,team,expert squad,1,,0
+148,founder,power,chat,new thread,1,,0
+148,founder,power,cost,cost,1,,0
+148,founder,power,team,expert squad,1,,0
+149,founder,first visit,chat,create conversation,1,,0
+149,founder,first visit,cost,spending,1,,0
+149,founder,first visit,team,add expert,1,,0
+150,founder,occasional,chat,new thread,1,,0
+150,founder,occasional,cost,token usage,1,,0
+150,founder,occasional,team,add expert,1,,0
+151,founder,regular,chat,new thread,1,,0
+151,founder,regular,cost,cost,1,,0
+151,founder,regular,team,edit team,1,,0
+152,founder,power,chat,new thread,1,,0
+152,founder,power,cost,thread cost,1,,0
+152,founder,power,team,manage agents,1,,0
+153,founder,first visit,chat,ask a question,1,,0
+153,founder,first visit,cost,token usage,1,,0
+153,founder,first visit,team,add expert,1,,0
+154,founder,occasional,chat,ask a question,1,,0
+154,founder,occasional,cost,cost,1,,0
+154,founder,occasional,team,edit team,1,,0
+155,founder,regular,chat,start chat,1,,0
+155,founder,regular,cost,thread cost,1,,0
+155,founder,regular,team,manage agents,1,,0
+156,founder,power,chat,new chat,1,,0
+156,founder,power,cost,thread cost,1,,0
+156,founder,power,team,specialists,1,,0
+157,founder,first visit,chat,ask a question,1,,0
+157,founder,first visit,cost,cost,1,,0
+157,founder,first visit,team,edit team,1,,0
+158,founder,occasional,chat,start chat,1,,0
+158,founder,occasional,cost,thread cost,1,,0
+158,founder,occasional,team,manage agents,1,,0
+159,founder,regular,chat,new chat,1,,0
+159,founder,regular,cost,thread cost,1,,0
+159,founder,regular,team,specialists,1,,0
+160,founder,power,chat,create conversation,1,,0
+160,founder,power,cost,thread cost,1,,0
+160,founder,power,team,expert squad,1,,0
+161,founder,first visit,chat,new chat,1,,0
+161,founder,first visit,cost,spending,1,,0
+161,founder,first visit,team,add expert,1,,0
+162,founder,occasional,chat,create conversation,1,,0
+162,founder,occasional,cost,token usage,1,,0
+162,founder,occasional,team,edit team,1,,0
+163,founder,regular,chat,new thread,1,,0
+163,founder,regular,cost,cost,1,,0
+163,founder,regular,team,manage agents,1,,0
+164,founder,power,chat,new thread,1,,0
+164,founder,power,cost,thread cost,1,,0
+164,founder,power,team,specialists,1,,0
+165,founder,first visit,chat,create conversation,1,,0
+165,founder,first visit,cost,token usage,1,,0
+165,founder,first visit,team,edit team,1,,0
+166,founder,occasional,chat,new thread,1,,0
+166,founder,occasional,cost,cost,1,,0
+166,founder,occasional,team,manage agents,1,,0
+167,founder,regular,chat,new thread,1,,0
+167,founder,regular,cost,thread cost,1,,0
+167,founder,regular,team,specialists,1,,0
+168,founder,power,chat,new thread,1,,0
+168,founder,power,cost,thread cost,1,,0
+168,founder,power,team,expert squad,1,,0
+169,founder,first visit,chat,ask a question,1,,0
+169,founder,first visit,cost,cost,1,,0
+169,founder,first visit,team,manage agents,1,,0
+170,founder,occasional,chat,ask a question,1,,0
+170,founder,occasional,cost,thread cost,1,,0
+170,founder,occasional,team,specialists,1,,0
+171,founder,regular,chat,start chat,1,,0
+171,founder,regular,cost,thread cost,1,,0
+171,founder,regular,team,expert squad,1,,0
+172,founder,power,chat,new chat,1,,0
+172,founder,power,cost,thread cost,1,,0
+172,founder,power,team,expert squad,1,,0
+173,founder,first visit,chat,ask a question,1,,0
+173,founder,first visit,cost,how much did this cost,1,,0
+173,founder,first visit,team,specialists,1,,0
+174,founder,occasional,chat,start chat,1,,0
+174,founder,occasional,cost,how much did this cost,1,,0
+174,founder,occasional,team,expert squad,1,,0
+175,founder,regular,chat,new chat,1,,0
+175,founder,regular,cost,spending,1,,0
+175,founder,regular,team,expert squad,1,,0
+176,founder,power,chat,create conversation,1,,0
+176,founder,power,cost,token usage,1,,0
+176,founder,power,team,expert squad,1,,0
+177,founder,first visit,chat,start chat,1,,0
+177,founder,first visit,cost,how much did this cost,1,,0
+177,founder,first visit,team,add expert,1,,0
+178,founder,occasional,chat,new chat,1,,0
+178,founder,occasional,cost,spending,1,,0
+178,founder,occasional,team,add expert,1,,0
+179,founder,regular,chat,create conversation,1,,0
+179,founder,regular,cost,token usage,1,,0
+179,founder,regular,team,edit team,1,,0
+180,founder,power,chat,new thread,1,,0
+180,founder,power,cost,cost,1,,0
+180,founder,power,team,manage agents,1,,0
+181,founder,first visit,chat,create conversation,1,,0
+181,founder,first visit,cost,cost,1,,0
+181,founder,first visit,team,specialists,1,,0
+182,founder,occasional,chat,new thread,1,,0
+182,founder,occasional,cost,thread cost,1,,0
+182,founder,occasional,team,expert squad,1,,0
+183,founder,regular,chat,new thread,1,,0
+183,founder,regular,cost,thread cost,1,,0
+183,founder,regular,team,expert squad,1,,0
+184,founder,power,chat,new thread,1,,0
+184,founder,power,cost,thread cost,1,,0
+184,founder,power,team,expert squad,1,,0
+185,founder,first visit,chat,ask a question,1,,0
+185,founder,first visit,cost,how much did this cost,1,,0
+185,founder,first visit,team,add expert,1,,0
+186,founder,occasional,chat,ask a question,1,,0
+186,founder,occasional,cost,how much did this cost,1,,0
+186,founder,occasional,team,add expert,1,,0
+187,founder,regular,chat,start chat,1,,0
+187,founder,regular,cost,spending,1,,0
+187,founder,regular,team,edit team,1,,0
+188,founder,power,chat,new chat,1,,0
+188,founder,power,cost,token usage,1,,0
+188,founder,power,team,manage agents,1,,0
+189,founder,first visit,chat,ask a question,1,,0
+189,founder,first visit,cost,how much did this cost,1,,0
+189,founder,first visit,team,add expert,1,,0
+190,founder,occasional,chat,start chat,1,,0
+190,founder,occasional,cost,spending,1,,0
+190,founder,occasional,team,edit team,1,,0
+191,founder,regular,chat,new chat,1,,0
+191,founder,regular,cost,token usage,1,,0
+191,founder,regular,team,manage agents,1,,0
+192,founder,power,chat,create conversation,1,,0
+192,founder,power,cost,cost,1,,0
+192,founder,power,team,specialists,1,,0
+193,founder,first visit,chat,start chat,1,,0
+193,founder,first visit,cost,spending,1,,0
+193,founder,first visit,team,edit team,1,,0
+194,founder,occasional,chat,new chat,1,,0
+194,founder,occasional,cost,token usage,1,,0
+194,founder,occasional,team,manage agents,1,,0
+195,founder,regular,chat,create conversation,1,,0
+195,founder,regular,cost,cost,1,,0
+195,founder,regular,team,specialists,1,,0
+196,founder,power,chat,new thread,1,,0
+196,founder,power,cost,thread cost,1,,0
+196,founder,power,team,expert squad,1,,0
+197,founder,first visit,chat,new chat,1,,0
+197,founder,first visit,cost,token usage,1,,0
+197,founder,first visit,team,manage agents,1,,0
+198,founder,occasional,chat,create conversation,1,,0
+198,founder,occasional,cost,cost,1,,0
+198,founder,occasional,team,specialists,1,,0
+199,founder,regular,chat,new thread,1,,0
+199,founder,regular,cost,thread cost,1,,0
+199,founder,regular,team,expert squad,1,,0
+200,founder,power,chat,new thread,1,,0
+200,founder,power,cost,thread cost,1,,0
+200,founder,power,team,expert squad,1,,0
+201,engineer,first visit,branch,try changes separately,1,,0
+201,engineer,first visit,undo,undo changes,1,,0
+201,engineer,first visit,handoff,last session,1,,0
+202,engineer,occasional,branch,try changes separately,1,,0
+202,engineer,occasional,undo,undo,1,,0
+202,engineer,occasional,handoff,project summary,1,,0
+203,engineer,regular,branch,parallel task,1,,0
+203,engineer,regular,undo,roll back,1,,0
+203,engineer,regular,handoff,continuity log,1,,0
+204,engineer,power,branch,new branch,1,,0
+204,engineer,power,undo,restore files,1,,0
+204,engineer,power,handoff,handoff,1,,0
+205,engineer,first visit,branch,try changes separately,1,,0
+205,engineer,first visit,undo,undo,1,,0
+205,engineer,first visit,handoff,project summary,1,,0
+206,engineer,occasional,branch,parallel task,1,,0
+206,engineer,occasional,undo,roll back,1,,0
+206,engineer,occasional,handoff,continuity log,1,,0
+207,engineer,regular,branch,new branch,1,,0
+207,engineer,regular,undo,restore files,1,,0
+207,engineer,regular,handoff,handoff,1,,0
+208,engineer,power,branch,isolated thread,1,,0
+208,engineer,power,undo,rewind,1,,0
+208,engineer,power,handoff,handoff,1,,0
+209,engineer,first visit,branch,parallel task,1,,0
+209,engineer,first visit,undo,roll back,1,,0
+209,engineer,first visit,handoff,continuity log,1,,0
+210,engineer,occasional,branch,new branch,1,,0
+210,engineer,occasional,undo,restore files,1,,0
+210,engineer,occasional,handoff,handoff,1,,0
+211,engineer,regular,branch,isolated thread,1,,0
+211,engineer,regular,undo,rewind,1,,0
+211,engineer,regular,handoff,handoff,1,,0
+212,engineer,power,branch,worktree,1,,0
+212,engineer,power,undo,rewind,1,,0
+212,engineer,power,handoff,handoff,1,,0
+213,engineer,first visit,branch,new branch,1,,0
+213,engineer,first visit,undo,restore files,1,,0
+213,engineer,first visit,handoff,where did I leave off,1,,0
+214,engineer,occasional,branch,isolated thread,1,,0
+214,engineer,occasional,undo,rewind,1,,0
+214,engineer,occasional,handoff,where did I leave off,1,,0
+215,engineer,regular,branch,worktree,1,,0
+215,engineer,regular,undo,rewind,1,,0
+215,engineer,regular,handoff,last session,1,,0
+216,engineer,power,branch,worktree,1,,0
+216,engineer,power,undo,rewind,1,,0
+216,engineer,power,handoff,project summary,1,,0
+217,engineer,first visit,branch,isolated thread,1,,0
+217,engineer,first visit,undo,undo changes,1,,0
+217,engineer,first visit,handoff,where did I leave off,1,,0
+218,engineer,occasional,branch,worktree,1,,0
+218,engineer,occasional,undo,undo changes,1,,0
+218,engineer,occasional,handoff,last session,1,,0
+219,engineer,regular,branch,worktree,1,,0
+219,engineer,regular,undo,undo,1,,0
+219,engineer,regular,handoff,project summary,1,,0
+220,engineer,power,branch,worktree,1,,0
+220,engineer,power,undo,roll back,1,,0
+220,engineer,power,handoff,continuity log,1,,0
+221,engineer,first visit,branch,try changes separately,1,,0
+221,engineer,first visit,undo,roll back,1,,0
+221,engineer,first visit,handoff,where did I leave off,1,,0
+222,engineer,occasional,branch,parallel task,1,,0
+222,engineer,occasional,undo,restore files,1,,0
+222,engineer,occasional,handoff,where did I leave off,1,,0
+223,engineer,regular,branch,new branch,1,,0
+223,engineer,regular,undo,rewind,1,,0
+223,engineer,regular,handoff,last session,1,,0
+224,engineer,power,branch,isolated thread,1,,0
+224,engineer,power,undo,rewind,1,,0
+224,engineer,power,handoff,project summary,1,,0
+225,engineer,first visit,branch,parallel task,1,,0
+225,engineer,first visit,undo,restore files,1,,0
+225,engineer,first visit,handoff,where did I leave off,1,,0
+226,engineer,occasional,branch,new branch,1,,0
+226,engineer,occasional,undo,rewind,1,,0
+226,engineer,occasional,handoff,last session,1,,0
+227,engineer,regular,branch,isolated thread,1,,0
+227,engineer,regular,undo,rewind,1,,0
+227,engineer,regular,handoff,project summary,1,,0
+228,engineer,power,branch,worktree,1,,0
+228,engineer,power,undo,rewind,1,,0
+228,engineer,power,handoff,continuity log,1,,0
+229,engineer,first visit,branch,new branch,1,,0
+229,engineer,first visit,undo,undo changes,1,,0
+229,engineer,first visit,handoff,last session,1,,0
+230,engineer,occasional,branch,isolated thread,1,,0
+230,engineer,occasional,undo,undo changes,1,,0
+230,engineer,occasional,handoff,project summary,1,,0
+231,engineer,regular,branch,worktree,1,,0
+231,engineer,regular,undo,undo,1,,0
+231,engineer,regular,handoff,continuity log,1,,0
+232,engineer,power,branch,worktree,1,,0
+232,engineer,power,undo,roll back,1,,0
+232,engineer,power,handoff,handoff,1,,0
+233,engineer,first visit,branch,isolated thread,1,,0
+233,engineer,first visit,undo,undo changes,1,,0
+233,engineer,first visit,handoff,project summary,1,,0
+234,engineer,occasional,branch,worktree,1,,0
+234,engineer,occasional,undo,undo,1,,0
+234,engineer,occasional,handoff,continuity log,1,,0
+235,engineer,regular,branch,worktree,1,,0
+235,engineer,regular,undo,roll back,1,,0
+235,engineer,regular,handoff,handoff,1,,0
+236,engineer,power,branch,worktree,1,,0
+236,engineer,power,undo,restore files,1,,0
+236,engineer,power,handoff,handoff,1,,0
+237,engineer,first visit,branch,try changes separately,1,,0
+237,engineer,first visit,undo,undo,1,,0
+237,engineer,first visit,handoff,continuity log,1,,0
+238,engineer,occasional,branch,try changes separately,1,,0
+238,engineer,occasional,undo,roll back,1,,0
+238,engineer,occasional,handoff,handoff,1,,0
+239,engineer,regular,branch,parallel task,1,,0
+239,engineer,regular,undo,restore files,1,,0
+239,engineer,regular,handoff,handoff,1,,0
+240,engineer,power,branch,new branch,1,,0
+240,engineer,power,undo,rewind,1,,0
+240,engineer,power,handoff,handoff,1,,0
+241,engineer,first visit,branch,parallel task,1,,0
+241,engineer,first visit,undo,undo changes,1,,0
+241,engineer,first visit,handoff,project summary,1,,0
+242,engineer,occasional,branch,new branch,1,,0
+242,engineer,occasional,undo,undo changes,1,,0
+242,engineer,occasional,handoff,continuity log,1,,0
+243,engineer,regular,branch,isolated thread,1,,0
+243,engineer,regular,undo,undo,1,,0
+243,engineer,regular,handoff,handoff,1,,0
+244,engineer,power,branch,worktree,1,,0
+244,engineer,power,undo,roll back,1,,0
+244,engineer,power,handoff,handoff,1,,0
+245,engineer,first visit,branch,new branch,1,,0
+245,engineer,first visit,undo,undo changes,1,,0
+245,engineer,first visit,handoff,continuity log,1,,0
+246,engineer,occasional,branch,isolated thread,1,,0
+246,engineer,occasional,undo,undo,1,,0
+246,engineer,occasional,handoff,handoff,1,,0
+247,engineer,regular,branch,worktree,1,,0
+247,engineer,regular,undo,roll back,1,,0
+247,engineer,regular,handoff,handoff,1,,0
+248,engineer,power,branch,worktree,1,,0
+248,engineer,power,undo,restore files,1,,0
+248,engineer,power,handoff,handoff,1,,0
+249,engineer,first visit,branch,isolated thread,1,,0
+249,engineer,first visit,undo,undo,1,,0
+249,engineer,first visit,handoff,where did I leave off,1,,0
+250,engineer,occasional,branch,worktree,1,,0
+250,engineer,occasional,undo,roll back,1,,0
+250,engineer,occasional,handoff,where did I leave off,1,,0
+251,engineer,regular,branch,worktree,1,,0
+251,engineer,regular,undo,restore files,1,,0
+251,engineer,regular,handoff,last session,1,,0
+252,engineer,power,branch,worktree,1,,0
+252,engineer,power,undo,rewind,1,,0
+252,engineer,power,handoff,project summary,1,,0
+253,engineer,first visit,branch,try changes separately,1,,0
+253,engineer,first visit,undo,roll back,1,,0
+253,engineer,first visit,handoff,where did I leave off,1,,0
+254,engineer,occasional,branch,try changes separately,1,,0
+254,engineer,occasional,undo,restore files,1,,0
+254,engineer,occasional,handoff,last session,1,,0
+255,engineer,regular,branch,parallel task,1,,0
+255,engineer,regular,undo,rewind,1,,0
+255,engineer,regular,handoff,project summary,1,,0
+256,engineer,power,branch,new branch,1,,0
+256,engineer,power,undo,rewind,1,,0
+256,engineer,power,handoff,continuity log,1,,0
+257,engineer,first visit,branch,try changes separately,1,,0
+257,engineer,first visit,undo,restore files,1,,0
+257,engineer,first visit,handoff,last session,1,,0
+258,engineer,occasional,branch,parallel task,1,,0
+258,engineer,occasional,undo,rewind,1,,0
+258,engineer,occasional,handoff,project summary,1,,0
+259,engineer,regular,branch,new branch,1,,0
+259,engineer,regular,undo,rewind,1,,0
+259,engineer,regular,handoff,continuity log,1,,0
+260,engineer,power,branch,isolated thread,1,,0
+260,engineer,power,undo,rewind,1,,0
+260,engineer,power,handoff,handoff,1,,0
+261,engineer,first visit,branch,new branch,1,,0
+261,engineer,first visit,undo,undo,1,,0
+261,engineer,first visit,handoff,where did I leave off,1,,0
+262,engineer,occasional,branch,isolated thread,1,,0
+262,engineer,occasional,undo,roll back,1,,0
+262,engineer,occasional,handoff,last session,1,,0
+263,engineer,regular,branch,worktree,1,,0
+263,engineer,regular,undo,restore files,1,,0
+263,engineer,regular,handoff,project summary,1,,0
+264,engineer,power,branch,worktree,1,,0
+264,engineer,power,undo,rewind,1,,0
+264,engineer,power,handoff,continuity log,1,,0
+265,engineer,first visit,branch,isolated thread,1,,0
+265,engineer,first visit,undo,roll back,1,,0
+265,engineer,first visit,handoff,last session,1,,0
+266,engineer,occasional,branch,worktree,1,,0
+266,engineer,occasional,undo,restore files,1,,0
+266,engineer,occasional,handoff,project summary,1,,0
+267,engineer,regular,branch,worktree,1,,0
+267,engineer,regular,undo,rewind,1,,0
+267,engineer,regular,handoff,continuity log,1,,0
+268,engineer,power,branch,worktree,1,,0
+268,engineer,power,undo,rewind,1,,0
+268,engineer,power,handoff,handoff,1,,0
+269,engineer,first visit,branch,try changes separately,1,,0
+269,engineer,first visit,undo,restore files,1,,0
+269,engineer,first visit,handoff,project summary,1,,0
+270,engineer,occasional,branch,try changes separately,1,,0
+270,engineer,occasional,undo,rewind,1,,0
+270,engineer,occasional,handoff,continuity log,1,,0
+271,engineer,regular,branch,parallel task,1,,0
+271,engineer,regular,undo,rewind,1,,0
+271,engineer,regular,handoff,handoff,1,,0
+272,engineer,power,branch,new branch,1,,0
+272,engineer,power,undo,rewind,1,,0
+272,engineer,power,handoff,handoff,1,,0
+273,engineer,first visit,branch,try changes separately,1,,0
+273,engineer,first visit,undo,undo changes,1,,0
+273,engineer,first visit,handoff,continuity log,1,,0
+274,engineer,occasional,branch,parallel task,1,,0
+274,engineer,occasional,undo,undo changes,1,,0
+274,engineer,occasional,handoff,handoff,1,,0
+275,engineer,regular,branch,new branch,1,,0
+275,engineer,regular,undo,undo,1,,0
+275,engineer,regular,handoff,handoff,1,,0
+276,engineer,power,branch,isolated thread,1,,0
+276,engineer,power,undo,roll back,1,,0
+276,engineer,power,handoff,handoff,1,,0
+277,engineer,first visit,branch,parallel task,1,,0
+277,engineer,first visit,undo,undo changes,1,,0
+277,engineer,first visit,handoff,where did I leave off,1,,0
+278,engineer,occasional,branch,new branch,1,,0
+278,engineer,occasional,undo,undo,1,,0
+278,engineer,occasional,handoff,where did I leave off,1,,0
+279,engineer,regular,branch,isolated thread,1,,0
+279,engineer,regular,undo,roll back,1,,0
+279,engineer,regular,handoff,last session,1,,0
+280,engineer,power,branch,worktree,1,,0
+280,engineer,power,undo,restore files,1,,0
+280,engineer,power,handoff,project summary,1,,0
+281,engineer,first visit,branch,isolated thread,1,,0
+281,engineer,first visit,undo,restore files,1,,0
+281,engineer,first visit,handoff,continuity log,1,,0
+282,engineer,occasional,branch,worktree,1,,0
+282,engineer,occasional,undo,rewind,1,,0
+282,engineer,occasional,handoff,handoff,1,,0
+283,engineer,regular,branch,worktree,1,,0
+283,engineer,regular,undo,rewind,1,,0
+283,engineer,regular,handoff,handoff,1,,0
+284,engineer,power,branch,worktree,1,,0
+284,engineer,power,undo,rewind,1,,0
+284,engineer,power,handoff,handoff,1,,0
+285,engineer,first visit,branch,try changes separately,1,,0
+285,engineer,first visit,undo,undo changes,1,,0
+285,engineer,first visit,handoff,where did I leave off,1,,0
+286,engineer,occasional,branch,try changes separately,1,,0
+286,engineer,occasional,undo,undo changes,1,,0
+286,engineer,occasional,handoff,where did I leave off,1,,0
+287,engineer,regular,branch,parallel task,1,,0
+287,engineer,regular,undo,undo,1,,0
+287,engineer,regular,handoff,last session,1,,0
+288,engineer,power,branch,new branch,1,,0
+288,engineer,power,undo,roll back,1,,0
+288,engineer,power,handoff,project summary,1,,0
+289,engineer,first visit,branch,try changes separately,1,,0
+289,engineer,first visit,undo,undo changes,1,,0
+289,engineer,first visit,handoff,where did I leave off,1,,0
+290,engineer,occasional,branch,parallel task,1,,0
+290,engineer,occasional,undo,undo,1,,0
+290,engineer,occasional,handoff,last session,1,,0
+291,engineer,regular,branch,new branch,1,,0
+291,engineer,regular,undo,roll back,1,,0
+291,engineer,regular,handoff,project summary,1,,0
+292,engineer,power,branch,isolated thread,1,,0
+292,engineer,power,undo,restore files,1,,0
+292,engineer,power,handoff,continuity log,1,,0
+293,engineer,first visit,branch,parallel task,1,,0
+293,engineer,first visit,undo,undo,1,,0
+293,engineer,first visit,handoff,last session,1,,0
+294,engineer,occasional,branch,new branch,1,,0
+294,engineer,occasional,undo,roll back,1,,0
+294,engineer,occasional,handoff,project summary,1,,0
+295,engineer,regular,branch,isolated thread,1,,0
+295,engineer,regular,undo,restore files,1,,0
+295,engineer,regular,handoff,continuity log,1,,0
+296,engineer,power,branch,worktree,1,,0
+296,engineer,power,undo,rewind,1,,0
+296,engineer,power,handoff,handoff,1,,0
+297,engineer,first visit,branch,new branch,1,,0
+297,engineer,first visit,undo,roll back,1,,0
+297,engineer,first visit,handoff,project summary,1,,0
+298,engineer,occasional,branch,isolated thread,1,,0
+298,engineer,occasional,undo,restore files,1,,0
+298,engineer,occasional,handoff,continuity log,1,,0
+299,engineer,regular,branch,worktree,1,,0
+299,engineer,regular,undo,rewind,1,,0
+299,engineer,regular,handoff,handoff,1,,0
+300,engineer,power,branch,worktree,1,,0
+300,engineer,power,undo,rewind,1,,0
+300,engineer,power,handoff,handoff,1,,0
+301,designer,first visit,chat,ask a question,1,,0
+301,designer,first visit,share,share chat,1,,0
+301,designer,first visit,undo,undo,1,,0
+302,designer,occasional,chat,ask a question,1,,0
+302,designer,occasional,share,download chat,1,,0
+302,designer,occasional,undo,roll back,1,,0
+303,designer,regular,chat,start chat,1,,0
+303,designer,regular,share,save conversation,1,,0
+303,designer,regular,undo,restore files,1,,0
+304,designer,power,chat,new chat,1,,0
+304,designer,power,share,export markdown,1,,0
+304,designer,power,undo,rewind,1,,0
+305,designer,first visit,chat,ask a question,1,,0
+305,designer,first visit,share,download chat,1,,0
+305,designer,first visit,undo,roll back,1,,0
+306,designer,occasional,chat,start chat,1,,0
+306,designer,occasional,share,save conversation,1,,0
+306,designer,occasional,undo,restore files,1,,0
+307,designer,regular,chat,new chat,1,,0
+307,designer,regular,share,export markdown,1,,0
+307,designer,regular,undo,rewind,1,,0
+308,designer,power,chat,create conversation,1,,0
+308,designer,power,share,export thread,1,,0
+308,designer,power,undo,rewind,1,,0
+309,designer,first visit,chat,start chat,1,,0
+309,designer,first visit,share,save conversation,1,,0
+309,designer,first visit,undo,restore files,1,,0
+310,designer,occasional,chat,new chat,1,,0
+310,designer,occasional,share,export markdown,1,,0
+310,designer,occasional,undo,rewind,1,,0
+311,designer,regular,chat,create conversation,1,,0
+311,designer,regular,share,export thread,1,,0
+311,designer,regular,undo,rewind,1,,0
+312,designer,power,chat,new thread,1,,0
+312,designer,power,share,export thread,1,,0
+312,designer,power,undo,rewind,1,,0
+313,designer,first visit,chat,new chat,1,,0
+313,designer,first visit,share,export markdown,1,,0
+313,designer,first visit,undo,undo changes,1,,0
+314,designer,occasional,chat,create conversation,1,,0
+314,designer,occasional,share,export thread,1,,0
+314,designer,occasional,undo,undo changes,1,,0
+315,designer,regular,chat,new thread,1,,0
+315,designer,regular,share,export thread,1,,0
+315,designer,regular,undo,undo,1,,0
+316,designer,power,chat,new thread,1,,0
+316,designer,power,share,export thread,1,,0
+316,designer,power,undo,roll back,1,,0
+317,designer,first visit,chat,create conversation,1,,0
+317,designer,first visit,share,share chat,1,,0
+317,designer,first visit,undo,undo changes,1,,0
+318,designer,occasional,chat,new thread,1,,0
+318,designer,occasional,share,share chat,1,,0
+318,designer,occasional,undo,undo,1,,0
+319,designer,regular,chat,new thread,1,,0
+319,designer,regular,share,download chat,1,,0
+319,designer,regular,undo,roll back,1,,0
+320,designer,power,chat,new thread,1,,0
+320,designer,power,share,save conversation,1,,0
+320,designer,power,undo,restore files,1,,0
+321,designer,first visit,chat,ask a question,1,,0
+321,designer,first visit,share,save conversation,1,,0
+321,designer,first visit,undo,undo changes,1,,0
+322,designer,occasional,chat,start chat,1,,0
+322,designer,occasional,share,export markdown,1,,0
+322,designer,occasional,undo,undo changes,1,,0
+323,designer,regular,chat,new chat,1,,0
+323,designer,regular,share,export thread,1,,0
+323,designer,regular,undo,undo,1,,0
+324,designer,power,chat,create conversation,1,,0
+324,designer,power,share,export thread,1,,0
+324,designer,power,undo,roll back,1,,0
+325,designer,first visit,chat,start chat,1,,0
+325,designer,first visit,share,export markdown,1,,0
+325,designer,first visit,undo,undo changes,1,,0
+326,designer,occasional,chat,new chat,1,,0
+326,designer,occasional,share,export thread,1,,0
+326,designer,occasional,undo,undo,1,,0
+327,designer,regular,chat,create conversation,1,,0
+327,designer,regular,share,export thread,1,,0
+327,designer,regular,undo,roll back,1,,0
+328,designer,power,chat,new thread,1,,0
+328,designer,power,share,export thread,1,,0
+328,designer,power,undo,restore files,1,,0
+329,designer,first visit,chat,new chat,1,,0
+329,designer,first visit,share,share chat,1,,0
+329,designer,first visit,undo,undo,1,,0
+330,designer,occasional,chat,create conversation,1,,0
+330,designer,occasional,share,share chat,1,,0
+330,designer,occasional,undo,roll back,1,,0
+331,designer,regular,chat,new thread,1,,0
+331,designer,regular,share,download chat,1,,0
+331,designer,regular,undo,restore files,1,,0
+332,designer,power,chat,new thread,1,,0
+332,designer,power,share,save conversation,1,,0
+332,designer,power,undo,rewind,1,,0
+333,designer,first visit,chat,create conversation,1,,0
+333,designer,first visit,share,share chat,1,,0
+333,designer,first visit,undo,roll back,1,,0
+334,designer,occasional,chat,new thread,1,,0
+334,designer,occasional,share,download chat,1,,0
+334,designer,occasional,undo,restore files,1,,0
+335,designer,regular,chat,new thread,1,,0
+335,designer,regular,share,save conversation,1,,0
+335,designer,regular,undo,rewind,1,,0
+336,designer,power,chat,new thread,1,,0
+336,designer,power,share,export markdown,1,,0
+336,designer,power,undo,rewind,1,,0
+337,designer,first visit,chat,ask a question,1,,0
+337,designer,first visit,share,download chat,1,,0
+337,designer,first visit,undo,restore files,1,,0
+338,designer,occasional,chat,ask a question,1,,0
+338,designer,occasional,share,save conversation,1,,0
+338,designer,occasional,undo,rewind,1,,0
+339,designer,regular,chat,start chat,1,,0
+339,designer,regular,share,export markdown,1,,0
+339,designer,regular,undo,rewind,1,,0
+340,designer,power,chat,new chat,1,,0
+340,designer,power,share,export thread,1,,0
+340,designer,power,undo,rewind,1,,0
+341,designer,first visit,chat,start chat,1,,0
+341,designer,first visit,share,share chat,1,,0
+341,designer,first visit,undo,roll back,1,,0
+342,designer,occasional,chat,new chat,1,,0
+342,designer,occasional,share,share chat,1,,0
+342,designer,occasional,undo,restore files,1,,0
+343,designer,regular,chat,create conversation,1,,0
+343,designer,regular,share,download chat,1,,0
+343,designer,regular,undo,rewind,1,,0
+344,designer,power,chat,new thread,1,,0
+344,designer,power,share,save conversation,1,,0
+344,designer,power,undo,rewind,1,,0
+345,designer,first visit,chat,new chat,1,,0
+345,designer,first visit,share,share chat,1,,0
+345,designer,first visit,undo,restore files,1,,0
+346,designer,occasional,chat,create conversation,1,,0
+346,designer,occasional,share,download chat,1,,0
+346,designer,occasional,undo,rewind,1,,0
+347,designer,regular,chat,new thread,1,,0
+347,designer,regular,share,save conversation,1,,0
+347,designer,regular,undo,rewind,1,,0
+348,designer,power,chat,new thread,1,,0
+348,designer,power,share,export markdown,1,,0
+348,designer,power,undo,rewind,1,,0
+349,designer,first visit,chat,create conversation,1,,0
+349,designer,first visit,share,download chat,1,,0
+349,designer,first visit,undo,undo changes,1,,0
+350,designer,occasional,chat,new thread,1,,0
+350,designer,occasional,share,save conversation,1,,0
+350,designer,occasional,undo,undo changes,1,,0
+351,designer,regular,chat,new thread,1,,0
+351,designer,regular,share,export markdown,1,,0
+351,designer,regular,undo,undo,1,,0
+352,designer,power,chat,new thread,1,,0
+352,designer,power,share,export thread,1,,0
+352,designer,power,undo,roll back,1,,0
+353,designer,first visit,chat,ask a question,1,,0
+353,designer,first visit,share,save conversation,1,,0
+353,designer,first visit,undo,undo changes,1,,0
+354,designer,occasional,chat,ask a question,1,,0
+354,designer,occasional,share,export markdown,1,,0
+354,designer,occasional,undo,undo,1,,0
+355,designer,regular,chat,start chat,1,,0
+355,designer,regular,share,export thread,1,,0
+355,designer,regular,undo,roll back,1,,0
+356,designer,power,chat,new chat,1,,0
+356,designer,power,share,export thread,1,,0
+356,designer,power,undo,restore files,1,,0
+357,designer,first visit,chat,ask a question,1,,0
+357,designer,first visit,share,export markdown,1,,0
+357,designer,first visit,undo,undo,1,,0
+358,designer,occasional,chat,start chat,1,,0
+358,designer,occasional,share,export thread,1,,0
+358,designer,occasional,undo,roll back,1,,0
+359,designer,regular,chat,new chat,1,,0
+359,designer,regular,share,export thread,1,,0
+359,designer,regular,undo,restore files,1,,0
+360,designer,power,chat,create conversation,1,,0
+360,designer,power,share,export thread,1,,0
+360,designer,power,undo,rewind,1,,0
+361,designer,first visit,chat,new chat,1,,0
+361,designer,first visit,share,download chat,1,,0
+361,designer,first visit,undo,undo changes,1,,0
+362,designer,occasional,chat,create conversation,1,,0
+362,designer,occasional,share,save conversation,1,,0
+362,designer,occasional,undo,undo,1,,0
+363,designer,regular,chat,new thread,1,,0
+363,designer,regular,share,export markdown,1,,0
+363,designer,regular,undo,roll back,1,,0
+364,designer,power,chat,new thread,1,,0
+364,designer,power,share,export thread,1,,0
+364,designer,power,undo,restore files,1,,0
+365,designer,first visit,chat,create conversation,1,,0
+365,designer,first visit,share,save conversation,1,,0
+365,designer,first visit,undo,undo,1,,0
+366,designer,occasional,chat,new thread,1,,0
+366,designer,occasional,share,export markdown,1,,0
+366,designer,occasional,undo,roll back,1,,0
+367,designer,regular,chat,new thread,1,,0
+367,designer,regular,share,export thread,1,,0
+367,designer,regular,undo,restore files,1,,0
+368,designer,power,chat,new thread,1,,0
+368,designer,power,share,export thread,1,,0
+368,designer,power,undo,rewind,1,,0
+369,designer,first visit,chat,ask a question,1,,0
+369,designer,first visit,share,export markdown,1,,0
+369,designer,first visit,undo,roll back,1,,0
+370,designer,occasional,chat,ask a question,1,,0
+370,designer,occasional,share,export thread,1,,0
+370,designer,occasional,undo,restore files,1,,0
+371,designer,regular,chat,start chat,1,,0
+371,designer,regular,share,export thread,1,,0
+371,designer,regular,undo,rewind,1,,0
+372,designer,power,chat,new chat,1,,0
+372,designer,power,share,export thread,1,,0
+372,designer,power,undo,rewind,1,,0
+373,designer,first visit,chat,ask a question,1,,0
+373,designer,first visit,share,share chat,1,,0
+373,designer,first visit,undo,restore files,1,,0
+374,designer,occasional,chat,start chat,1,,0
+374,designer,occasional,share,share chat,1,,0
+374,designer,occasional,undo,rewind,1,,0
+375,designer,regular,chat,new chat,1,,0
+375,designer,regular,share,download chat,1,,0
+375,designer,regular,undo,rewind,1,,0
+376,designer,power,chat,create conversation,1,,0
+376,designer,power,share,save conversation,1,,0
+376,designer,power,undo,rewind,1,,0
+377,designer,first visit,chat,start chat,1,,0
+377,designer,first visit,share,share chat,1,,0
+377,designer,first visit,undo,undo changes,1,,0
+378,designer,occasional,chat,new chat,1,,0
+378,designer,occasional,share,download chat,1,,0
+378,designer,occasional,undo,undo changes,1,,0
+379,designer,regular,chat,create conversation,1,,0
+379,designer,regular,share,save conversation,1,,0
+379,designer,regular,undo,undo,1,,0
+380,designer,power,chat,new thread,1,,0
+380,designer,power,share,export markdown,1,,0
+380,designer,power,undo,roll back,1,,0
+381,designer,first visit,chat,create conversation,1,,0
+381,designer,first visit,share,export markdown,1,,0
+381,designer,first visit,undo,restore files,1,,0
+382,designer,occasional,chat,new thread,1,,0
+382,designer,occasional,share,export thread,1,,0
+382,designer,occasional,undo,rewind,1,,0
+383,designer,regular,chat,new thread,1,,0
+383,designer,regular,share,export thread,1,,0
+383,designer,regular,undo,rewind,1,,0
+384,designer,power,chat,new thread,1,,0
+384,designer,power,share,export thread,1,,0
+384,designer,power,undo,rewind,1,,0
+385,designer,first visit,chat,ask a question,1,,0
+385,designer,first visit,share,share chat,1,,0
+385,designer,first visit,undo,undo changes,1,,0
+386,designer,occasional,chat,ask a question,1,,0
+386,designer,occasional,share,share chat,1,,0
+386,designer,occasional,undo,undo changes,1,,0
+387,designer,regular,chat,start chat,1,,0
+387,designer,regular,share,download chat,1,,0
+387,designer,regular,undo,undo,1,,0
+388,designer,power,chat,new chat,1,,0
+388,designer,power,share,save conversation,1,,0
+388,designer,power,undo,roll back,1,,0
+389,designer,first visit,chat,ask a question,1,,0
+389,designer,first visit,share,share chat,1,,0
+389,designer,first visit,undo,undo changes,1,,0
+390,designer,occasional,chat,start chat,1,,0
+390,designer,occasional,share,download chat,1,,0
+390,designer,occasional,undo,undo,1,,0
+391,designer,regular,chat,new chat,1,,0
+391,designer,regular,share,save conversation,1,,0
+391,designer,regular,undo,roll back,1,,0
+392,designer,power,chat,create conversation,1,,0
+392,designer,power,share,export markdown,1,,0
+392,designer,power,undo,restore files,1,,0
+393,designer,first visit,chat,start chat,1,,0
+393,designer,first visit,share,download chat,1,,0
+393,designer,first visit,undo,undo,1,,0
+394,designer,occasional,chat,new chat,1,,0
+394,designer,occasional,share,save conversation,1,,0
+394,designer,occasional,undo,roll back,1,,0
+395,designer,regular,chat,create conversation,1,,0
+395,designer,regular,share,export markdown,1,,0
+395,designer,regular,undo,restore files,1,,0
+396,designer,power,chat,new thread,1,,0
+396,designer,power,share,export thread,1,,0
+396,designer,power,undo,rewind,1,,0
+397,designer,first visit,chat,new chat,1,,0
+397,designer,first visit,share,save conversation,1,,0
+397,designer,first visit,undo,roll back,1,,0
+398,designer,occasional,chat,create conversation,1,,0
+398,designer,occasional,share,export markdown,1,,0
+398,designer,occasional,undo,restore files,1,,0
+399,designer,regular,chat,new thread,1,,0
+399,designer,regular,share,export thread,1,,0
+399,designer,regular,undo,rewind,1,,0
+400,designer,power,chat,new thread,1,,0
+400,designer,power,share,export thread,1,,0
+400,designer,power,undo,rewind,1,,0
+401,lead,first visit,team,add expert,1,,0
+401,lead,first visit,forum,ask the team,1,,0
+401,lead,first visit,handoff,last session,1,,0
+402,lead,occasional,team,add expert,1,,0
+402,lead,occasional,forum,debate,1,,0
+402,lead,occasional,handoff,project summary,1,,0
+403,lead,regular,team,edit team,1,,0
+403,lead,regular,forum,team discussion,1,,0
+403,lead,regular,handoff,continuity log,1,,0
+404,lead,power,team,manage agents,1,,0
+404,lead,power,forum,roundtable,1,,0
+404,lead,power,handoff,handoff,1,,0
+405,lead,first visit,team,add expert,1,,0
+405,lead,first visit,forum,debate,1,,0
+405,lead,first visit,handoff,project summary,1,,0
+406,lead,occasional,team,edit team,1,,0
+406,lead,occasional,forum,team discussion,1,,0
+406,lead,occasional,handoff,continuity log,1,,0
+407,lead,regular,team,manage agents,1,,0
+407,lead,regular,forum,roundtable,1,,0
+407,lead,regular,handoff,handoff,1,,0
+408,lead,power,team,specialists,1,,0
+408,lead,power,forum,team forum,1,,0
+408,lead,power,handoff,handoff,1,,0
+409,lead,first visit,team,edit team,1,,0
+409,lead,first visit,forum,team discussion,1,,0
+409,lead,first visit,handoff,continuity log,1,,0
+410,lead,occasional,team,manage agents,1,,0
+410,lead,occasional,forum,roundtable,1,,0
+410,lead,occasional,handoff,handoff,1,,0
+411,lead,regular,team,specialists,1,,0
+411,lead,regular,forum,team forum,1,,0
+411,lead,regular,handoff,handoff,1,,0
+412,lead,power,team,expert squad,1,,0
+412,lead,power,forum,team forum,1,,0
+412,lead,power,handoff,handoff,1,,0
+413,lead,first visit,team,manage agents,1,,0
+413,lead,first visit,forum,roundtable,1,,0
+413,lead,first visit,handoff,where did I leave off,1,,0
+414,lead,occasional,team,specialists,1,,0
+414,lead,occasional,forum,team forum,1,,0
+414,lead,occasional,handoff,where did I leave off,1,,0
+415,lead,regular,team,expert squad,1,,0
+415,lead,regular,forum,team forum,1,,0
+415,lead,regular,handoff,last session,1,,0
+416,lead,power,team,expert squad,1,,0
+416,lead,power,forum,team forum,1,,0
+416,lead,power,handoff,project summary,1,,0
+417,lead,first visit,team,specialists,1,,0
+417,lead,first visit,forum,ask the team,1,,0
+417,lead,first visit,handoff,where did I leave off,1,,0
+418,lead,occasional,team,expert squad,1,,0
+418,lead,occasional,forum,ask the team,1,,0
+418,lead,occasional,handoff,last session,1,,0
+419,lead,regular,team,expert squad,1,,0
+419,lead,regular,forum,debate,1,,0
+419,lead,regular,handoff,project summary,1,,0
+420,lead,power,team,expert squad,1,,0
+420,lead,power,forum,team discussion,1,,0
+420,lead,power,handoff,continuity log,1,,0
+421,lead,first visit,team,add expert,1,,0
+421,lead,first visit,forum,team discussion,1,,0
+421,lead,first visit,handoff,where did I leave off,1,,0
+422,lead,occasional,team,edit team,1,,0
+422,lead,occasional,forum,roundtable,1,,0
+422,lead,occasional,handoff,where did I leave off,1,,0
+423,lead,regular,team,manage agents,1,,0
+423,lead,regular,forum,team forum,1,,0
+423,lead,regular,handoff,last session,1,,0
+424,lead,power,team,specialists,1,,0
+424,lead,power,forum,team forum,1,,0
+424,lead,power,handoff,project summary,1,,0
+425,lead,first visit,team,edit team,1,,0
+425,lead,first visit,forum,roundtable,1,,0
+425,lead,first visit,handoff,where did I leave off,1,,0
+426,lead,occasional,team,manage agents,1,,0
+426,lead,occasional,forum,team forum,1,,0
+426,lead,occasional,handoff,last session,1,,0
+427,lead,regular,team,specialists,1,,0
+427,lead,regular,forum,team forum,1,,0
+427,lead,regular,handoff,project summary,1,,0
+428,lead,power,team,expert squad,1,,0
+428,lead,power,forum,team forum,1,,0
+428,lead,power,handoff,continuity log,1,,0
+429,lead,first visit,team,manage agents,1,,0
+429,lead,first visit,forum,ask the team,1,,0
+429,lead,first visit,handoff,last session,1,,0
+430,lead,occasional,team,specialists,1,,0
+430,lead,occasional,forum,ask the team,1,,0
+430,lead,occasional,handoff,project summary,1,,0
+431,lead,regular,team,expert squad,1,,0
+431,lead,regular,forum,debate,1,,0
+431,lead,regular,handoff,continuity log,1,,0
+432,lead,power,team,expert squad,1,,0
+432,lead,power,forum,team discussion,1,,0
+432,lead,power,handoff,handoff,1,,0
+433,lead,first visit,team,specialists,1,,0
+433,lead,first visit,forum,ask the team,1,,0
+433,lead,first visit,handoff,project summary,1,,0
+434,lead,occasional,team,expert squad,1,,0
+434,lead,occasional,forum,debate,1,,0
+434,lead,occasional,handoff,continuity log,1,,0
+435,lead,regular,team,expert squad,1,,0
+435,lead,regular,forum,team discussion,1,,0
+435,lead,regular,handoff,handoff,1,,0
+436,lead,power,team,expert squad,1,,0
+436,lead,power,forum,roundtable,1,,0
+436,lead,power,handoff,handoff,1,,0
+437,lead,first visit,team,add expert,1,,0
+437,lead,first visit,forum,debate,1,,0
+437,lead,first visit,handoff,continuity log,1,,0
+438,lead,occasional,team,add expert,1,,0
+438,lead,occasional,forum,team discussion,1,,0
+438,lead,occasional,handoff,handoff,1,,0
+439,lead,regular,team,edit team,1,,0
+439,lead,regular,forum,roundtable,1,,0
+439,lead,regular,handoff,handoff,1,,0
+440,lead,power,team,manage agents,1,,0
+440,lead,power,forum,team forum,1,,0
+440,lead,power,handoff,handoff,1,,0
+441,lead,first visit,team,edit team,1,,0
+441,lead,first visit,forum,ask the team,1,,0
+441,lead,first visit,handoff,project summary,1,,0
+442,lead,occasional,team,manage agents,1,,0
+442,lead,occasional,forum,ask the team,1,,0
+442,lead,occasional,handoff,continuity log,1,,0
+443,lead,regular,team,specialists,1,,0
+443,lead,regular,forum,debate,1,,0
+443,lead,regular,handoff,handoff,1,,0
+444,lead,power,team,expert squad,1,,0
+444,lead,power,forum,team discussion,1,,0
+444,lead,power,handoff,handoff,1,,0
+445,lead,first visit,team,manage agents,1,,0
+445,lead,first visit,forum,ask the team,1,,0
+445,lead,first visit,handoff,continuity log,1,,0
+446,lead,occasional,team,specialists,1,,0
+446,lead,occasional,forum,debate,1,,0
+446,lead,occasional,handoff,handoff,1,,0
+447,lead,regular,team,expert squad,1,,0
+447,lead,regular,forum,team discussion,1,,0
+447,lead,regular,handoff,handoff,1,,0
+448,lead,power,team,expert squad,1,,0
+448,lead,power,forum,roundtable,1,,0
+448,lead,power,handoff,handoff,1,,0
+449,lead,first visit,team,specialists,1,,0
+449,lead,first visit,forum,debate,1,,0
+449,lead,first visit,handoff,where did I leave off,1,,0
+450,lead,occasional,team,expert squad,1,,0
+450,lead,occasional,forum,team discussion,1,,0
+450,lead,occasional,handoff,where did I leave off,1,,0
+451,lead,regular,team,expert squad,1,,0
+451,lead,regular,forum,roundtable,1,,0
+451,lead,regular,handoff,last session,1,,0
+452,lead,power,team,expert squad,1,,0
+452,lead,power,forum,team forum,1,,0
+452,lead,power,handoff,project summary,1,,0
+453,lead,first visit,team,add expert,1,,0
+453,lead,first visit,forum,team discussion,1,,0
+453,lead,first visit,handoff,where did I leave off,1,,0
+454,lead,occasional,team,add expert,1,,0
+454,lead,occasional,forum,roundtable,1,,0
+454,lead,occasional,handoff,last session,1,,0
+455,lead,regular,team,edit team,1,,0
+455,lead,regular,forum,team forum,1,,0
+455,lead,regular,handoff,project summary,1,,0
+456,lead,power,team,manage agents,1,,0
+456,lead,power,forum,team forum,1,,0
+456,lead,power,handoff,continuity log,1,,0
+457,lead,first visit,team,add expert,1,,0
+457,lead,first visit,forum,roundtable,1,,0
+457,lead,first visit,handoff,last session,1,,0
+458,lead,occasional,team,edit team,1,,0
+458,lead,occasional,forum,team forum,1,,0
+458,lead,occasional,handoff,project summary,1,,0
+459,lead,regular,team,manage agents,1,,0
+459,lead,regular,forum,team forum,1,,0
+459,lead,regular,handoff,continuity log,1,,0
+460,lead,power,team,specialists,1,,0
+460,lead,power,forum,team forum,1,,0
+460,lead,power,handoff,handoff,1,,0
+461,lead,first visit,team,manage agents,1,,0
+461,lead,first visit,forum,debate,1,,0
+461,lead,first visit,handoff,where did I leave off,1,,0
+462,lead,occasional,team,specialists,1,,0
+462,lead,occasional,forum,team discussion,1,,0
+462,lead,occasional,handoff,last session,1,,0
+463,lead,regular,team,expert squad,1,,0
+463,lead,regular,forum,roundtable,1,,0
+463,lead,regular,handoff,project summary,1,,0
+464,lead,power,team,expert squad,1,,0
+464,lead,power,forum,team forum,1,,0
+464,lead,power,handoff,continuity log,1,,0
+465,lead,first visit,team,specialists,1,,0
+465,lead,first visit,forum,team discussion,1,,0
+465,lead,first visit,handoff,last session,1,,0
+466,lead,occasional,team,expert squad,1,,0
+466,lead,occasional,forum,roundtable,1,,0
+466,lead,occasional,handoff,project summary,1,,0
+467,lead,regular,team,expert squad,1,,0
+467,lead,regular,forum,team forum,1,,0
+467,lead,regular,handoff,continuity log,1,,0
+468,lead,power,team,expert squad,1,,0
+468,lead,power,forum,team forum,1,,0
+468,lead,power,handoff,handoff,1,,0
+469,lead,first visit,team,add expert,1,,0
+469,lead,first visit,forum,roundtable,1,,0
+469,lead,first visit,handoff,project summary,1,,0
+470,lead,occasional,team,add expert,1,,0
+470,lead,occasional,forum,team forum,1,,0
+470,lead,occasional,handoff,continuity log,1,,0
+471,lead,regular,team,edit team,1,,0
+471,lead,regular,forum,team forum,1,,0
+471,lead,regular,handoff,handoff,1,,0
+472,lead,power,team,manage agents,1,,0
+472,lead,power,forum,team forum,1,,0
+472,lead,power,handoff,handoff,1,,0
+473,lead,first visit,team,add expert,1,,0
+473,lead,first visit,forum,ask the team,1,,0
+473,lead,first visit,handoff,continuity log,1,,0
+474,lead,occasional,team,edit team,1,,0
+474,lead,occasional,forum,ask the team,1,,0
+474,lead,occasional,handoff,handoff,1,,0
+475,lead,regular,team,manage agents,1,,0
+475,lead,regular,forum,debate,1,,0
+475,lead,regular,handoff,handoff,1,,0
+476,lead,power,team,specialists,1,,0
+476,lead,power,forum,team discussion,1,,0
+476,lead,power,handoff,handoff,1,,0
+477,lead,first visit,team,edit team,1,,0
+477,lead,first visit,forum,ask the team,1,,0
+477,lead,first visit,handoff,where did I leave off,1,,0
+478,lead,occasional,team,manage agents,1,,0
+478,lead,occasional,forum,debate,1,,0
+478,lead,occasional,handoff,where did I leave off,1,,0
+479,lead,regular,team,specialists,1,,0
+479,lead,regular,forum,team discussion,1,,0
+479,lead,regular,handoff,last session,1,,0
+480,lead,power,team,expert squad,1,,0
+480,lead,power,forum,roundtable,1,,0
+480,lead,power,handoff,project summary,1,,0
+481,lead,first visit,team,specialists,1,,0
+481,lead,first visit,forum,roundtable,1,,0
+481,lead,first visit,handoff,continuity log,1,,0
+482,lead,occasional,team,expert squad,1,,0
+482,lead,occasional,forum,team forum,1,,0
+482,lead,occasional,handoff,handoff,1,,0
+483,lead,regular,team,expert squad,1,,0
+483,lead,regular,forum,team forum,1,,0
+483,lead,regular,handoff,handoff,1,,0
+484,lead,power,team,expert squad,1,,0
+484,lead,power,forum,team forum,1,,0
+484,lead,power,handoff,handoff,1,,0
+485,lead,first visit,team,add expert,1,,0
+485,lead,first visit,forum,ask the team,1,,0
+485,lead,first visit,handoff,where did I leave off,1,,0
+486,lead,occasional,team,add expert,1,,0
+486,lead,occasional,forum,ask the team,1,,0
+486,lead,occasional,handoff,where did I leave off,1,,0
+487,lead,regular,team,edit team,1,,0
+487,lead,regular,forum,debate,1,,0
+487,lead,regular,handoff,last session,1,,0
+488,lead,power,team,manage agents,1,,0
+488,lead,power,forum,team discussion,1,,0
+488,lead,power,handoff,project summary,1,,0
+489,lead,first visit,team,add expert,1,,0
+489,lead,first visit,forum,ask the team,1,,0
+489,lead,first visit,handoff,where did I leave off,1,,0
+490,lead,occasional,team,edit team,1,,0
+490,lead,occasional,forum,debate,1,,0
+490,lead,occasional,handoff,last session,1,,0
+491,lead,regular,team,manage agents,1,,0
+491,lead,regular,forum,team discussion,1,,0
+491,lead,regular,handoff,project summary,1,,0
+492,lead,power,team,specialists,1,,0
+492,lead,power,forum,roundtable,1,,0
+492,lead,power,handoff,continuity log,1,,0
+493,lead,first visit,team,edit team,1,,0
+493,lead,first visit,forum,debate,1,,0
+493,lead,first visit,handoff,last session,1,,0
+494,lead,occasional,team,manage agents,1,,0
+494,lead,occasional,forum,team discussion,1,,0
+494,lead,occasional,handoff,project summary,1,,0
+495,lead,regular,team,specialists,1,,0
+495,lead,regular,forum,roundtable,1,,0
+495,lead,regular,handoff,continuity log,1,,0
+496,lead,power,team,expert squad,1,,0
+496,lead,power,forum,team forum,1,,0
+496,lead,power,handoff,handoff,1,,0
+497,lead,first visit,team,manage agents,1,,0
+497,lead,first visit,forum,team discussion,1,,0
+497,lead,first visit,handoff,project summary,1,,0
+498,lead,occasional,team,specialists,1,,0
+498,lead,occasional,forum,roundtable,1,,0
+498,lead,occasional,handoff,continuity log,1,,0
+499,lead,regular,team,expert squad,1,,0
+499,lead,regular,forum,team forum,1,,0
+499,lead,regular,handoff,handoff,1,,0
+500,lead,power,team,expert squad,1,,0
+500,lead,power,forum,team forum,1,,0
+500,lead,power,handoff,handoff,1,,0
+501,writer,first visit,project,import folder,1,,0
+501,writer,first visit,share,share chat,1,,0
+501,writer,first visit,archive,trash,1,,0
+502,writer,occasional,project,import folder,1,,0
+502,writer,occasional,share,download chat,1,,0
+502,writer,occasional,archive,deleted threads,1,,0
+503,writer,regular,project,open folder,1,,0
+503,writer,regular,share,save conversation,1,,0
+503,writer,regular,archive,restore,2,,0
+504,writer,power,project,open repo,1,,0
+504,writer,power,share,export markdown,1,,0
+504,writer,power,archive,archive,1,,0
+505,writer,first visit,project,import folder,1,,0
+505,writer,first visit,share,download chat,1,,0
+505,writer,first visit,archive,deleted threads,1,,0
+506,writer,occasional,project,open folder,1,,0
+506,writer,occasional,share,save conversation,1,,0
+506,writer,occasional,archive,restore,2,,0
+507,writer,regular,project,open repo,1,,0
+507,writer,regular,share,export markdown,1,,0
+507,writer,regular,archive,archive,1,,0
+508,writer,power,project,new workspace,1,,0
+508,writer,power,share,export thread,1,,0
+508,writer,power,archive,archive,1,,0
+509,writer,first visit,project,open folder,1,,0
+509,writer,first visit,share,save conversation,1,,0
+509,writer,first visit,archive,restore,2,,0
+510,writer,occasional,project,open repo,1,,0
+510,writer,occasional,share,export markdown,1,,0
+510,writer,occasional,archive,archive,1,,0
+511,writer,regular,project,new workspace,1,,0
+511,writer,regular,share,export thread,1,,0
+511,writer,regular,archive,archive,1,,0
+512,writer,power,project,add project,1,,0
+512,writer,power,share,export thread,1,,0
+512,writer,power,archive,archive,1,,0
+513,writer,first visit,project,open repo,1,,0
+513,writer,first visit,share,export markdown,1,,0
+513,writer,first visit,archive,get chat back,1,,0
+514,writer,occasional,project,new workspace,1,,0
+514,writer,occasional,share,export thread,1,,0
+514,writer,occasional,archive,get chat back,1,,0
+515,writer,regular,project,add project,1,,0
+515,writer,regular,share,export thread,1,,0
+515,writer,regular,archive,trash,1,,0
+516,writer,power,project,add project,1,,0
+516,writer,power,share,export thread,1,,0
+516,writer,power,archive,deleted threads,1,,0
+517,writer,first visit,project,new workspace,1,,0
+517,writer,first visit,share,share chat,1,,0
+517,writer,first visit,archive,get chat back,1,,0
+518,writer,occasional,project,add project,1,,0
+518,writer,occasional,share,share chat,1,,0
+518,writer,occasional,archive,trash,1,,0
+519,writer,regular,project,add project,1,,0
+519,writer,regular,share,download chat,1,,0
+519,writer,regular,archive,deleted threads,1,,0
+520,writer,power,project,add project,1,,0
+520,writer,power,share,save conversation,1,,0
+520,writer,power,archive,restore,2,,0
+521,writer,first visit,project,import folder,1,,0
+521,writer,first visit,share,save conversation,1,,0
+521,writer,first visit,archive,get chat back,1,,0
+522,writer,occasional,project,open folder,1,,0
+522,writer,occasional,share,export markdown,1,,0
+522,writer,occasional,archive,get chat back,1,,0
+523,writer,regular,project,open repo,1,,0
+523,writer,regular,share,export thread,1,,0
+523,writer,regular,archive,trash,1,,0
+524,writer,power,project,new workspace,1,,0
+524,writer,power,share,export thread,1,,0
+524,writer,power,archive,deleted threads,1,,0
+525,writer,first visit,project,open folder,1,,0
+525,writer,first visit,share,export markdown,1,,0
+525,writer,first visit,archive,get chat back,1,,0
+526,writer,occasional,project,open repo,1,,0
+526,writer,occasional,share,export thread,1,,0
+526,writer,occasional,archive,trash,1,,0
+527,writer,regular,project,new workspace,1,,0
+527,writer,regular,share,export thread,1,,0
+527,writer,regular,archive,deleted threads,1,,0
+528,writer,power,project,add project,1,,0
+528,writer,power,share,export thread,1,,0
+528,writer,power,archive,restore,2,,0
+529,writer,first visit,project,open repo,1,,0
+529,writer,first visit,share,share chat,1,,0
+529,writer,first visit,archive,trash,1,,0
+530,writer,occasional,project,new workspace,1,,0
+530,writer,occasional,share,share chat,1,,0
+530,writer,occasional,archive,deleted threads,1,,0
+531,writer,regular,project,add project,1,,0
+531,writer,regular,share,download chat,1,,0
+531,writer,regular,archive,restore,2,,0
+532,writer,power,project,add project,1,,0
+532,writer,power,share,save conversation,1,,0
+532,writer,power,archive,archive,1,,0
+533,writer,first visit,project,new workspace,1,,0
+533,writer,first visit,share,share chat,1,,0
+533,writer,first visit,archive,deleted threads,1,,0
+534,writer,occasional,project,add project,1,,0
+534,writer,occasional,share,download chat,1,,0
+534,writer,occasional,archive,restore,2,,0
+535,writer,regular,project,add project,1,,0
+535,writer,regular,share,save conversation,1,,0
+535,writer,regular,archive,archive,1,,0
+536,writer,power,project,add project,1,,0
+536,writer,power,share,export markdown,1,,0
+536,writer,power,archive,archive,1,,0
+537,writer,first visit,project,import folder,1,,0
+537,writer,first visit,share,download chat,1,,0
+537,writer,first visit,archive,restore,2,,0
+538,writer,occasional,project,import folder,1,,0
+538,writer,occasional,share,save conversation,1,,0
+538,writer,occasional,archive,archive,1,,0
+539,writer,regular,project,open folder,1,,0
+539,writer,regular,share,export markdown,1,,0
+539,writer,regular,archive,archive,1,,0
+540,writer,power,project,open repo,1,,0
+540,writer,power,share,export thread,1,,0
+540,writer,power,archive,archive,1,,0
+541,writer,first visit,project,open folder,1,,0
+541,writer,first visit,share,share chat,1,,0
+541,writer,first visit,archive,deleted threads,1,,0
+542,writer,occasional,project,open repo,1,,0
+542,writer,occasional,share,share chat,1,,0
+542,writer,occasional,archive,restore,2,,0
+543,writer,regular,project,new workspace,1,,0
+543,writer,regular,share,download chat,1,,0
+543,writer,regular,archive,archive,1,,0
+544,writer,power,project,add project,1,,0
+544,writer,power,share,save conversation,1,,0
+544,writer,power,archive,archive,1,,0
+545,writer,first visit,project,open repo,1,,0
+545,writer,first visit,share,share chat,1,,0
+545,writer,first visit,archive,restore,2,,0
+546,writer,occasional,project,new workspace,1,,0
+546,writer,occasional,share,download chat,1,,0
+546,writer,occasional,archive,archive,1,,0
+547,writer,regular,project,add project,1,,0
+547,writer,regular,share,save conversation,1,,0
+547,writer,regular,archive,archive,1,,0
+548,writer,power,project,add project,1,,0
+548,writer,power,share,export markdown,1,,0
+548,writer,power,archive,archive,1,,0
+549,writer,first visit,project,new workspace,1,,0
+549,writer,first visit,share,download chat,1,,0
+549,writer,first visit,archive,get chat back,1,,0
+550,writer,occasional,project,add project,1,,0
+550,writer,occasional,share,save conversation,1,,0
+550,writer,occasional,archive,get chat back,1,,0
+551,writer,regular,project,add project,1,,0
+551,writer,regular,share,export markdown,1,,0
+551,writer,regular,archive,trash,1,,0
+552,writer,power,project,add project,1,,0
+552,writer,power,share,export thread,1,,0
+552,writer,power,archive,deleted threads,1,,0
+553,writer,first visit,project,import folder,1,,0
+553,writer,first visit,share,save conversation,1,,0
+553,writer,first visit,archive,get chat back,1,,0
+554,writer,occasional,project,import folder,1,,0
+554,writer,occasional,share,export markdown,1,,0
+554,writer,occasional,archive,trash,1,,0
+555,writer,regular,project,open folder,1,,0
+555,writer,regular,share,export thread,1,,0
+555,writer,regular,archive,deleted threads,1,,0
+556,writer,power,project,open repo,1,,0
+556,writer,power,share,export thread,1,,0
+556,writer,power,archive,restore,2,,0
+557,writer,first visit,project,import folder,1,,0
+557,writer,first visit,share,export markdown,1,,0
+557,writer,first visit,archive,trash,1,,0
+558,writer,occasional,project,open folder,1,,0
+558,writer,occasional,share,export thread,1,,0
+558,writer,occasional,archive,deleted threads,1,,0
+559,writer,regular,project,open repo,1,,0
+559,writer,regular,share,export thread,1,,0
+559,writer,regular,archive,restore,2,,0
+560,writer,power,project,new workspace,1,,0
+560,writer,power,share,export thread,1,,0
+560,writer,power,archive,archive,1,,0
+561,writer,first visit,project,open repo,1,,0
+561,writer,first visit,share,download chat,1,,0
+561,writer,first visit,archive,get chat back,1,,0
+562,writer,occasional,project,new workspace,1,,0
+562,writer,occasional,share,save conversation,1,,0
+562,writer,occasional,archive,trash,1,,0
+563,writer,regular,project,add project,1,,0
+563,writer,regular,share,export markdown,1,,0
+563,writer,regular,archive,deleted threads,1,,0
+564,writer,power,project,add project,1,,0
+564,writer,power,share,export thread,1,,0
+564,writer,power,archive,restore,2,,0
+565,writer,first visit,project,new workspace,1,,0
+565,writer,first visit,share,save conversation,1,,0
+565,writer,first visit,archive,trash,1,,0
+566,writer,occasional,project,add project,1,,0
+566,writer,occasional,share,export markdown,1,,0
+566,writer,occasional,archive,deleted threads,1,,0
+567,writer,regular,project,add project,1,,0
+567,writer,regular,share,export thread,1,,0
+567,writer,regular,archive,restore,2,,0
+568,writer,power,project,add project,1,,0
+568,writer,power,share,export thread,1,,0
+568,writer,power,archive,archive,1,,0
+569,writer,first visit,project,import folder,1,,0
+569,writer,first visit,share,export markdown,1,,0
+569,writer,first visit,archive,deleted threads,1,,0
+570,writer,occasional,project,import folder,1,,0
+570,writer,occasional,share,export thread,1,,0
+570,writer,occasional,archive,restore,2,,0
+571,writer,regular,project,open folder,1,,0
+571,writer,regular,share,export thread,1,,0
+571,writer,regular,archive,archive,1,,0
+572,writer,power,project,open repo,1,,0
+572,writer,power,share,export thread,1,,0
+572,writer,power,archive,archive,1,,0
+573,writer,first visit,project,import folder,1,,0
+573,writer,first visit,share,share chat,1,,0
+573,writer,first visit,archive,restore,2,,0
+574,writer,occasional,project,open folder,1,,0
+574,writer,occasional,share,share chat,1,,0
+574,writer,occasional,archive,archive,1,,0
+575,writer,regular,project,open repo,1,,0
+575,writer,regular,share,download chat,1,,0
+575,writer,regular,archive,archive,1,,0
+576,writer,power,project,new workspace,1,,0
+576,writer,power,share,save conversation,1,,0
+576,writer,power,archive,archive,1,,0
+577,writer,first visit,project,open folder,1,,0
+577,writer,first visit,share,share chat,1,,0
+577,writer,first visit,archive,get chat back,1,,0
+578,writer,occasional,project,open repo,1,,0
+578,writer,occasional,share,download chat,1,,0
+578,writer,occasional,archive,get chat back,1,,0
+579,writer,regular,project,new workspace,1,,0
+579,writer,regular,share,save conversation,1,,0
+579,writer,regular,archive,trash,1,,0
+580,writer,power,project,add project,1,,0
+580,writer,power,share,export markdown,1,,0
+580,writer,power,archive,deleted threads,1,,0
+581,writer,first visit,project,new workspace,1,,0
+581,writer,first visit,share,export markdown,1,,0
+581,writer,first visit,archive,restore,2,,0
+582,writer,occasional,project,add project,1,,0
+582,writer,occasional,share,export thread,1,,0
+582,writer,occasional,archive,archive,1,,0
+583,writer,regular,project,add project,1,,0
+583,writer,regular,share,export thread,1,,0
+583,writer,regular,archive,archive,1,,0
+584,writer,power,project,add project,1,,0
+584,writer,power,share,export thread,1,,0
+584,writer,power,archive,archive,1,,0
+585,writer,first visit,project,import folder,1,,0
+585,writer,first visit,share,share chat,1,,0
+585,writer,first visit,archive,get chat back,1,,0
+586,writer,occasional,project,import folder,1,,0
+586,writer,occasional,share,share chat,1,,0
+586,writer,occasional,archive,get chat back,1,,0
+587,writer,regular,project,open folder,1,,0
+587,writer,regular,share,download chat,1,,0
+587,writer,regular,archive,trash,1,,0
+588,writer,power,project,open repo,1,,0
+588,writer,power,share,save conversation,1,,0
+588,writer,power,archive,deleted threads,1,,0
+589,writer,first visit,project,import folder,1,,0
+589,writer,first visit,share,share chat,1,,0
+589,writer,first visit,archive,get chat back,1,,0
+590,writer,occasional,project,open folder,1,,0
+590,writer,occasional,share,download chat,1,,0
+590,writer,occasional,archive,trash,1,,0
+591,writer,regular,project,open repo,1,,0
+591,writer,regular,share,save conversation,1,,0
+591,writer,regular,archive,deleted threads,1,,0
+592,writer,power,project,new workspace,1,,0
+592,writer,power,share,export markdown,1,,0
+592,writer,power,archive,restore,2,,0
+593,writer,first visit,project,open folder,1,,0
+593,writer,first visit,share,download chat,1,,0
+593,writer,first visit,archive,trash,1,,0
+594,writer,occasional,project,open repo,1,,0
+594,writer,occasional,share,save conversation,1,,0
+594,writer,occasional,archive,deleted threads,1,,0
+595,writer,regular,project,new workspace,1,,0
+595,writer,regular,share,export markdown,1,,0
+595,writer,regular,archive,restore,2,,0
+596,writer,power,project,add project,1,,0
+596,writer,power,share,export thread,1,,0
+596,writer,power,archive,archive,1,,0
+597,writer,first visit,project,open repo,1,,0
+597,writer,first visit,share,save conversation,1,,0
+597,writer,first visit,archive,deleted threads,1,,0
+598,writer,occasional,project,new workspace,1,,0
+598,writer,occasional,share,export markdown,1,,0
+598,writer,occasional,archive,restore,2,,0
+599,writer,regular,project,add project,1,,0
+599,writer,regular,share,export thread,1,,0
+599,writer,regular,archive,archive,1,,0
+600,writer,power,project,add project,1,,0
+600,writer,power,share,export thread,1,,0
+600,writer,power,archive,archive,1,,0
+601,marketer,first visit,chat,ask a question,1,,0
+601,marketer,first visit,x,what goes out on Orbit X today,1,,0
+601,marketer,first visit,schedule,daily task,1,,0
+602,marketer,occasional,chat,ask a question,1,,0
+602,marketer,occasional,x,anything scheduled on Orbit X today?,1,,0
+602,marketer,occasional,schedule,recurring task,1,,0
+603,marketer,regular,chat,start chat,1,,0
+603,marketer,regular,x,show my Orbit X queue today,1,,0
+603,marketer,regular,schedule,cron,2,,0
+604,marketer,power,chat,new chat,1,,0
+604,marketer,power,x,show scheduled posts on Orbit X today,1,,0
+604,marketer,power,schedule,new scheduled automation,1,,0
+605,marketer,first visit,chat,ask a question,1,,0
+605,marketer,first visit,x,anything scheduled on Orbit X today?,1,,0
+605,marketer,first visit,schedule,recurring task,1,,0
+606,marketer,occasional,chat,start chat,1,,0
+606,marketer,occasional,x,show my Orbit X queue today,1,,0
+606,marketer,occasional,schedule,cron,2,,0
+607,marketer,regular,chat,new chat,1,,0
+607,marketer,regular,x,show scheduled posts on Orbit X today,1,,0
+607,marketer,regular,schedule,new scheduled automation,1,,0
+608,marketer,power,chat,create conversation,1,,0
+608,marketer,power,x,check orbit x,1,,0
+608,marketer,power,schedule,new scheduled automation,1,,0
+609,marketer,first visit,chat,start chat,1,,0
+609,marketer,first visit,x,show my Orbit X queue today,1,,0
+609,marketer,first visit,schedule,cron,2,,0
+610,marketer,occasional,chat,new chat,1,,0
+610,marketer,occasional,x,show scheduled posts on Orbit X today,1,,0
+610,marketer,occasional,schedule,new scheduled automation,1,,0
+611,marketer,regular,chat,create conversation,1,,0
+611,marketer,regular,x,check orbit x,1,,0
+611,marketer,regular,schedule,new scheduled automation,1,,0
+612,marketer,power,chat,new thread,1,,0
+612,marketer,power,x,check orbit x,1,,0
+612,marketer,power,schedule,new scheduled automation,1,,0
+613,marketer,first visit,chat,new chat,1,,0
+613,marketer,first visit,x,show scheduled posts on Orbit X today,1,,0
+613,marketer,first visit,schedule,run every morning,1,,0
+614,marketer,occasional,chat,create conversation,1,,0
+614,marketer,occasional,x,check orbit x,1,,0
+614,marketer,occasional,schedule,run every morning,1,,0
+615,marketer,regular,chat,new thread,1,,0
+615,marketer,regular,x,check orbit x,1,,0
+615,marketer,regular,schedule,daily task,1,,0
+616,marketer,power,chat,new thread,1,,0
+616,marketer,power,x,check orbit x,1,,0
+616,marketer,power,schedule,recurring task,1,,0
+617,marketer,first visit,chat,create conversation,1,,0
+617,marketer,first visit,x,what goes out on Orbit X today,1,,0
+617,marketer,first visit,schedule,run every morning,1,,0
+618,marketer,occasional,chat,new thread,1,,0
+618,marketer,occasional,x,what goes out on Orbit X today,1,,0
+618,marketer,occasional,schedule,daily task,1,,0
+619,marketer,regular,chat,new thread,1,,0
+619,marketer,regular,x,anything scheduled on Orbit X today?,1,,0
+619,marketer,regular,schedule,recurring task,1,,0
+620,marketer,power,chat,new thread,1,,0
+620,marketer,power,x,show my Orbit X queue today,1,,0
+620,marketer,power,schedule,cron,2,,0
+621,marketer,first visit,chat,ask a question,1,,0
+621,marketer,first visit,x,show my Orbit X queue today,1,,0
+621,marketer,first visit,schedule,run every morning,1,,0
+622,marketer,occasional,chat,start chat,1,,0
+622,marketer,occasional,x,show scheduled posts on Orbit X today,1,,0
+622,marketer,occasional,schedule,run every morning,1,,0
+623,marketer,regular,chat,new chat,1,,0
+623,marketer,regular,x,check orbit x,1,,0
+623,marketer,regular,schedule,daily task,1,,0
+624,marketer,power,chat,create conversation,1,,0
+624,marketer,power,x,check orbit x,1,,0
+624,marketer,power,schedule,recurring task,1,,0
+625,marketer,first visit,chat,start chat,1,,0
+625,marketer,first visit,x,show scheduled posts on Orbit X today,1,,0
+625,marketer,first visit,schedule,run every morning,1,,0
+626,marketer,occasional,chat,new chat,1,,0
+626,marketer,occasional,x,check orbit x,1,,0
+626,marketer,occasional,schedule,daily task,1,,0
+627,marketer,regular,chat,create conversation,1,,0
+627,marketer,regular,x,check orbit x,1,,0
+627,marketer,regular,schedule,recurring task,1,,0
+628,marketer,power,chat,new thread,1,,0
+628,marketer,power,x,check orbit x,1,,0
+628,marketer,power,schedule,cron,2,,0
+629,marketer,first visit,chat,new chat,1,,0
+629,marketer,first visit,x,what goes out on Orbit X today,1,,0
+629,marketer,first visit,schedule,daily task,1,,0
+630,marketer,occasional,chat,create conversation,1,,0
+630,marketer,occasional,x,what goes out on Orbit X today,1,,0
+630,marketer,occasional,schedule,recurring task,1,,0
+631,marketer,regular,chat,new thread,1,,0
+631,marketer,regular,x,anything scheduled on Orbit X today?,1,,0
+631,marketer,regular,schedule,cron,2,,0
+632,marketer,power,chat,new thread,1,,0
+632,marketer,power,x,show my Orbit X queue today,1,,0
+632,marketer,power,schedule,new scheduled automation,1,,0
+633,marketer,first visit,chat,create conversation,1,,0
+633,marketer,first visit,x,what goes out on Orbit X today,1,,0
+633,marketer,first visit,schedule,recurring task,1,,0
+634,marketer,occasional,chat,new thread,1,,0
+634,marketer,occasional,x,anything scheduled on Orbit X today?,1,,0
+634,marketer,occasional,schedule,cron,2,,0
+635,marketer,regular,chat,new thread,1,,0
+635,marketer,regular,x,show my Orbit X queue today,1,,0
+635,marketer,regular,schedule,new scheduled automation,1,,0
+636,marketer,power,chat,new thread,1,,0
+636,marketer,power,x,show scheduled posts on Orbit X today,1,,0
+636,marketer,power,schedule,new scheduled automation,1,,0
+637,marketer,first visit,chat,ask a question,1,,0
+637,marketer,first visit,x,anything scheduled on Orbit X today?,1,,0
+637,marketer,first visit,schedule,cron,2,,0
+638,marketer,occasional,chat,ask a question,1,,0
+638,marketer,occasional,x,show my Orbit X queue today,1,,0
+638,marketer,occasional,schedule,new scheduled automation,1,,0
+639,marketer,regular,chat,start chat,1,,0
+639,marketer,regular,x,show scheduled posts on Orbit X today,1,,0
+639,marketer,regular,schedule,new scheduled automation,1,,0
+640,marketer,power,chat,new chat,1,,0
+640,marketer,power,x,check orbit x,1,,0
+640,marketer,power,schedule,new scheduled automation,1,,0
+641,marketer,first visit,chat,start chat,1,,0
+641,marketer,first visit,x,what goes out on Orbit X today,1,,0
+641,marketer,first visit,schedule,recurring task,1,,0
+642,marketer,occasional,chat,new chat,1,,0
+642,marketer,occasional,x,what goes out on Orbit X today,1,,0
+642,marketer,occasional,schedule,cron,2,,0
+643,marketer,regular,chat,create conversation,1,,0
+643,marketer,regular,x,anything scheduled on Orbit X today?,1,,0
+643,marketer,regular,schedule,new scheduled automation,1,,0
+644,marketer,power,chat,new thread,1,,0
+644,marketer,power,x,show my Orbit X queue today,1,,0
+644,marketer,power,schedule,new scheduled automation,1,,0
+645,marketer,first visit,chat,new chat,1,,0
+645,marketer,first visit,x,what goes out on Orbit X today,1,,0
+645,marketer,first visit,schedule,cron,2,,0
+646,marketer,occasional,chat,create conversation,1,,0
+646,marketer,occasional,x,anything scheduled on Orbit X today?,1,,0
+646,marketer,occasional,schedule,new scheduled automation,1,,0
+647,marketer,regular,chat,new thread,1,,0
+647,marketer,regular,x,show my Orbit X queue today,1,,0
+647,marketer,regular,schedule,new scheduled automation,1,,0
+648,marketer,power,chat,new thread,1,,0
+648,marketer,power,x,show scheduled posts on Orbit X today,1,,0
+648,marketer,power,schedule,new scheduled automation,1,,0
+649,marketer,first visit,chat,create conversation,1,,0
+649,marketer,first visit,x,anything scheduled on Orbit X today?,1,,0
+649,marketer,first visit,schedule,run every morning,1,,0
+650,marketer,occasional,chat,new thread,1,,0
+650,marketer,occasional,x,show my Orbit X queue today,1,,0
+650,marketer,occasional,schedule,run every morning,1,,0
+651,marketer,regular,chat,new thread,1,,0
+651,marketer,regular,x,show scheduled posts on Orbit X today,1,,0
+651,marketer,regular,schedule,daily task,1,,0
+652,marketer,power,chat,new thread,1,,0
+652,marketer,power,x,check orbit x,1,,0
+652,marketer,power,schedule,recurring task,1,,0
+653,marketer,first visit,chat,ask a question,1,,0
+653,marketer,first visit,x,show my Orbit X queue today,1,,0
+653,marketer,first visit,schedule,run every morning,1,,0
+654,marketer,occasional,chat,ask a question,1,,0
+654,marketer,occasional,x,show scheduled posts on Orbit X today,1,,0
+654,marketer,occasional,schedule,daily task,1,,0
+655,marketer,regular,chat,start chat,1,,0
+655,marketer,regular,x,check orbit x,1,,0
+655,marketer,regular,schedule,recurring task,1,,0
+656,marketer,power,chat,new chat,1,,0
+656,marketer,power,x,check orbit x,1,,0
+656,marketer,power,schedule,cron,2,,0
+657,marketer,first visit,chat,ask a question,1,,0
+657,marketer,first visit,x,show scheduled posts on Orbit X today,1,,0
+657,marketer,first visit,schedule,daily task,1,,0
+658,marketer,occasional,chat,start chat,1,,0
+658,marketer,occasional,x,check orbit x,1,,0
+658,marketer,occasional,schedule,recurring task,1,,0
+659,marketer,regular,chat,new chat,1,,0
+659,marketer,regular,x,check orbit x,1,,0
+659,marketer,regular,schedule,cron,2,,0
+660,marketer,power,chat,create conversation,1,,0
+660,marketer,power,x,check orbit x,1,,0
+660,marketer,power,schedule,new scheduled automation,1,,0
+661,marketer,first visit,chat,new chat,1,,0
+661,marketer,first visit,x,anything scheduled on Orbit X today?,1,,0
+661,marketer,first visit,schedule,run every morning,1,,0
+662,marketer,occasional,chat,create conversation,1,,0
+662,marketer,occasional,x,show my Orbit X queue today,1,,0
+662,marketer,occasional,schedule,daily task,1,,0
+663,marketer,regular,chat,new thread,1,,0
+663,marketer,regular,x,show scheduled posts on Orbit X today,1,,0
+663,marketer,regular,schedule,recurring task,1,,0
+664,marketer,power,chat,new thread,1,,0
+664,marketer,power,x,check orbit x,1,,0
+664,marketer,power,schedule,cron,2,,0
+665,marketer,first visit,chat,create conversation,1,,0
+665,marketer,first visit,x,show my Orbit X queue today,1,,0
+665,marketer,first visit,schedule,daily task,1,,0
+666,marketer,occasional,chat,new thread,1,,0
+666,marketer,occasional,x,show scheduled posts on Orbit X today,1,,0
+666,marketer,occasional,schedule,recurring task,1,,0
+667,marketer,regular,chat,new thread,1,,0
+667,marketer,regular,x,check orbit x,1,,0
+667,marketer,regular,schedule,cron,2,,0
+668,marketer,power,chat,new thread,1,,0
+668,marketer,power,x,check orbit x,1,,0
+668,marketer,power,schedule,new scheduled automation,1,,0
+669,marketer,first visit,chat,ask a question,1,,0
+669,marketer,first visit,x,show scheduled posts on Orbit X today,1,,0
+669,marketer,first visit,schedule,recurring task,1,,0
+670,marketer,occasional,chat,ask a question,1,,0
+670,marketer,occasional,x,check orbit x,1,,0
+670,marketer,occasional,schedule,cron,2,,0
+671,marketer,regular,chat,start chat,1,,0
+671,marketer,regular,x,check orbit x,1,,0
+671,marketer,regular,schedule,new scheduled automation,1,,0
+672,marketer,power,chat,new chat,1,,0
+672,marketer,power,x,check orbit x,1,,0
+672,marketer,power,schedule,new scheduled automation,1,,0
+673,marketer,first visit,chat,ask a question,1,,0
+673,marketer,first visit,x,what goes out on Orbit X today,1,,0
+673,marketer,first visit,schedule,cron,2,,0
+674,marketer,occasional,chat,start chat,1,,0
+674,marketer,occasional,x,what goes out on Orbit X today,1,,0
+674,marketer,occasional,schedule,new scheduled automation,1,,0
+675,marketer,regular,chat,new chat,1,,0
+675,marketer,regular,x,anything scheduled on Orbit X today?,1,,0
+675,marketer,regular,schedule,new scheduled automation,1,,0
+676,marketer,power,chat,create conversation,1,,0
+676,marketer,power,x,show my Orbit X queue today,1,,0
+676,marketer,power,schedule,new scheduled automation,1,,0
+677,marketer,first visit,chat,start chat,1,,0
+677,marketer,first visit,x,what goes out on Orbit X today,1,,0
+677,marketer,first visit,schedule,run every morning,1,,0
+678,marketer,occasional,chat,new chat,1,,0
+678,marketer,occasional,x,anything scheduled on Orbit X today?,1,,0
+678,marketer,occasional,schedule,run every morning,1,,0
+679,marketer,regular,chat,create conversation,1,,0
+679,marketer,regular,x,show my Orbit X queue today,1,,0
+679,marketer,regular,schedule,daily task,1,,0
+680,marketer,power,chat,new thread,1,,0
+680,marketer,power,x,show scheduled posts on Orbit X today,1,,0
+680,marketer,power,schedule,recurring task,1,,0
+681,marketer,first visit,chat,create conversation,1,,0
+681,marketer,first visit,x,show scheduled posts on Orbit X today,1,,0
+681,marketer,first visit,schedule,cron,2,,0
+682,marketer,occasional,chat,new thread,1,,0
+682,marketer,occasional,x,check orbit x,1,,0
+682,marketer,occasional,schedule,new scheduled automation,1,,0
+683,marketer,regular,chat,new thread,1,,0
+683,marketer,regular,x,check orbit x,1,,0
+683,marketer,regular,schedule,new scheduled automation,1,,0
+684,marketer,power,chat,new thread,1,,0
+684,marketer,power,x,check orbit x,1,,0
+684,marketer,power,schedule,new scheduled automation,1,,0
+685,marketer,first visit,chat,ask a question,1,,0
+685,marketer,first visit,x,what goes out on Orbit X today,1,,0
+685,marketer,first visit,schedule,run every morning,1,,0
+686,marketer,occasional,chat,ask a question,1,,0
+686,marketer,occasional,x,what goes out on Orbit X today,1,,0
+686,marketer,occasional,schedule,run every morning,1,,0
+687,marketer,regular,chat,start chat,1,,0
+687,marketer,regular,x,anything scheduled on Orbit X today?,1,,0
+687,marketer,regular,schedule,daily task,1,,0
+688,marketer,power,chat,new chat,1,,0
+688,marketer,power,x,show my Orbit X queue today,1,,0
+688,marketer,power,schedule,recurring task,1,,0
+689,marketer,first visit,chat,ask a question,1,,0
+689,marketer,first visit,x,what goes out on Orbit X today,1,,0
+689,marketer,first visit,schedule,run every morning,1,,0
+690,marketer,occasional,chat,start chat,1,,0
+690,marketer,occasional,x,anything scheduled on Orbit X today?,1,,0
+690,marketer,occasional,schedule,daily task,1,,0
+691,marketer,regular,chat,new chat,1,,0
+691,marketer,regular,x,show my Orbit X queue today,1,,0
+691,marketer,regular,schedule,recurring task,1,,0
+692,marketer,power,chat,create conversation,1,,0
+692,marketer,power,x,show scheduled posts on Orbit X today,1,,0
+692,marketer,power,schedule,cron,2,,0
+693,marketer,first visit,chat,start chat,1,,0
+693,marketer,first visit,x,anything scheduled on Orbit X today?,1,,0
+693,marketer,first visit,schedule,daily task,1,,0
+694,marketer,occasional,chat,new chat,1,,0
+694,marketer,occasional,x,show my Orbit X queue today,1,,0
+694,marketer,occasional,schedule,recurring task,1,,0
+695,marketer,regular,chat,create conversation,1,,0
+695,marketer,regular,x,show scheduled posts on Orbit X today,1,,0
+695,marketer,regular,schedule,cron,2,,0
+696,marketer,power,chat,new thread,1,,0
+696,marketer,power,x,check orbit x,1,,0
+696,marketer,power,schedule,new scheduled automation,1,,0
+697,marketer,first visit,chat,new chat,1,,0
+697,marketer,first visit,x,show my Orbit X queue today,1,,0
+697,marketer,first visit,schedule,recurring task,1,,0
+698,marketer,occasional,chat,create conversation,1,,0
+698,marketer,occasional,x,show scheduled posts on Orbit X today,1,,0
+698,marketer,occasional,schedule,cron,2,,0
+699,marketer,regular,chat,new thread,1,,0
+699,marketer,regular,x,check orbit x,1,,0
+699,marketer,regular,schedule,new scheduled automation,1,,0
+700,marketer,power,chat,new thread,1,,0
+700,marketer,power,x,check orbit x,1,,0
+700,marketer,power,schedule,new scheduled automation,1,,0
+701,creator,first visit,x,what goes out on Orbit X today,1,,0
+701,creator,first visit,share,share chat,1,,0
+701,creator,first visit,cost,spending,1,,0
+702,creator,occasional,x,what goes out on Orbit X today,1,,0
+702,creator,occasional,share,download chat,1,,0
+702,creator,occasional,cost,token usage,1,,0
+703,creator,regular,x,anything scheduled on Orbit X today?,1,,0
+703,creator,regular,share,save conversation,1,,0
+703,creator,regular,cost,cost,1,,0
+704,creator,power,x,show my Orbit X queue today,1,,0
+704,creator,power,share,export markdown,1,,0
+704,creator,power,cost,thread cost,1,,0
+705,creator,first visit,x,what goes out on Orbit X today,1,,0
+705,creator,first visit,share,download chat,1,,0
+705,creator,first visit,cost,token usage,1,,0
+706,creator,occasional,x,anything scheduled on Orbit X today?,1,,0
+706,creator,occasional,share,save conversation,1,,0
+706,creator,occasional,cost,cost,1,,0
+707,creator,regular,x,show my Orbit X queue today,1,,0
+707,creator,regular,share,export markdown,1,,0
+707,creator,regular,cost,thread cost,1,,0
+708,creator,power,x,show scheduled posts on Orbit X today,1,,0
+708,creator,power,share,export thread,1,,0
+708,creator,power,cost,thread cost,1,,0
+709,creator,first visit,x,anything scheduled on Orbit X today?,1,,0
+709,creator,first visit,share,save conversation,1,,0
+709,creator,first visit,cost,cost,1,,0
+710,creator,occasional,x,show my Orbit X queue today,1,,0
+710,creator,occasional,share,export markdown,1,,0
+710,creator,occasional,cost,thread cost,1,,0
+711,creator,regular,x,show scheduled posts on Orbit X today,1,,0
+711,creator,regular,share,export thread,1,,0
+711,creator,regular,cost,thread cost,1,,0
+712,creator,power,x,check orbit x,1,,0
+712,creator,power,share,export thread,1,,0
+712,creator,power,cost,thread cost,1,,0
+713,creator,first visit,x,show my Orbit X queue today,1,,0
+713,creator,first visit,share,export markdown,1,,0
+713,creator,first visit,cost,how much did this cost,1,,0
+714,creator,occasional,x,show scheduled posts on Orbit X today,1,,0
+714,creator,occasional,share,export thread,1,,0
+714,creator,occasional,cost,how much did this cost,1,,0
+715,creator,regular,x,check orbit x,1,,0
+715,creator,regular,share,export thread,1,,0
+715,creator,regular,cost,spending,1,,0
+716,creator,power,x,check orbit x,1,,0
+716,creator,power,share,export thread,1,,0
+716,creator,power,cost,token usage,1,,0
+717,creator,first visit,x,show scheduled posts on Orbit X today,1,,0
+717,creator,first visit,share,share chat,1,,0
+717,creator,first visit,cost,how much did this cost,1,,0
+718,creator,occasional,x,check orbit x,1,,0
+718,creator,occasional,share,share chat,1,,0
+718,creator,occasional,cost,spending,1,,0
+719,creator,regular,x,check orbit x,1,,0
+719,creator,regular,share,download chat,1,,0
+719,creator,regular,cost,token usage,1,,0
+720,creator,power,x,check orbit x,1,,0
+720,creator,power,share,save conversation,1,,0
+720,creator,power,cost,cost,1,,0
+721,creator,first visit,x,what goes out on Orbit X today,1,,0
+721,creator,first visit,share,save conversation,1,,0
+721,creator,first visit,cost,how much did this cost,1,,0
+722,creator,occasional,x,anything scheduled on Orbit X today?,1,,0
+722,creator,occasional,share,export markdown,1,,0
+722,creator,occasional,cost,how much did this cost,1,,0
+723,creator,regular,x,show my Orbit X queue today,1,,0
+723,creator,regular,share,export thread,1,,0
+723,creator,regular,cost,spending,1,,0
+724,creator,power,x,show scheduled posts on Orbit X today,1,,0
+724,creator,power,share,export thread,1,,0
+724,creator,power,cost,token usage,1,,0
+725,creator,first visit,x,anything scheduled on Orbit X today?,1,,0
+725,creator,first visit,share,export markdown,1,,0
+725,creator,first visit,cost,how much did this cost,1,,0
+726,creator,occasional,x,show my Orbit X queue today,1,,0
+726,creator,occasional,share,export thread,1,,0
+726,creator,occasional,cost,spending,1,,0
+727,creator,regular,x,show scheduled posts on Orbit X today,1,,0
+727,creator,regular,share,export thread,1,,0
+727,creator,regular,cost,token usage,1,,0
+728,creator,power,x,check orbit x,1,,0
+728,creator,power,share,export thread,1,,0
+728,creator,power,cost,cost,1,,0
+729,creator,first visit,x,show my Orbit X queue today,1,,0
+729,creator,first visit,share,share chat,1,,0
+729,creator,first visit,cost,spending,1,,0
+730,creator,occasional,x,show scheduled posts on Orbit X today,1,,0
+730,creator,occasional,share,share chat,1,,0
+730,creator,occasional,cost,token usage,1,,0
+731,creator,regular,x,check orbit x,1,,0
+731,creator,regular,share,download chat,1,,0
+731,creator,regular,cost,cost,1,,0
+732,creator,power,x,check orbit x,1,,0
+732,creator,power,share,save conversation,1,,0
+732,creator,power,cost,thread cost,1,,0
+733,creator,first visit,x,show scheduled posts on Orbit X today,1,,0
+733,creator,first visit,share,share chat,1,,0
+733,creator,first visit,cost,token usage,1,,0
+734,creator,occasional,x,check orbit x,1,,0
+734,creator,occasional,share,download chat,1,,0
+734,creator,occasional,cost,cost,1,,0
+735,creator,regular,x,check orbit x,1,,0
+735,creator,regular,share,save conversation,1,,0
+735,creator,regular,cost,thread cost,1,,0
+736,creator,power,x,check orbit x,1,,0
+736,creator,power,share,export markdown,1,,0
+736,creator,power,cost,thread cost,1,,0
+737,creator,first visit,x,what goes out on Orbit X today,1,,0
+737,creator,first visit,share,download chat,1,,0
+737,creator,first visit,cost,cost,1,,0
+738,creator,occasional,x,what goes out on Orbit X today,1,,0
+738,creator,occasional,share,save conversation,1,,0
+738,creator,occasional,cost,thread cost,1,,0
+739,creator,regular,x,anything scheduled on Orbit X today?,1,,0
+739,creator,regular,share,export markdown,1,,0
+739,creator,regular,cost,thread cost,1,,0
+740,creator,power,x,show my Orbit X queue today,1,,0
+740,creator,power,share,export thread,1,,0
+740,creator,power,cost,thread cost,1,,0
+741,creator,first visit,x,anything scheduled on Orbit X today?,1,,0
+741,creator,first visit,share,share chat,1,,0
+741,creator,first visit,cost,token usage,1,,0
+742,creator,occasional,x,show my Orbit X queue today,1,,0
+742,creator,occasional,share,share chat,1,,0
+742,creator,occasional,cost,cost,1,,0
+743,creator,regular,x,show scheduled posts on Orbit X today,1,,0
+743,creator,regular,share,download chat,1,,0
+743,creator,regular,cost,thread cost,1,,0
+744,creator,power,x,check orbit x,1,,0
+744,creator,power,share,save conversation,1,,0
+744,creator,power,cost,thread cost,1,,0
+745,creator,first visit,x,show my Orbit X queue today,1,,0
+745,creator,first visit,share,share chat,1,,0
+745,creator,first visit,cost,cost,1,,0
+746,creator,occasional,x,show scheduled posts on Orbit X today,1,,0
+746,creator,occasional,share,download chat,1,,0
+746,creator,occasional,cost,thread cost,1,,0
+747,creator,regular,x,check orbit x,1,,0
+747,creator,regular,share,save conversation,1,,0
+747,creator,regular,cost,thread cost,1,,0
+748,creator,power,x,check orbit x,1,,0
+748,creator,power,share,export markdown,1,,0
+748,creator,power,cost,thread cost,1,,0
+749,creator,first visit,x,show scheduled posts on Orbit X today,1,,0
+749,creator,first visit,share,download chat,1,,0
+749,creator,first visit,cost,how much did this cost,1,,0
+750,creator,occasional,x,check orbit x,1,,0
+750,creator,occasional,share,save conversation,1,,0
+750,creator,occasional,cost,how much did this cost,1,,0
+751,creator,regular,x,check orbit x,1,,0
+751,creator,regular,share,export markdown,1,,0
+751,creator,regular,cost,spending,1,,0
+752,creator,power,x,check orbit x,1,,0
+752,creator,power,share,export thread,1,,0
+752,creator,power,cost,token usage,1,,0
+753,creator,first visit,x,what goes out on Orbit X today,1,,0
+753,creator,first visit,share,save conversation,1,,0
+753,creator,first visit,cost,how much did this cost,1,,0
+754,creator,occasional,x,what goes out on Orbit X today,1,,0
+754,creator,occasional,share,export markdown,1,,0
+754,creator,occasional,cost,spending,1,,0
+755,creator,regular,x,anything scheduled on Orbit X today?,1,,0
+755,creator,regular,share,export thread,1,,0
+755,creator,regular,cost,token usage,1,,0
+756,creator,power,x,show my Orbit X queue today,1,,0
+756,creator,power,share,export thread,1,,0
+756,creator,power,cost,cost,1,,0
+757,creator,first visit,x,what goes out on Orbit X today,1,,0
+757,creator,first visit,share,export markdown,1,,0
+757,creator,first visit,cost,spending,1,,0
+758,creator,occasional,x,anything scheduled on Orbit X today?,1,,0
+758,creator,occasional,share,export thread,1,,0
+758,creator,occasional,cost,token usage,1,,0
+759,creator,regular,x,show my Orbit X queue today,1,,0
+759,creator,regular,share,export thread,1,,0
+759,creator,regular,cost,cost,1,,0
+760,creator,power,x,show scheduled posts on Orbit X today,1,,0
+760,creator,power,share,export thread,1,,0
+760,creator,power,cost,thread cost,1,,0
+761,creator,first visit,x,show my Orbit X queue today,1,,0
+761,creator,first visit,share,download chat,1,,0
+761,creator,first visit,cost,how much did this cost,1,,0
+762,creator,occasional,x,show scheduled posts on Orbit X today,1,,0
+762,creator,occasional,share,save conversation,1,,0
+762,creator,occasional,cost,spending,1,,0
+763,creator,regular,x,check orbit x,1,,0
+763,creator,regular,share,export markdown,1,,0
+763,creator,regular,cost,token usage,1,,0
+764,creator,power,x,check orbit x,1,,0
+764,creator,power,share,export thread,1,,0
+764,creator,power,cost,cost,1,,0
+765,creator,first visit,x,show scheduled posts on Orbit X today,1,,0
+765,creator,first visit,share,save conversation,1,,0
+765,creator,first visit,cost,spending,1,,0
+766,creator,occasional,x,check orbit x,1,,0
+766,creator,occasional,share,export markdown,1,,0
+766,creator,occasional,cost,token usage,1,,0
+767,creator,regular,x,check orbit x,1,,0
+767,creator,regular,share,export thread,1,,0
+767,creator,regular,cost,cost,1,,0
+768,creator,power,x,check orbit x,1,,0
+768,creator,power,share,export thread,1,,0
+768,creator,power,cost,thread cost,1,,0
+769,creator,first visit,x,what goes out on Orbit X today,1,,0
+769,creator,first visit,share,export markdown,1,,0
+769,creator,first visit,cost,token usage,1,,0
+770,creator,occasional,x,what goes out on Orbit X today,1,,0
+770,creator,occasional,share,export thread,1,,0
+770,creator,occasional,cost,cost,1,,0
+771,creator,regular,x,anything scheduled on Orbit X today?,1,,0
+771,creator,regular,share,export thread,1,,0
+771,creator,regular,cost,thread cost,1,,0
+772,creator,power,x,show my Orbit X queue today,1,,0
+772,creator,power,share,export thread,1,,0
+772,creator,power,cost,thread cost,1,,0
+773,creator,first visit,x,what goes out on Orbit X today,1,,0
+773,creator,first visit,share,share chat,1,,0
+773,creator,first visit,cost,cost,1,,0
+774,creator,occasional,x,anything scheduled on Orbit X today?,1,,0
+774,creator,occasional,share,share chat,1,,0
+774,creator,occasional,cost,thread cost,1,,0
+775,creator,regular,x,show my Orbit X queue today,1,,0
+775,creator,regular,share,download chat,1,,0
+775,creator,regular,cost,thread cost,1,,0
+776,creator,power,x,show scheduled posts on Orbit X today,1,,0
+776,creator,power,share,save conversation,1,,0
+776,creator,power,cost,thread cost,1,,0
+777,creator,first visit,x,anything scheduled on Orbit X today?,1,,0
+777,creator,first visit,share,share chat,1,,0
+777,creator,first visit,cost,how much did this cost,1,,0
+778,creator,occasional,x,show my Orbit X queue today,1,,0
+778,creator,occasional,share,download chat,1,,0
+778,creator,occasional,cost,how much did this cost,1,,0
+779,creator,regular,x,show scheduled posts on Orbit X today,1,,0
+779,creator,regular,share,save conversation,1,,0
+779,creator,regular,cost,spending,1,,0
+780,creator,power,x,check orbit x,1,,0
+780,creator,power,share,export markdown,1,,0
+780,creator,power,cost,token usage,1,,0
+781,creator,first visit,x,show scheduled posts on Orbit X today,1,,0
+781,creator,first visit,share,export markdown,1,,0
+781,creator,first visit,cost,cost,1,,0
+782,creator,occasional,x,check orbit x,1,,0
+782,creator,occasional,share,export thread,1,,0
+782,creator,occasional,cost,thread cost,1,,0
+783,creator,regular,x,check orbit x,1,,0
+783,creator,regular,share,export thread,1,,0
+783,creator,regular,cost,thread cost,1,,0
+784,creator,power,x,check orbit x,1,,0
+784,creator,power,share,export thread,1,,0
+784,creator,power,cost,thread cost,1,,0
+785,creator,first visit,x,what goes out on Orbit X today,1,,0
+785,creator,first visit,share,share chat,1,,0
+785,creator,first visit,cost,how much did this cost,1,,0
+786,creator,occasional,x,what goes out on Orbit X today,1,,0
+786,creator,occasional,share,share chat,1,,0
+786,creator,occasional,cost,how much did this cost,1,,0
+787,creator,regular,x,anything scheduled on Orbit X today?,1,,0
+787,creator,regular,share,download chat,1,,0
+787,creator,regular,cost,spending,1,,0
+788,creator,power,x,show my Orbit X queue today,1,,0
+788,creator,power,share,save conversation,1,,0
+788,creator,power,cost,token usage,1,,0
+789,creator,first visit,x,what goes out on Orbit X today,1,,0
+789,creator,first visit,share,share chat,1,,0
+789,creator,first visit,cost,how much did this cost,1,,0
+790,creator,occasional,x,anything scheduled on Orbit X today?,1,,0
+790,creator,occasional,share,download chat,1,,0
+790,creator,occasional,cost,spending,1,,0
+791,creator,regular,x,show my Orbit X queue today,1,,0
+791,creator,regular,share,save conversation,1,,0
+791,creator,regular,cost,token usage,1,,0
+792,creator,power,x,show scheduled posts on Orbit X today,1,,0
+792,creator,power,share,export markdown,1,,0
+792,creator,power,cost,cost,1,,0
+793,creator,first visit,x,anything scheduled on Orbit X today?,1,,0
+793,creator,first visit,share,download chat,1,,0
+793,creator,first visit,cost,spending,1,,0
+794,creator,occasional,x,show my Orbit X queue today,1,,0
+794,creator,occasional,share,save conversation,1,,0
+794,creator,occasional,cost,token usage,1,,0
+795,creator,regular,x,show scheduled posts on Orbit X today,1,,0
+795,creator,regular,share,export markdown,1,,0
+795,creator,regular,cost,cost,1,,0
+796,creator,power,x,check orbit x,1,,0
+796,creator,power,share,export thread,1,,0
+796,creator,power,cost,thread cost,1,,0
+797,creator,first visit,x,show my Orbit X queue today,1,,0
+797,creator,first visit,share,save conversation,1,,0
+797,creator,first visit,cost,token usage,1,,0
+798,creator,occasional,x,show scheduled posts on Orbit X today,1,,0
+798,creator,occasional,share,export markdown,1,,0
+798,creator,occasional,cost,cost,1,,0
+799,creator,regular,x,check orbit x,1,,0
+799,creator,regular,share,export thread,1,,0
+799,creator,regular,cost,thread cost,1,,0
+800,creator,power,x,check orbit x,1,,0
+800,creator,power,share,export thread,1,,0
+800,creator,power,cost,thread cost,1,,0
+801,operations,first visit,schedule,run every morning,1,,0
+801,operations,first visit,cost,how much did this cost,1,,0
+801,operations,first visit,archive,trash,1,,0
+802,operations,occasional,schedule,run every morning,1,,0
+802,operations,occasional,cost,spending,1,,0
+802,operations,occasional,archive,deleted threads,1,,0
+803,operations,regular,schedule,daily task,1,,0
+803,operations,regular,cost,token usage,1,,0
+803,operations,regular,archive,restore,2,,0
+804,operations,power,schedule,recurring task,1,,0
+804,operations,power,cost,cost,1,,0
+804,operations,power,archive,archive,1,,0
+805,operations,first visit,schedule,run every morning,1,,0
+805,operations,first visit,cost,spending,1,,0
+805,operations,first visit,archive,deleted threads,1,,0
+806,operations,occasional,schedule,daily task,1,,0
+806,operations,occasional,cost,token usage,1,,0
+806,operations,occasional,archive,restore,2,,0
+807,operations,regular,schedule,recurring task,1,,0
+807,operations,regular,cost,cost,1,,0
+807,operations,regular,archive,archive,1,,0
+808,operations,power,schedule,cron,2,,0
+808,operations,power,cost,thread cost,1,,0
+808,operations,power,archive,archive,1,,0
+809,operations,first visit,schedule,daily task,1,,0
+809,operations,first visit,cost,token usage,1,,0
+809,operations,first visit,archive,restore,2,,0
+810,operations,occasional,schedule,recurring task,1,,0
+810,operations,occasional,cost,cost,1,,0
+810,operations,occasional,archive,archive,1,,0
+811,operations,regular,schedule,cron,2,,0
+811,operations,regular,cost,thread cost,1,,0
+811,operations,regular,archive,archive,1,,0
+812,operations,power,schedule,new scheduled automation,1,,0
+812,operations,power,cost,thread cost,1,,0
+812,operations,power,archive,archive,1,,0
+813,operations,first visit,schedule,recurring task,1,,0
+813,operations,first visit,cost,cost,1,,0
+813,operations,first visit,archive,get chat back,1,,0
+814,operations,occasional,schedule,cron,2,,0
+814,operations,occasional,cost,thread cost,1,,0
+814,operations,occasional,archive,get chat back,1,,0
+815,operations,regular,schedule,new scheduled automation,1,,0
+815,operations,regular,cost,thread cost,1,,0
+815,operations,regular,archive,trash,1,,0
+816,operations,power,schedule,new scheduled automation,1,,0
+816,operations,power,cost,thread cost,1,,0
+816,operations,power,archive,deleted threads,1,,0
+817,operations,first visit,schedule,cron,2,,0
+817,operations,first visit,cost,how much did this cost,1,,0
+817,operations,first visit,archive,get chat back,1,,0
+818,operations,occasional,schedule,new scheduled automation,1,,0
+818,operations,occasional,cost,how much did this cost,1,,0
+818,operations,occasional,archive,trash,1,,0
+819,operations,regular,schedule,new scheduled automation,1,,0
+819,operations,regular,cost,spending,1,,0
+819,operations,regular,archive,deleted threads,1,,0
+820,operations,power,schedule,new scheduled automation,1,,0
+820,operations,power,cost,token usage,1,,0
+820,operations,power,archive,restore,2,,0
+821,operations,first visit,schedule,run every morning,1,,0
+821,operations,first visit,cost,token usage,1,,0
+821,operations,first visit,archive,get chat back,1,,0
+822,operations,occasional,schedule,daily task,1,,0
+822,operations,occasional,cost,cost,1,,0
+822,operations,occasional,archive,get chat back,1,,0
+823,operations,regular,schedule,recurring task,1,,0
+823,operations,regular,cost,thread cost,1,,0
+823,operations,regular,archive,trash,1,,0
+824,operations,power,schedule,cron,2,,0
+824,operations,power,cost,thread cost,1,,0
+824,operations,power,archive,deleted threads,1,,0
+825,operations,first visit,schedule,daily task,1,,0
+825,operations,first visit,cost,cost,1,,0
+825,operations,first visit,archive,get chat back,1,,0
+826,operations,occasional,schedule,recurring task,1,,0
+826,operations,occasional,cost,thread cost,1,,0
+826,operations,occasional,archive,trash,1,,0
+827,operations,regular,schedule,cron,2,,0
+827,operations,regular,cost,thread cost,1,,0
+827,operations,regular,archive,deleted threads,1,,0
+828,operations,power,schedule,new scheduled automation,1,,0
+828,operations,power,cost,thread cost,1,,0
+828,operations,power,archive,restore,2,,0
+829,operations,first visit,schedule,recurring task,1,,0
+829,operations,first visit,cost,how much did this cost,1,,0
+829,operations,first visit,archive,trash,1,,0
+830,operations,occasional,schedule,cron,2,,0
+830,operations,occasional,cost,how much did this cost,1,,0
+830,operations,occasional,archive,deleted threads,1,,0
+831,operations,regular,schedule,new scheduled automation,1,,0
+831,operations,regular,cost,spending,1,,0
+831,operations,regular,archive,restore,2,,0
+832,operations,power,schedule,new scheduled automation,1,,0
+832,operations,power,cost,token usage,1,,0
+832,operations,power,archive,archive,1,,0
+833,operations,first visit,schedule,cron,2,,0
+833,operations,first visit,cost,how much did this cost,1,,0
+833,operations,first visit,archive,deleted threads,1,,0
+834,operations,occasional,schedule,new scheduled automation,1,,0
+834,operations,occasional,cost,spending,1,,0
+834,operations,occasional,archive,restore,2,,0
+835,operations,regular,schedule,new scheduled automation,1,,0
+835,operations,regular,cost,token usage,1,,0
+835,operations,regular,archive,archive,1,,0
+836,operations,power,schedule,new scheduled automation,1,,0
+836,operations,power,cost,cost,1,,0
+836,operations,power,archive,archive,1,,0
+837,operations,first visit,schedule,run every morning,1,,0
+837,operations,first visit,cost,spending,1,,0
+837,operations,first visit,archive,restore,2,,0
+838,operations,occasional,schedule,run every morning,1,,0
+838,operations,occasional,cost,token usage,1,,0
+838,operations,occasional,archive,archive,1,,0
+839,operations,regular,schedule,daily task,1,,0
+839,operations,regular,cost,cost,1,,0
+839,operations,regular,archive,archive,1,,0
+840,operations,power,schedule,recurring task,1,,0
+840,operations,power,cost,thread cost,1,,0
+840,operations,power,archive,archive,1,,0
+841,operations,first visit,schedule,daily task,1,,0
+841,operations,first visit,cost,how much did this cost,1,,0
+841,operations,first visit,archive,deleted threads,1,,0
+842,operations,occasional,schedule,recurring task,1,,0
+842,operations,occasional,cost,how much did this cost,1,,0
+842,operations,occasional,archive,restore,2,,0
+843,operations,regular,schedule,cron,2,,0
+843,operations,regular,cost,spending,1,,0
+843,operations,regular,archive,archive,1,,0
+844,operations,power,schedule,new scheduled automation,1,,0
+844,operations,power,cost,token usage,1,,0
+844,operations,power,archive,archive,1,,0
+845,operations,first visit,schedule,recurring task,1,,0
+845,operations,first visit,cost,how much did this cost,1,,0
+845,operations,first visit,archive,restore,2,,0
+846,operations,occasional,schedule,cron,2,,0
+846,operations,occasional,cost,spending,1,,0
+846,operations,occasional,archive,archive,1,,0
+847,operations,regular,schedule,new scheduled automation,1,,0
+847,operations,regular,cost,token usage,1,,0
+847,operations,regular,archive,archive,1,,0
+848,operations,power,schedule,new scheduled automation,1,,0
+848,operations,power,cost,cost,1,,0
+848,operations,power,archive,archive,1,,0
+849,operations,first visit,schedule,cron,2,,0
+849,operations,first visit,cost,spending,1,,0
+849,operations,first visit,archive,get chat back,1,,0
+850,operations,occasional,schedule,new scheduled automation,1,,0
+850,operations,occasional,cost,token usage,1,,0
+850,operations,occasional,archive,get chat back,1,,0
+851,operations,regular,schedule,new scheduled automation,1,,0
+851,operations,regular,cost,cost,1,,0
+851,operations,regular,archive,trash,1,,0
+852,operations,power,schedule,new scheduled automation,1,,0
+852,operations,power,cost,thread cost,1,,0
+852,operations,power,archive,deleted threads,1,,0
+853,operations,first visit,schedule,run every morning,1,,0
+853,operations,first visit,cost,token usage,1,,0
+853,operations,first visit,archive,get chat back,1,,0
+854,operations,occasional,schedule,run every morning,1,,0
+854,operations,occasional,cost,cost,1,,0
+854,operations,occasional,archive,trash,1,,0
+855,operations,regular,schedule,daily task,1,,0
+855,operations,regular,cost,thread cost,1,,0
+855,operations,regular,archive,deleted threads,1,,0
+856,operations,power,schedule,recurring task,1,,0
+856,operations,power,cost,thread cost,1,,0
+856,operations,power,archive,restore,2,,0
+857,operations,first visit,schedule,run every morning,1,,0
+857,operations,first visit,cost,cost,1,,0
+857,operations,first visit,archive,trash,1,,0
+858,operations,occasional,schedule,daily task,1,,0
+858,operations,occasional,cost,thread cost,1,,0
+858,operations,occasional,archive,deleted threads,1,,0
+859,operations,regular,schedule,recurring task,1,,0
+859,operations,regular,cost,thread cost,1,,0
+859,operations,regular,archive,restore,2,,0
+860,operations,power,schedule,cron,2,,0
+860,operations,power,cost,thread cost,1,,0
+860,operations,power,archive,archive,1,,0
+861,operations,first visit,schedule,recurring task,1,,0
+861,operations,first visit,cost,spending,1,,0
+861,operations,first visit,archive,get chat back,1,,0
+862,operations,occasional,schedule,cron,2,,0
+862,operations,occasional,cost,token usage,1,,0
+862,operations,occasional,archive,trash,1,,0
+863,operations,regular,schedule,new scheduled automation,1,,0
+863,operations,regular,cost,cost,1,,0
+863,operations,regular,archive,deleted threads,1,,0
+864,operations,power,schedule,new scheduled automation,1,,0
+864,operations,power,cost,thread cost,1,,0
+864,operations,power,archive,restore,2,,0
+865,operations,first visit,schedule,cron,2,,0
+865,operations,first visit,cost,token usage,1,,0
+865,operations,first visit,archive,trash,1,,0
+866,operations,occasional,schedule,new scheduled automation,1,,0
+866,operations,occasional,cost,cost,1,,0
+866,operations,occasional,archive,deleted threads,1,,0
+867,operations,regular,schedule,new scheduled automation,1,,0
+867,operations,regular,cost,thread cost,1,,0
+867,operations,regular,archive,restore,2,,0
+868,operations,power,schedule,new scheduled automation,1,,0
+868,operations,power,cost,thread cost,1,,0
+868,operations,power,archive,archive,1,,0
+869,operations,first visit,schedule,run every morning,1,,0
+869,operations,first visit,cost,cost,1,,0
+869,operations,first visit,archive,deleted threads,1,,0
+870,operations,occasional,schedule,run every morning,1,,0
+870,operations,occasional,cost,thread cost,1,,0
+870,operations,occasional,archive,restore,2,,0
+871,operations,regular,schedule,daily task,1,,0
+871,operations,regular,cost,thread cost,1,,0
+871,operations,regular,archive,archive,1,,0
+872,operations,power,schedule,recurring task,1,,0
+872,operations,power,cost,thread cost,1,,0
+872,operations,power,archive,archive,1,,0
+873,operations,first visit,schedule,run every morning,1,,0
+873,operations,first visit,cost,how much did this cost,1,,0
+873,operations,first visit,archive,restore,2,,0
+874,operations,occasional,schedule,daily task,1,,0
+874,operations,occasional,cost,how much did this cost,1,,0
+874,operations,occasional,archive,archive,1,,0
+875,operations,regular,schedule,recurring task,1,,0
+875,operations,regular,cost,spending,1,,0
+875,operations,regular,archive,archive,1,,0
+876,operations,power,schedule,cron,2,,0
+876,operations,power,cost,token usage,1,,0
+876,operations,power,archive,archive,1,,0
+877,operations,first visit,schedule,daily task,1,,0
+877,operations,first visit,cost,how much did this cost,1,,0
+877,operations,first visit,archive,get chat back,1,,0
+878,operations,occasional,schedule,recurring task,1,,0
+878,operations,occasional,cost,spending,1,,0
+878,operations,occasional,archive,get chat back,1,,0
+879,operations,regular,schedule,cron,2,,0
+879,operations,regular,cost,token usage,1,,0
+879,operations,regular,archive,trash,1,,0
+880,operations,power,schedule,new scheduled automation,1,,0
+880,operations,power,cost,cost,1,,0
+880,operations,power,archive,deleted threads,1,,0
+881,operations,first visit,schedule,cron,2,,0
+881,operations,first visit,cost,cost,1,,0
+881,operations,first visit,archive,restore,2,,0
+882,operations,occasional,schedule,new scheduled automation,1,,0
+882,operations,occasional,cost,thread cost,1,,0
+882,operations,occasional,archive,archive,1,,0
+883,operations,regular,schedule,new scheduled automation,1,,0
+883,operations,regular,cost,thread cost,1,,0
+883,operations,regular,archive,archive,1,,0
+884,operations,power,schedule,new scheduled automation,1,,0
+884,operations,power,cost,thread cost,1,,0
+884,operations,power,archive,archive,1,,0
+885,operations,first visit,schedule,run every morning,1,,0
+885,operations,first visit,cost,how much did this cost,1,,0
+885,operations,first visit,archive,get chat back,1,,0
+886,operations,occasional,schedule,run every morning,1,,0
+886,operations,occasional,cost,how much did this cost,1,,0
+886,operations,occasional,archive,get chat back,1,,0
+887,operations,regular,schedule,daily task,1,,0
+887,operations,regular,cost,spending,1,,0
+887,operations,regular,archive,trash,1,,0
+888,operations,power,schedule,recurring task,1,,0
+888,operations,power,cost,token usage,1,,0
+888,operations,power,archive,deleted threads,1,,0
+889,operations,first visit,schedule,run every morning,1,,0
+889,operations,first visit,cost,how much did this cost,1,,0
+889,operations,first visit,archive,get chat back,1,,0
+890,operations,occasional,schedule,daily task,1,,0
+890,operations,occasional,cost,spending,1,,0
+890,operations,occasional,archive,trash,1,,0
+891,operations,regular,schedule,recurring task,1,,0
+891,operations,regular,cost,token usage,1,,0
+891,operations,regular,archive,deleted threads,1,,0
+892,operations,power,schedule,cron,2,,0
+892,operations,power,cost,cost,1,,0
+892,operations,power,archive,restore,2,,0
+893,operations,first visit,schedule,daily task,1,,0
+893,operations,first visit,cost,spending,1,,0
+893,operations,first visit,archive,trash,1,,0
+894,operations,occasional,schedule,recurring task,1,,0
+894,operations,occasional,cost,token usage,1,,0
+894,operations,occasional,archive,deleted threads,1,,0
+895,operations,regular,schedule,cron,2,,0
+895,operations,regular,cost,cost,1,,0
+895,operations,regular,archive,restore,2,,0
+896,operations,power,schedule,new scheduled automation,1,,0
+896,operations,power,cost,thread cost,1,,0
+896,operations,power,archive,archive,1,,0
+897,operations,first visit,schedule,recurring task,1,,0
+897,operations,first visit,cost,token usage,1,,0
+897,operations,first visit,archive,deleted threads,1,,0
+898,operations,occasional,schedule,cron,2,,0
+898,operations,occasional,cost,cost,1,,0
+898,operations,occasional,archive,restore,2,,0
+899,operations,regular,schedule,new scheduled automation,1,,0
+899,operations,regular,cost,thread cost,1,,0
+899,operations,regular,archive,archive,1,,0
+900,operations,power,schedule,new scheduled automation,1,,0
+900,operations,power,cost,thread cost,1,,0
+900,operations,power,archive,archive,1,,0
+901,consultant,first visit,project,import folder,1,,0
+901,consultant,first visit,team,add expert,1,,0
+901,consultant,first visit,handoff,last session,1,,0
+902,consultant,occasional,project,import folder,1,,0
+902,consultant,occasional,team,edit team,1,,0
+902,consultant,occasional,handoff,project summary,1,,0
+903,consultant,regular,project,open folder,1,,0
+903,consultant,regular,team,manage agents,1,,0
+903,consultant,regular,handoff,continuity log,1,,0
+904,consultant,power,project,open repo,1,,0
+904,consultant,power,team,specialists,1,,0
+904,consultant,power,handoff,handoff,1,,0
+905,consultant,first visit,project,import folder,1,,0
+905,consultant,first visit,team,edit team,1,,0
+905,consultant,first visit,handoff,project summary,1,,0
+906,consultant,occasional,project,open folder,1,,0
+906,consultant,occasional,team,manage agents,1,,0
+906,consultant,occasional,handoff,continuity log,1,,0
+907,consultant,regular,project,open repo,1,,0
+907,consultant,regular,team,specialists,1,,0
+907,consultant,regular,handoff,handoff,1,,0
+908,consultant,power,project,new workspace,1,,0
+908,consultant,power,team,expert squad,1,,0
+908,consultant,power,handoff,handoff,1,,0
+909,consultant,first visit,project,open folder,1,,0
+909,consultant,first visit,team,manage agents,1,,0
+909,consultant,first visit,handoff,continuity log,1,,0
+910,consultant,occasional,project,open repo,1,,0
+910,consultant,occasional,team,specialists,1,,0
+910,consultant,occasional,handoff,handoff,1,,0
+911,consultant,regular,project,new workspace,1,,0
+911,consultant,regular,team,expert squad,1,,0
+911,consultant,regular,handoff,handoff,1,,0
+912,consultant,power,project,add project,1,,0
+912,consultant,power,team,expert squad,1,,0
+912,consultant,power,handoff,handoff,1,,0
+913,consultant,first visit,project,open repo,1,,0
+913,consultant,first visit,team,specialists,1,,0
+913,consultant,first visit,handoff,where did I leave off,1,,0
+914,consultant,occasional,project,new workspace,1,,0
+914,consultant,occasional,team,expert squad,1,,0
+914,consultant,occasional,handoff,where did I leave off,1,,0
+915,consultant,regular,project,add project,1,,0
+915,consultant,regular,team,expert squad,1,,0
+915,consultant,regular,handoff,last session,1,,0
+916,consultant,power,project,add project,1,,0
+916,consultant,power,team,expert squad,1,,0
+916,consultant,power,handoff,project summary,1,,0
+917,consultant,first visit,project,new workspace,1,,0
+917,consultant,first visit,team,add expert,1,,0
+917,consultant,first visit,handoff,where did I leave off,1,,0
+918,consultant,occasional,project,add project,1,,0
+918,consultant,occasional,team,add expert,1,,0
+918,consultant,occasional,handoff,last session,1,,0
+919,consultant,regular,project,add project,1,,0
+919,consultant,regular,team,edit team,1,,0
+919,consultant,regular,handoff,project summary,1,,0
+920,consultant,power,project,add project,1,,0
+920,consultant,power,team,manage agents,1,,0
+920,consultant,power,handoff,continuity log,1,,0
+921,consultant,first visit,project,import folder,1,,0
+921,consultant,first visit,team,manage agents,1,,0
+921,consultant,first visit,handoff,where did I leave off,1,,0
+922,consultant,occasional,project,open folder,1,,0
+922,consultant,occasional,team,specialists,1,,0
+922,consultant,occasional,handoff,where did I leave off,1,,0
+923,consultant,regular,project,open repo,1,,0
+923,consultant,regular,team,expert squad,1,,0
+923,consultant,regular,handoff,last session,1,,0
+924,consultant,power,project,new workspace,1,,0
+924,consultant,power,team,expert squad,1,,0
+924,consultant,power,handoff,project summary,1,,0
+925,consultant,first visit,project,open folder,1,,0
+925,consultant,first visit,team,specialists,1,,0
+925,consultant,first visit,handoff,where did I leave off,1,,0
+926,consultant,occasional,project,open repo,1,,0
+926,consultant,occasional,team,expert squad,1,,0
+926,consultant,occasional,handoff,last session,1,,0
+927,consultant,regular,project,new workspace,1,,0
+927,consultant,regular,team,expert squad,1,,0
+927,consultant,regular,handoff,project summary,1,,0
+928,consultant,power,project,add project,1,,0
+928,consultant,power,team,expert squad,1,,0
+928,consultant,power,handoff,continuity log,1,,0
+929,consultant,first visit,project,open repo,1,,0
+929,consultant,first visit,team,add expert,1,,0
+929,consultant,first visit,handoff,last session,1,,0
+930,consultant,occasional,project,new workspace,1,,0
+930,consultant,occasional,team,add expert,1,,0
+930,consultant,occasional,handoff,project summary,1,,0
+931,consultant,regular,project,add project,1,,0
+931,consultant,regular,team,edit team,1,,0
+931,consultant,regular,handoff,continuity log,1,,0
+932,consultant,power,project,add project,1,,0
+932,consultant,power,team,manage agents,1,,0
+932,consultant,power,handoff,handoff,1,,0
+933,consultant,first visit,project,new workspace,1,,0
+933,consultant,first visit,team,add expert,1,,0
+933,consultant,first visit,handoff,project summary,1,,0
+934,consultant,occasional,project,add project,1,,0
+934,consultant,occasional,team,edit team,1,,0
+934,consultant,occasional,handoff,continuity log,1,,0
+935,consultant,regular,project,add project,1,,0
+935,consultant,regular,team,manage agents,1,,0
+935,consultant,regular,handoff,handoff,1,,0
+936,consultant,power,project,add project,1,,0
+936,consultant,power,team,specialists,1,,0
+936,consultant,power,handoff,handoff,1,,0
+937,consultant,first visit,project,import folder,1,,0
+937,consultant,first visit,team,edit team,1,,0
+937,consultant,first visit,handoff,continuity log,1,,0
+938,consultant,occasional,project,import folder,1,,0
+938,consultant,occasional,team,manage agents,1,,0
+938,consultant,occasional,handoff,handoff,1,,0
+939,consultant,regular,project,open folder,1,,0
+939,consultant,regular,team,specialists,1,,0
+939,consultant,regular,handoff,handoff,1,,0
+940,consultant,power,project,open repo,1,,0
+940,consultant,power,team,expert squad,1,,0
+940,consultant,power,handoff,handoff,1,,0
+941,consultant,first visit,project,open folder,1,,0
+941,consultant,first visit,team,add expert,1,,0
+941,consultant,first visit,handoff,project summary,1,,0
+942,consultant,occasional,project,open repo,1,,0
+942,consultant,occasional,team,add expert,1,,0
+942,consultant,occasional,handoff,continuity log,1,,0
+943,consultant,regular,project,new workspace,1,,0
+943,consultant,regular,team,edit team,1,,0
+943,consultant,regular,handoff,handoff,1,,0
+944,consultant,power,project,add project,1,,0
+944,consultant,power,team,manage agents,1,,0
+944,consultant,power,handoff,handoff,1,,0
+945,consultant,first visit,project,open repo,1,,0
+945,consultant,first visit,team,add expert,1,,0
+945,consultant,first visit,handoff,continuity log,1,,0
+946,consultant,occasional,project,new workspace,1,,0
+946,consultant,occasional,team,edit team,1,,0
+946,consultant,occasional,handoff,handoff,1,,0
+947,consultant,regular,project,add project,1,,0
+947,consultant,regular,team,manage agents,1,,0
+947,consultant,regular,handoff,handoff,1,,0
+948,consultant,power,project,add project,1,,0
+948,consultant,power,team,specialists,1,,0
+948,consultant,power,handoff,handoff,1,,0
+949,consultant,first visit,project,new workspace,1,,0
+949,consultant,first visit,team,edit team,1,,0
+949,consultant,first visit,handoff,where did I leave off,1,,0
+950,consultant,occasional,project,add project,1,,0
+950,consultant,occasional,team,manage agents,1,,0
+950,consultant,occasional,handoff,where did I leave off,1,,0
+951,consultant,regular,project,add project,1,,0
+951,consultant,regular,team,specialists,1,,0
+951,consultant,regular,handoff,last session,1,,0
+952,consultant,power,project,add project,1,,0
+952,consultant,power,team,expert squad,1,,0
+952,consultant,power,handoff,project summary,1,,0
+953,consultant,first visit,project,import folder,1,,0
+953,consultant,first visit,team,manage agents,1,,0
+953,consultant,first visit,handoff,where did I leave off,1,,0
+954,consultant,occasional,project,import folder,1,,0
+954,consultant,occasional,team,specialists,1,,0
+954,consultant,occasional,handoff,last session,1,,0
+955,consultant,regular,project,open folder,1,,0
+955,consultant,regular,team,expert squad,1,,0
+955,consultant,regular,handoff,project summary,1,,0
+956,consultant,power,project,open repo,1,,0
+956,consultant,power,team,expert squad,1,,0
+956,consultant,power,handoff,continuity log,1,,0
+957,consultant,first visit,project,import folder,1,,0
+957,consultant,first visit,team,specialists,1,,0
+957,consultant,first visit,handoff,last session,1,,0
+958,consultant,occasional,project,open folder,1,,0
+958,consultant,occasional,team,expert squad,1,,0
+958,consultant,occasional,handoff,project summary,1,,0
+959,consultant,regular,project,open repo,1,,0
+959,consultant,regular,team,expert squad,1,,0
+959,consultant,regular,handoff,continuity log,1,,0
+960,consultant,power,project,new workspace,1,,0
+960,consultant,power,team,expert squad,1,,0
+960,consultant,power,handoff,handoff,1,,0
+961,consultant,first visit,project,open repo,1,,0
+961,consultant,first visit,team,edit team,1,,0
+961,consultant,first visit,handoff,where did I leave off,1,,0
+962,consultant,occasional,project,new workspace,1,,0
+962,consultant,occasional,team,manage agents,1,,0
+962,consultant,occasional,handoff,last session,1,,0
+963,consultant,regular,project,add project,1,,0
+963,consultant,regular,team,specialists,1,,0
+963,consultant,regular,handoff,project summary,1,,0
+964,consultant,power,project,add project,1,,0
+964,consultant,power,team,expert squad,1,,0
+964,consultant,power,handoff,continuity log,1,,0
+965,consultant,first visit,project,new workspace,1,,0
+965,consultant,first visit,team,manage agents,1,,0
+965,consultant,first visit,handoff,last session,1,,0
+966,consultant,occasional,project,add project,1,,0
+966,consultant,occasional,team,specialists,1,,0
+966,consultant,occasional,handoff,project summary,1,,0
+967,consultant,regular,project,add project,1,,0
+967,consultant,regular,team,expert squad,1,,0
+967,consultant,regular,handoff,continuity log,1,,0
+968,consultant,power,project,add project,1,,0
+968,consultant,power,team,expert squad,1,,0
+968,consultant,power,handoff,handoff,1,,0
+969,consultant,first visit,project,import folder,1,,0
+969,consultant,first visit,team,specialists,1,,0
+969,consultant,first visit,handoff,project summary,1,,0
+970,consultant,occasional,project,import folder,1,,0
+970,consultant,occasional,team,expert squad,1,,0
+970,consultant,occasional,handoff,continuity log,1,,0
+971,consultant,regular,project,open folder,1,,0
+971,consultant,regular,team,expert squad,1,,0
+971,consultant,regular,handoff,handoff,1,,0
+972,consultant,power,project,open repo,1,,0
+972,consultant,power,team,expert squad,1,,0
+972,consultant,power,handoff,handoff,1,,0
+973,consultant,first visit,project,import folder,1,,0
+973,consultant,first visit,team,add expert,1,,0
+973,consultant,first visit,handoff,continuity log,1,,0
+974,consultant,occasional,project,open folder,1,,0
+974,consultant,occasional,team,add expert,1,,0
+974,consultant,occasional,handoff,handoff,1,,0
+975,consultant,regular,project,open repo,1,,0
+975,consultant,regular,team,edit team,1,,0
+975,consultant,regular,handoff,handoff,1,,0
+976,consultant,power,project,new workspace,1,,0
+976,consultant,power,team,manage agents,1,,0
+976,consultant,power,handoff,handoff,1,,0
+977,consultant,first visit,project,open folder,1,,0
+977,consultant,first visit,team,add expert,1,,0
+977,consultant,first visit,handoff,where did I leave off,1,,0
+978,consultant,occasional,project,open repo,1,,0
+978,consultant,occasional,team,edit team,1,,0
+978,consultant,occasional,handoff,where did I leave off,1,,0
+979,consultant,regular,project,new workspace,1,,0
+979,consultant,regular,team,manage agents,1,,0
+979,consultant,regular,handoff,last session,1,,0
+980,consultant,power,project,add project,1,,0
+980,consultant,power,team,specialists,1,,0
+980,consultant,power,handoff,project summary,1,,0
+981,consultant,first visit,project,new workspace,1,,0
+981,consultant,first visit,team,specialists,1,,0
+981,consultant,first visit,handoff,continuity log,1,,0
+982,consultant,occasional,project,add project,1,,0
+982,consultant,occasional,team,expert squad,1,,0
+982,consultant,occasional,handoff,handoff,1,,0
+983,consultant,regular,project,add project,1,,0
+983,consultant,regular,team,expert squad,1,,0
+983,consultant,regular,handoff,handoff,1,,0
+984,consultant,power,project,add project,1,,0
+984,consultant,power,team,expert squad,1,,0
+984,consultant,power,handoff,handoff,1,,0
+985,consultant,first visit,project,import folder,1,,0
+985,consultant,first visit,team,add expert,1,,0
+985,consultant,first visit,handoff,where did I leave off,1,,0
+986,consultant,occasional,project,import folder,1,,0
+986,consultant,occasional,team,add expert,1,,0
+986,consultant,occasional,handoff,where did I leave off,1,,0
+987,consultant,regular,project,open folder,1,,0
+987,consultant,regular,team,edit team,1,,0
+987,consultant,regular,handoff,last session,1,,0
+988,consultant,power,project,open repo,1,,0
+988,consultant,power,team,manage agents,1,,0
+988,consultant,power,handoff,project summary,1,,0
+989,consultant,first visit,project,import folder,1,,0
+989,consultant,first visit,team,add expert,1,,0
+989,consultant,first visit,handoff,where did I leave off,1,,0
+990,consultant,occasional,project,open folder,1,,0
+990,consultant,occasional,team,edit team,1,,0
+990,consultant,occasional,handoff,last session,1,,0
+991,consultant,regular,project,open repo,1,,0
+991,consultant,regular,team,manage agents,1,,0
+991,consultant,regular,handoff,project summary,1,,0
+992,consultant,power,project,new workspace,1,,0
+992,consultant,power,team,specialists,1,,0
+992,consultant,power,handoff,continuity log,1,,0
+993,consultant,first visit,project,open folder,1,,0
+993,consultant,first visit,team,edit team,1,,0
+993,consultant,first visit,handoff,last session,1,,0
+994,consultant,occasional,project,open repo,1,,0
+994,consultant,occasional,team,manage agents,1,,0
+994,consultant,occasional,handoff,project summary,1,,0
+995,consultant,regular,project,new workspace,1,,0
+995,consultant,regular,team,specialists,1,,0
+995,consultant,regular,handoff,continuity log,1,,0
+996,consultant,power,project,add project,1,,0
+996,consultant,power,team,expert squad,1,,0
+996,consultant,power,handoff,handoff,1,,0
+997,consultant,first visit,project,open repo,1,,0
+997,consultant,first visit,team,manage agents,1,,0
+997,consultant,first visit,handoff,project summary,1,,0
+998,consultant,occasional,project,new workspace,1,,0
+998,consultant,occasional,team,specialists,1,,0
+998,consultant,occasional,handoff,continuity log,1,,0
+999,consultant,regular,project,add project,1,,0
+999,consultant,regular,team,expert squad,1,,0
+999,consultant,regular,handoff,handoff,1,,0
+1000,consultant,power,project,add project,1,,0
+1000,consultant,power,team,expert squad,1,,0
+1000,consultant,power,handoff,handoff,1,,0

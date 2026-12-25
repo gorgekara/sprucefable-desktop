@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 4 20 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="silver" gradientUnits="userSpaceOnUse" x1="10" y1="5" x2="22" y2="27">
+      <stop stop-color="#fff"/>
+      <stop offset=".45" stop-color="#b7c4cf"/>
+      <stop offset=".55" stop-color="#fff"/>
+      <stop offset="1" stop-color="#b7c4cf"/>
+    </linearGradient>
+  </defs>
+  <g id="spire" stroke="url(#silver) #f7fbff">
+    <path id="s" d="M 23.400 12.300 L 16.000 4.900 L 8.741 12.159 A 2.250 2.250 0 0 0 10.332 16.000 L 21.668 16.000 A 2.250 2.250 0 0 1 23.259 19.841 L 16.000 27.100 L 8.600 19.700" pathLength="1"/>
+    <path id="top" d="M 11.950 12.750 L 16.000 8.700 L 20.050 12.750" pathLength="1"/>
+    <path id="base" d="M 11.950 19.250 L 16.000 23.300 L 20.050 19.250" pathLength="1"/>
+  </g>
+</svg>

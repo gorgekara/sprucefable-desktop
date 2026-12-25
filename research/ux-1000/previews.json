@@ -1,0 +1,2402 @@
+[
+  {
+    "id": 601,
+    "scheduleType": "daily",
+    "timeOfDay": "08:00",
+    "valid": true,
+    "summary": "Daily at 08:00",
+    "nextRuns": [
+      "2026-12-24T07:00:00.000Z",
+      "2026-12-25T07:00:00.000Z",
+      "2026-12-26T07:00:00.000Z"
+    ]
+  },
+  {
+    "id": 602,
+    "scheduleType": "daily",
+    "timeOfDay": "09:00",
+    "valid": true,
+    "summary": "Daily at 09:00",
+    "nextRuns": [
+      "2026-12-24T08:00:00.000Z",
+      "2026-12-25T08:00:00.000Z",
+      "2026-12-26T08:00:00.000Z"
+    ]
+  },
+  {
+    "id": 603,
+    "scheduleType": "daily",
+    "timeOfDay": "10:00",
+    "valid": true,
+    "summary": "Daily at 10:00",
+    "nextRuns": [
+      "2026-12-24T09:00:00.000Z",
+      "2026-12-25T09:00:00.000Z",
+      "2026-12-26T09:00:00.000Z"
+    ]
+  },
+  {
+    "id": 604,
+    "scheduleType": "daily",
+    "timeOfDay": "11:00",
+    "valid": true,
+    "summary": "Daily at 11:00",
+    "nextRuns": [
+      "2026-12-24T10:00:00.000Z",
+      "2026-12-25T10:00:00.000Z",
+      "2026-12-26T10:00:00.000Z"
+    ]
+  },
+  {
+    "id": 605,
+    "scheduleType": "daily",
+    "timeOfDay": "12:00",
+    "valid": true,
+    "summary": "Daily at 12:00",
+    "nextRuns": [
+      "2026-12-24T11:00:00.000Z",
+      "2026-12-25T11:00:00.000Z",
+      "2026-12-26T11:00:00.000Z"
+    ]
+  },
+  {
+    "id": 606,
+    "scheduleType": "daily",
+    "timeOfDay": "13:00",
+    "valid": true,
+    "summary": "Daily at 13:00",
+    "nextRuns": [
+      "2026-12-23T12:00:00.000Z",
+      "2026-12-24T12:00:00.000Z",
+      "2026-12-25T12:00:00.000Z"
+    ]
+  },
+  {
+    "id": 607,
+    "scheduleType": "daily",
+    "timeOfDay": "14:00",
+    "valid": true,
+    "summary": "Daily at 14:00",
+    "nextRuns": [
+      "2026-12-23T13:00:00.000Z",
+      "2026-12-24T13:00:00.000Z",
+      "2026-12-25T13:00:00.000Z"
+    ]
+  },
+  {
+    "id": 608,
+    "scheduleType": "daily",
+    "timeOfDay": "15:00",
+    "valid": true,
+    "summary": "Daily at 15:00",
+    "nextRuns": [
+      "2026-12-23T14:00:00.000Z",
+      "2026-12-24T14:00:00.000Z",
+      "2026-12-25T14:00:00.000Z"
+    ]
+  },
+  {
+    "id": 609,
+    "scheduleType": "daily",
+    "timeOfDay": "16:00",
+    "valid": true,
+    "summary": "Daily at 16:00",
+    "nextRuns": [
+      "2026-12-23T15:00:00.000Z",
+      "2026-12-24T15:00:00.000Z",
+      "2026-12-25T15:00:00.000Z"
+    ]
+  },
+  {
+    "id": 610,
+    "scheduleType": "daily",
+    "timeOfDay": "17:00",
+    "valid": true,
+    "summary": "Daily at 17:00",
+    "nextRuns": [
+      "2026-12-23T16:00:00.000Z",
+      "2026-12-24T16:00:00.000Z",
+      "2026-12-25T16:00:00.000Z"
+    ]
+  },
+  {
+    "id": 611,
+    "scheduleType": "daily",
+    "timeOfDay": "18:00",
+    "valid": true,
+    "summary": "Daily at 18:00",
+    "nextRuns": [
+      "2026-12-23T17:00:00.000Z",
+      "2026-12-24T17:00:00.000Z",
+      "2026-12-25T17:00:00.000Z"
+    ]
+  },
+  {
+    "id": 612,
+    "scheduleType": "daily",
+    "timeOfDay": "07:00",
+    "valid": true,
+    "summary": "Daily at 07:00",
+    "nextRuns": [
+      "2026-12-24T06:00:00.000Z",
+      "2026-12-25T06:00:00.000Z",
+      "2026-12-26T06:00:00.000Z"
+    ]
+  },
+  {
+    "id": 613,
+    "scheduleType": "daily",
+    "timeOfDay": "08:00",
+    "valid": true,
+    "summary": "Daily at 08:00",
+    "nextRuns": [
+      "2026-12-24T07:00:00.000Z",
+      "2026-12-25T07:00:00.000Z",
+      "2026-12-26T07:00:00.000Z"
+    ]
+  },
+  {
+    "id": 614,
+    "scheduleType": "daily",
+    "timeOfDay": "09:00",
+    "valid": true,
+    "summary": "Daily at 09:00",
+    "nextRuns": [
+      "2026-12-24T08:00:00.000Z",
+      "2026-12-25T08:00:00.000Z",
+      "2026-12-26T08:00:00.000Z"
+    ]
+  },
+  {
+    "id": 615,
+    "scheduleType": "daily",
+    "timeOfDay": "10:00",
+    "valid": true,
+    "summary": "Daily at 10:00",
+    "nextRuns": [
+      "2026-12-24T09:00:00.000Z",
+      "2026-12-25T09:00:00.000Z",
+      "2026-12-26T09:00:00.000Z"
+    ]
+  },
+  {
+    "id": 616,
+    "scheduleType": "daily",
+    "timeOfDay": "11:00",
+    "valid": true,
+    "summary": "Daily at 11:00",
+    "nextRuns": [
+      "2026-12-24T10:00:00.000Z",
+      "2026-12-25T10:00:00.000Z",
+      "2026-12-26T10:00:00.000Z"
+    ]
+  },
+  {
+    "id": 617,
+    "scheduleType": "daily",
+    "timeOfDay": "12:00",
+    "valid": true,
+    "summary": "Daily at 12:00",
+    "nextRuns": [
+      "2026-12-24T11:00:00.000Z",
+      "2026-12-25T11:00:00.000Z",
+      "2026-12-26T11:00:00.000Z"
+    ]
+  },
+  {
+    "id": 618,
+    "scheduleType": "daily",
+    "timeOfDay": "13:00",
+    "valid": true,
+    "summary": "Daily at 13:00",
+    "nextRuns": [
+      "2026-12-23T12:00:00.000Z",
+      "2026-12-24T12:00:00.000Z",
+      "2026-12-25T12:00:00.000Z"
+    ]
+  },
+  {
+    "id": 619,
+    "scheduleType": "daily",
+    "timeOfDay": "14:00",
+    "valid": true,
+    "summary": "Daily at 14:00",
+    "nextRuns": [
+      "2026-12-23T13:00:00.000Z",
+      "2026-12-24T13:00:00.000Z",
+      "2026-12-25T13:00:00.000Z"
+    ]
+  },
+  {
+    "id": 620,
+    "scheduleType": "daily",
+    "timeOfDay": "15:00",
+    "valid": true,
+    "summary": "Daily at 15:00",
+    "nextRuns": [
+      "2026-12-23T14:00:00.000Z",
+      "2026-12-24T14:00:00.000Z",
+      "2026-12-25T14:00:00.000Z"
+    ]
+  },
+  {
+    "id": 621,
+    "scheduleType": "daily",
+    "timeOfDay": "16:00",
+    "valid": true,
+    "summary": "Daily at 16:00",
+    "nextRuns": [
+      "2026-12-23T15:00:00.000Z",
+      "2026-12-24T15:00:00.000Z",
+      "2026-12-25T15:00:00.000Z"
+    ]
+  },
+  {
+    "id": 622,
+    "scheduleType": "daily",
+    "timeOfDay": "17:00",
+    "valid": true,
+    "summary": "Daily at 17:00",
+    "nextRuns": [
+      "2026-12-23T16:00:00.000Z",
+      "2026-12-24T16:00:00.000Z",
+      "2026-12-25T16:00:00.000Z"
+    ]
+  },
+  {
+    "id": 623,
+    "scheduleType": "daily",
+    "timeOfDay": "18:00",
+    "valid": true,
+    "summary": "Daily at 18:00",
+    "nextRuns": [
+      "2026-12-23T17:00:00.000Z",
+      "2026-12-24T17:00:00.000Z",
+      "2026-12-25T17:00:00.000Z"
+    ]
+  },
+  {
+    "id": 624,
+    "scheduleType": "daily",
+    "timeOfDay": "07:00",
+    "valid": true,
+    "summary": "Daily at 07:00",
+    "nextRuns": [
+      "2026-12-24T06:00:00.000Z",
+      "2026-12-25T06:00:00.000Z",
+      "2026-12-26T06:00:00.000Z"
+    ]
+  },
+  {
+    "id": 625,
+    "scheduleType": "daily",
+    "timeOfDay": "08:00",
+    "valid": true,
+    "summary": "Daily at 08:00",
+    "nextRuns": [
+      "2026-12-24T07:00:00.000Z",
+      "2026-12-25T07:00:00.000Z",
+      "2026-12-26T07:00:00.000Z"
+    ]
+  },
+  {
+    "id": 626,
+    "scheduleType": "daily",
+    "timeOfDay": "09:00",
+    "valid": true,
+    "summary": "Daily at 09:00",
+    "nextRuns": [
+      "2026-12-24T08:00:00.000Z",
+      "2026-12-25T08:00:00.000Z",
+      "2026-12-26T08:00:00.000Z"
+    ]
+  },
+  {
+    "id": 627,
+    "scheduleType": "daily",
+    "timeOfDay": "10:00",
+    "valid": true,
+    "summary": "Daily at 10:00",
+    "nextRuns": [
+      "2026-12-24T09:00:00.000Z",
+      "2026-12-25T09:00:00.000Z",
+      "2026-12-26T09:00:00.000Z"
+    ]
+  },
+  {
+    "id": 628,
+    "scheduleType": "daily",
+    "timeOfDay": "11:00",
+    "valid": true,
+    "summary": "Daily at 11:00",
+    "nextRuns": [
+      "2026-12-24T10:00:00.000Z",
+      "2026-12-25T10:00:00.000Z",
+      "2026-12-26T10:00:00.000Z"
+    ]
+  },
+  {
+    "id": 629,
+    "scheduleType": "daily",
+    "timeOfDay": "12:00",
+    "valid": true,
+    "summary": "Daily at 12:00",
+    "nextRuns": [
+      "2026-12-24T11:00:00.000Z",
+      "2026-12-25T11:00:00.000Z",
+      "2026-12-26T11:00:00.000Z"
+    ]
+  },
+  {
+    "id": 630,
+    "scheduleType": "daily",
+    "timeOfDay": "13:00",
+    "valid": true,
+    "summary": "Daily at 13:00",
+    "nextRuns": [
+      "2026-12-23T12:00:00.000Z",
+      "2026-12-24T12:00:00.000Z",
+      "2026-12-25T12:00:00.000Z"
+    ]
+  },
+  {
+    "id": 631,
+    "scheduleType": "daily",
+    "timeOfDay": "14:00",
+    "valid": true,
+    "summary": "Daily at 14:00",
+    "nextRuns": [
+      "2026-12-23T13:00:00.000Z",
+      "2026-12-24T13:00:00.000Z",
+      "2026-12-25T13:00:00.000Z"
+    ]
+  },
+  {
+    "id": 632,
+    "scheduleType": "daily",
+    "timeOfDay": "15:00",
+    "valid": true,
+    "summary": "Daily at 15:00",
+    "nextRuns": [
+      "2026-12-23T14:00:00.000Z",
+      "2026-12-24T14:00:00.000Z",
+      "2026-12-25T14:00:00.000Z"
+    ]
+  },
+  {
+    "id": 633,
+    "scheduleType": "daily",
+    "timeOfDay": "16:00",
+    "valid": true,
+    "summary": "Daily at 16:00",
+    "nextRuns": [
+      "2026-12-23T15:00:00.000Z",
+      "2026-12-24T15:00:00.000Z",
+      "2026-12-25T15:00:00.000Z"
+    ]
+  },
+  {
+    "id": 634,
+    "scheduleType": "daily",
+    "timeOfDay": "17:00",
+    "valid": true,
+    "summary": "Daily at 17:00",
+    "nextRuns": [
+      "2026-12-23T16:00:00.000Z",
+      "2026-12-24T16:00:00.000Z",
+      "2026-12-25T16:00:00.000Z"
+    ]
+  },
+  {
+    "id": 635,
+    "scheduleType": "daily",
+    "timeOfDay": "18:00",
+    "valid": true,
+    "summary": "Daily at 18:00",
+    "nextRuns": [
+      "2026-12-23T17:00:00.000Z",
+      "2026-12-24T17:00:00.000Z",
+      "2026-12-25T17:00:00.000Z"
+    ]
+  },
+  {
+    "id": 636,
+    "scheduleType": "daily",
+    "timeOfDay": "07:00",
+    "valid": true,
+    "summary": "Daily at 07:00",
+    "nextRuns": [
+      "2026-12-24T06:00:00.000Z",
+      "2026-12-25T06:00:00.000Z",
+      "2026-12-26T06:00:00.000Z"
+    ]
+  },
+  {
+    "id": 637,
+    "scheduleType": "daily",
+    "timeOfDay": "08:00",
+    "valid": true,
+    "summary": "Daily at 08:00",
+    "nextRuns": [
+      "2026-12-24T07:00:00.000Z",
+      "2026-12-25T07:00:00.000Z",
+      "2026-12-26T07:00:00.000Z"
+    ]
+  },
+  {
+    "id": 638,
+    "scheduleType": "daily",
+    "timeOfDay": "09:00",
+    "valid": true,
+    "summary": "Daily at 09:00",
+    "nextRuns": [
+      "2026-12-24T08:00:00.000Z",
+      "2026-12-25T08:00:00.000Z",
+      "2026-12-26T08:00:00.000Z"
+    ]
+  },
+  {
+    "id": 639,
+    "scheduleType": "daily",
+    "timeOfDay": "10:00",
+    "valid": true,
+    "summary": "Daily at 10:00",
+    "nextRuns": [
+      "2026-12-24T09:00:00.000Z",
+      "2026-12-25T09:00:00.000Z",
+      "2026-12-26T09:00:00.000Z"
+    ]
+  },
+  {
+    "id": 640,
+    "scheduleType": "daily",
+    "timeOfDay": "11:00",
+    "valid": true,
+    "summary": "Daily at 11:00",
+    "nextRuns": [
+      "2026-12-24T10:00:00.000Z",
+      "2026-12-25T10:00:00.000Z",
+      "2026-12-26T10:00:00.000Z"
+    ]
+  },
+  {
+    "id": 641,
+    "scheduleType": "daily",
+    "timeOfDay": "12:00",
+    "valid": true,
+    "summary": "Daily at 12:00",
+    "nextRuns": [
+      "2026-12-24T11:00:00.000Z",
+      "2026-12-25T11:00:00.000Z",
+      "2026-12-26T11:00:00.000Z"
+    ]
+  },
+  {
+    "id": 642,
+    "scheduleType": "daily",
+    "timeOfDay": "13:00",
+    "valid": true,
+    "summary": "Daily at 13:00",
+    "nextRuns": [
+      "2026-12-23T12:00:00.000Z",
+      "2026-12-24T12:00:00.000Z",
+      "2026-12-25T12:00:00.000Z"
+    ]
+  },
+  {
+    "id": 643,
+    "scheduleType": "daily",
+    "timeOfDay": "14:00",
+    "valid": true,
+    "summary": "Daily at 14:00",
+    "nextRuns": [
+      "2026-12-23T13:00:00.000Z",
+      "2026-12-24T13:00:00.000Z",
+      "2026-12-25T13:00:00.000Z"
+    ]
+  },
+  {
+    "id": 644,
+    "scheduleType": "daily",
+    "timeOfDay": "15:00",
+    "valid": true,
+    "summary": "Daily at 15:00",
+    "nextRuns": [
+      "2026-12-23T14:00:00.000Z",
+      "2026-12-24T14:00:00.000Z",
+      "2026-12-25T14:00:00.000Z"
+    ]
+  },
+  {
+    "id": 645,
+    "scheduleType": "daily",
+    "timeOfDay": "16:00",
+    "valid": true,
+    "summary": "Daily at 16:00",
+    "nextRuns": [
+      "2026-12-23T15:00:00.000Z",
+      "2026-12-24T15:00:00.000Z",
+      "2026-12-25T15:00:00.000Z"
+    ]
+  },
+  {
+    "id": 646,
+    "scheduleType": "daily",
+    "timeOfDay": "17:00",
+    "valid": true,
+    "summary": "Daily at 17:00",
+    "nextRuns": [
+      "2026-12-23T16:00:00.000Z",
+      "2026-12-24T16:00:00.000Z",
+      "2026-12-25T16:00:00.000Z"
+    ]
+  },
+  {
+    "id": 647,
+    "scheduleType": "daily",
+    "timeOfDay": "18:00",
+    "valid": true,
+    "summary": "Daily at 18:00",
+    "nextRuns": [
+      "2026-12-23T17:00:00.000Z",
+      "2026-12-24T17:00:00.000Z",
+      "2026-12-25T17:00:00.000Z"
+    ]
+  },
+  {
+    "id": 648,
+    "scheduleType": "daily",
+    "timeOfDay": "07:00",
+    "valid": true,
+    "summary": "Daily at 07:00",
+    "nextRuns": [
+      "2026-12-24T06:00:00.000Z",
+      "2026-12-25T06:00:00.000Z",
+      "2026-12-26T06:00:00.000Z"
+    ]
+  },
+  {
+    "id": 649,
+    "scheduleType": "daily",
+    "timeOfDay": "08:00",
+    "valid": true,
+    "summary": "Daily at 08:00",
+    "nextRuns": [
+      "2026-12-24T07:00:00.000Z",
+      "2026-12-25T07:00:00.000Z",
+      "2026-12-26T07:00:00.000Z"
+    ]
+  },
+  {
+    "id": 650,
+    "scheduleType": "daily",
+    "timeOfDay": "09:00",
+    "valid": true,
+    "summary": "Daily at 09:00",
+    "nextRuns": [
+      "2026-12-24T08:00:00.000Z",
+      "2026-12-25T08:00:00.000Z",
+      "2026-12-26T08:00:00.000Z"
+    ]
+  },
+  {
+    "id": 651,
+    "scheduleType": "daily",
+    "timeOfDay": "10:00",
+    "valid": true,
+    "summary": "Daily at 10:00",
+    "nextRuns": [
+      "2026-12-24T09:00:00.000Z",
+      "2026-12-25T09:00:00.000Z",
+      "2026-12-26T09:00:00.000Z"
+    ]
+  },
+  {
+    "id": 652,
+    "scheduleType": "daily",
+    "timeOfDay": "11:00",
+    "valid": true,
+    "summary": "Daily at 11:00",
+    "nextRuns": [
+      "2026-12-24T10:00:00.000Z",
+      "2026-12-25T10:00:00.000Z",
+      "2026-12-26T10:00:00.000Z"
+    ]
+  },
+  {
+    "id": 653,
+    "scheduleType": "daily",
+    "timeOfDay": "12:00",
+    "valid": true,
+    "summary": "Daily at 12:00",
+    "nextRuns": [
+      "2026-12-24T11:00:00.000Z",
+      "2026-12-25T11:00:00.000Z",
+      "2026-12-26T11:00:00.000Z"
+    ]
+  },
+  {
+    "id": 654,
+    "scheduleType": "daily",
+    "timeOfDay": "13:00",
+    "valid": true,
+    "summary": "Daily at 13:00",
+    "nextRuns": [
+      "2026-12-23T12:00:00.000Z",
+      "2026-12-24T12:00:00.000Z",
+      "2026-12-25T12:00:00.000Z"
+    ]
+  },
+  {
+    "id": 655,
+    "scheduleType": "daily",
+    "timeOfDay": "14:00",
+    "valid": true,
+    "summary": "Daily at 14:00",
+    "nextRuns": [
+      "2026-12-23T13:00:00.000Z",
+      "2026-12-24T13:00:00.000Z",
+      "2026-12-25T13:00:00.000Z"
+    ]
+  },
+  {
+    "id": 656,
+    "scheduleType": "daily",
+    "timeOfDay": "15:00",
+    "valid": true,
+    "summary": "Daily at 15:00",
+    "nextRuns": [
+      "2026-12-23T14:00:00.000Z",
+      "2026-12-24T14:00:00.000Z",
+      "2026-12-25T14:00:00.000Z"
+    ]
+  },
+  {
+    "id": 657,
+    "scheduleType": "daily",
+    "timeOfDay": "16:00",
+    "valid": true,
+    "summary": "Daily at 16:00",
+    "nextRuns": [
+      "2026-12-23T15:00:00.000Z",
+      "2026-12-24T15:00:00.000Z",
+      "2026-12-25T15:00:00.000Z"
+    ]
+  },
+  {
+    "id": 658,
+    "scheduleType": "daily",
+    "timeOfDay": "17:00",
+    "valid": true,
+    "summary": "Daily at 17:00",
+    "nextRuns": [
+      "2026-12-23T16:00:00.000Z",
+      "2026-12-24T16:00:00.000Z",
+      "2026-12-25T16:00:00.000Z"
+    ]
+  },
+  {
+    "id": 659,
+    "scheduleType": "daily",
+    "timeOfDay": "18:00",
+    "valid": true,
+    "summary": "Daily at 18:00",
+    "nextRuns": [
+      "2026-12-23T17:00:00.000Z",
+      "2026-12-24T17:00:00.000Z",
+      "2026-12-25T17:00:00.000Z"
+    ]
+  },
+  {
+    "id": 660,
+    "scheduleType": "daily",
+    "timeOfDay": "07:00",
+    "valid": true,
+    "summary": "Daily at 07:00",
+    "nextRuns": [
+      "2026-12-24T06:00:00.000Z",
+      "2026-12-25T06:00:00.000Z",
+      "2026-12-26T06:00:00.000Z"
+    ]
+  },
+  {
+    "id": 661,
+    "scheduleType": "daily",
+    "timeOfDay": "08:00",
+    "valid": true,
+    "summary": "Daily at 08:00",
+    "nextRuns": [
+      "2026-12-24T07:00:00.000Z",
+      "2026-12-25T07:00:00.000Z",
+      "2026-12-26T07:00:00.000Z"
+    ]
+  },
+  {
+    "id": 662,
+    "scheduleType": "daily",
+    "timeOfDay": "09:00",
+    "valid": true,
+    "summary": "Daily at 09:00",
+    "nextRuns": [
+      "2026-12-24T08:00:00.000Z",
+      "2026-12-25T08:00:00.000Z",
+      "2026-12-26T08:00:00.000Z"
+    ]
+  },
+  {
+    "id": 663,
+    "scheduleType": "daily",
+    "timeOfDay": "10:00",
+    "valid": true,
+    "summary": "Daily at 10:00",
+    "nextRuns": [
+      "2026-12-24T09:00:00.000Z",
+      "2026-12-25T09:00:00.000Z",
+      "2026-12-26T09:00:00.000Z"
+    ]
+  },
+  {
+    "id": 664,
+    "scheduleType": "daily",
+    "timeOfDay": "11:00",
+    "valid": true,
+    "summary": "Daily at 11:00",
+    "nextRuns": [
+      "2026-12-24T10:00:00.000Z",
+      "2026-12-25T10:00:00.000Z",
+      "2026-12-26T10:00:00.000Z"
+    ]
+  },
+  {
+    "id": 665,
+    "scheduleType": "daily",
+    "timeOfDay": "12:00",
+    "valid": true,
+    "summary": "Daily at 12:00",
+    "nextRuns": [
+      "2026-12-24T11:00:00.000Z",
+      "2026-12-25T11:00:00.000Z",
+      "2026-12-26T11:00:00.000Z"
+    ]
+  },
+  {
+    "id": 666,
+    "scheduleType": "daily",
+    "timeOfDay": "13:00",
+    "valid": true,
+    "summary": "Daily at 13:00",
+    "nextRuns": [
+      "2026-12-23T12:00:00.000Z",
+      "2026-12-24T12:00:00.000Z",
+      "2026-12-25T12:00:00.000Z"
+    ]
+  },
+  {
+    "id": 667,
+    "scheduleType": "daily",
+    "timeOfDay": "14:00",
+    "valid": true,
+    "summary": "Daily at 14:00",
+    "nextRuns": [
+      "2026-12-23T13:00:00.000Z",
+      "2026-12-24T13:00:00.000Z",
+      "2026-12-25T13:00:00.000Z"
+    ]
+  },
+  {
+    "id": 668,
+    "scheduleType": "daily",
+    "timeOfDay": "15:00",
+    "valid": true,
+    "summary": "Daily at 15:00",
+    "nextRuns": [
+      "2026-12-23T14:00:00.000Z",
+      "2026-12-24T14:00:00.000Z",
+      "2026-12-25T14:00:00.000Z"
+    ]
+  },
+  {
+    "id": 669,
+    "scheduleType": "daily",
+    "timeOfDay": "16:00",
+    "valid": true,
+    "summary": "Daily at 16:00",
+    "nextRuns": [
+      "2026-12-23T15:00:00.000Z",
+      "2026-12-24T15:00:00.000Z",
+      "2026-12-25T15:00:00.000Z"
+    ]
+  },
+  {
+    "id": 670,
+    "scheduleType": "daily",
+    "timeOfDay": "17:00",
+    "valid": true,
+    "summary": "Daily at 17:00",
+    "nextRuns": [
+      "2026-12-23T16:00:00.000Z",
+      "2026-12-24T16:00:00.000Z",
+      "2026-12-25T16:00:00.000Z"
+    ]
+  },
+  {
+    "id": 671,
+    "scheduleType": "daily",
+    "timeOfDay": "18:00",
+    "valid": true,
+    "summary": "Daily at 18:00",
+    "nextRuns": [
+      "2026-12-23T17:00:00.000Z",
+      "2026-12-24T17:00:00.000Z",
+      "2026-12-25T17:00:00.000Z"
+    ]
+  },
+  {
+    "id": 672,
+    "scheduleType": "daily",
+    "timeOfDay": "07:00",
+    "valid": true,
+    "summary": "Daily at 07:00",
+    "nextRuns": [
+      "2026-12-24T06:00:00.000Z",
+      "2026-12-25T06:00:00.000Z",
+      "2026-12-26T06:00:00.000Z"
+    ]
+  },
+  {
+    "id": 673,
+    "scheduleType": "daily",
+    "timeOfDay": "08:00",
+    "valid": true,
+    "summary": "Daily at 08:00",
+    "nextRuns": [
+      "2026-12-24T07:00:00.000Z",
+      "2026-12-25T07:00:00.000Z",
+      "2026-12-26T07:00:00.000Z"
+    ]
+  },
+  {
+    "id": 674,
+    "scheduleType": "daily",
+    "timeOfDay": "09:00",
+    "valid": true,
+    "summary": "Daily at 09:00",
+    "nextRuns": [
+      "2026-12-24T08:00:00.000Z",
+      "2026-12-25T08:00:00.000Z",
+      "2026-12-26T08:00:00.000Z"
+    ]
+  },
+  {
+    "id": 675,
+    "scheduleType": "daily",
+    "timeOfDay": "10:00",
+    "valid": true,
+    "summary": "Daily at 10:00",
+    "nextRuns": [
+      "2026-12-24T09:00:00.000Z",
+      "2026-12-25T09:00:00.000Z",
+      "2026-12-26T09:00:00.000Z"
+    ]
+  },
+  {
+    "id": 676,
+    "scheduleType": "daily",
+    "timeOfDay": "11:00",
+    "valid": true,
+    "summary": "Daily at 11:00",
+    "nextRuns": [
+      "2026-12-24T10:00:00.000Z",
+      "2026-12-25T10:00:00.000Z",
+      "2026-12-26T10:00:00.000Z"
+    ]
+  },
+  {
+    "id": 677,
+    "scheduleType": "daily",
+    "timeOfDay": "12:00",
+    "valid": true,
+    "summary": "Daily at 12:00",
+    "nextRuns": [
+      "2026-12-24T11:00:00.000Z",
+      "2026-12-25T11:00:00.000Z",
+      "2026-12-26T11:00:00.000Z"
+    ]
+  },
+  {
+    "id": 678,
+    "scheduleType": "daily",
+    "timeOfDay": "13:00",
+    "valid": true,
+    "summary": "Daily at 13:00",
+    "nextRuns": [
+      "2026-12-23T12:00:00.000Z",
+      "2026-12-24T12:00:00.000Z",
+      "2026-12-25T12:00:00.000Z"
+    ]
+  },
+  {
+    "id": 679,
+    "scheduleType": "daily",
+    "timeOfDay": "14:00",
+    "valid": true,
+    "summary": "Daily at 14:00",
+    "nextRuns": [
+      "2026-12-23T13:00:00.000Z",
+      "2026-12-24T13:00:00.000Z",
+      "2026-12-25T13:00:00.000Z"
+    ]
+  },
+  {
+    "id": 680,
+    "scheduleType": "daily",
+    "timeOfDay": "15:00",
+    "valid": true,
+    "summary": "Daily at 15:00",
+    "nextRuns": [
+      "2026-12-23T14:00:00.000Z",
+      "2026-12-24T14:00:00.000Z",
+      "2026-12-25T14:00:00.000Z"
+    ]
+  },
+  {
+    "id": 681,
+    "scheduleType": "daily",
+    "timeOfDay": "16:00",
+    "valid": true,
+    "summary": "Daily at 16:00",
+    "nextRuns": [
+      "2026-12-23T15:00:00.000Z",
+      "2026-12-24T15:00:00.000Z",
+      "2026-12-25T15:00:00.000Z"
+    ]
+  },
+  {
+    "id": 682,
+    "scheduleType": "daily",
+    "timeOfDay": "17:00",
+    "valid": true,
+    "summary": "Daily at 17:00",
+    "nextRuns": [
+      "2026-12-23T16:00:00.000Z",
+      "2026-12-24T16:00:00.000Z",
+      "2026-12-25T16:00:00.000Z"
+    ]
+  },
+  {
+    "id": 683,
+    "scheduleType": "daily",
+    "timeOfDay": "18:00",
+    "valid": true,
+    "summary": "Daily at 18:00",
+    "nextRuns": [
+      "2026-12-23T17:00:00.000Z",
+      "2026-12-24T17:00:00.000Z",
+      "2026-12-25T17:00:00.000Z"
+    ]
+  },
+  {
+    "id": 684,
+    "scheduleType": "daily",
+    "timeOfDay": "07:00",
+    "valid": true,
+    "summary": "Daily at 07:00",
+    "nextRuns": [
+      "2026-12-24T06:00:00.000Z",
+      "2026-12-25T06:00:00.000Z",
+      "2026-12-26T06:00:00.000Z"
+    ]
+  },
+  {
+    "id": 685,
+    "scheduleType": "daily",
+    "timeOfDay": "08:00",
+    "valid": true,
+    "summary": "Daily at 08:00",
+    "nextRuns": [
+      "2026-12-24T07:00:00.000Z",
+      "2026-12-25T07:00:00.000Z",
+      "2026-12-26T07:00:00.000Z"
+    ]
+  },
+  {
+    "id": 686,
+    "scheduleType": "daily",
+    "timeOfDay": "09:00",
+    "valid": true,
+    "summary": "Daily at 09:00",
+    "nextRuns": [
+      "2026-12-24T08:00:00.000Z",
+      "2026-12-25T08:00:00.000Z",
+      "2026-12-26T08:00:00.000Z"
+    ]
+  },
+  {
+    "id": 687,
+    "scheduleType": "daily",
+    "timeOfDay": "10:00",
+    "valid": true,
+    "summary": "Daily at 10:00",
+    "nextRuns": [
+      "2026-12-24T09:00:00.000Z",
+      "2026-12-25T09:00:00.000Z",
+      "2026-12-26T09:00:00.000Z"
+    ]
+  },
+  {
+    "id": 688,
+    "scheduleType": "daily",
+    "timeOfDay": "11:00",
+    "valid": true,
+    "summary": "Daily at 11:00",
+    "nextRuns": [
+      "2026-12-24T10:00:00.000Z",
+      "2026-12-25T10:00:00.000Z",
+      "2026-12-26T10:00:00.000Z"
+    ]
+  },
+  {
+    "id": 689,
+    "scheduleType": "daily",
+    "timeOfDay": "12:00",
+    "valid": true,
+    "summary": "Daily at 12:00",
+    "nextRuns": [
+      "2026-12-24T11:00:00.000Z",
+      "2026-12-25T11:00:00.000Z",
+      "2026-12-26T11:00:00.000Z"
+    ]
+  },
+  {
+    "id": 690,
+    "scheduleType": "daily",
+    "timeOfDay": "13:00",
+    "valid": true,
+    "summary": "Daily at 13:00",
+    "nextRuns": [
+      "2026-12-23T12:00:00.000Z",
+      "2026-12-24T12:00:00.000Z",
+      "2026-12-25T12:00:00.000Z"
+    ]
+  },
+  {
+    "id": 691,
+    "scheduleType": "daily",
+    "timeOfDay": "14:00",
+    "valid": true,
+    "summary": "Daily at 14:00",
+    "nextRuns": [
+      "2026-12-23T13:00:00.000Z",
+      "2026-12-24T13:00:00.000Z",
+      "2026-12-25T13:00:00.000Z"
+    ]
+  },
+  {
+    "id": 692,
+    "scheduleType": "daily",
+    "timeOfDay": "15:00",
+    "valid": true,
+    "summary": "Daily at 15:00",
+    "nextRuns": [
+      "2026-12-23T14:00:00.000Z",
+      "2026-12-24T14:00:00.000Z",
+      "2026-12-25T14:00:00.000Z"
+    ]
+  },
+  {
+    "id": 693,
+    "scheduleType": "daily",
+    "timeOfDay": "16:00",
+    "valid": true,
+    "summary": "Daily at 16:00",
+    "nextRuns": [
+      "2026-12-23T15:00:00.000Z",
+      "2026-12-24T15:00:00.000Z",
+      "2026-12-25T15:00:00.000Z"
+    ]
+  },
+  {
+    "id": 694,
+    "scheduleType": "daily",
+    "timeOfDay": "17:00",
+    "valid": true,
+    "summary": "Daily at 17:00",
+    "nextRuns": [
+      "2026-12-23T16:00:00.000Z",
+      "2026-12-24T16:00:00.000Z",
+      "2026-12-25T16:00:00.000Z"
+    ]
+  },
+  {
+    "id": 695,
+    "scheduleType": "daily",
+    "timeOfDay": "18:00",
+    "valid": true,
+    "summary": "Daily at 18:00",
+    "nextRuns": [
+      "2026-12-23T17:00:00.000Z",
+      "2026-12-24T17:00:00.000Z",
+      "2026-12-25T17:00:00.000Z"
+    ]
+  },
+  {
+    "id": 696,
+    "scheduleType": "daily",
+    "timeOfDay": "07:00",
+    "valid": true,
+    "summary": "Daily at 07:00",
+    "nextRuns": [
+      "2026-12-24T06:00:00.000Z",
+      "2026-12-25T06:00:00.000Z",
+      "2026-12-26T06:00:00.000Z"
+    ]
+  },
+  {
+    "id": 697,
+    "scheduleType": "daily",
+    "timeOfDay": "08:00",
+    "valid": true,
+    "summary": "Daily at 08:00",
+    "nextRuns": [
+      "2026-12-24T07:00:00.000Z",
+      "2026-12-25T07:00:00.000Z",
+      "2026-12-26T07:00:00.000Z"
+    ]
+  },
+  {
+    "id": 698,
+    "scheduleType": "daily",
+    "timeOfDay": "09:00",
+    "valid": true,
+    "summary": "Daily at 09:00",
+    "nextRuns": [
+      "2026-12-24T08:00:00.000Z",
+      "2026-12-25T08:00:00.000Z",
+      "2026-12-26T08:00:00.000Z"
+    ]
+  },
+  {
+    "id": 699,
+    "scheduleType": "daily",
+    "timeOfDay": "10:00",
+    "valid": true,
+    "summary": "Daily at 10:00",
+    "nextRuns": [
+      "2026-12-24T09:00:00.000Z",
+      "2026-12-25T09:00:00.000Z",
+      "2026-12-26T09:00:00.000Z"
+    ]
+  },
+  {
+    "id": 700,
+    "scheduleType": "daily",
+    "timeOfDay": "11:00",
+    "valid": true,
+    "summary": "Daily at 11:00",
+    "nextRuns": [
+      "2026-12-24T10:00:00.000Z",
+      "2026-12-25T10:00:00.000Z",
+      "2026-12-26T10:00:00.000Z"
+    ]
+  },
+  {
+    "id": 801,
+    "scheduleType": "daily",
+    "timeOfDay": "16:00",
+    "valid": true,
+    "summary": "Daily at 16:00",
+    "nextRuns": [
+      "2026-12-23T15:00:00.000Z",
+      "2026-12-24T15:00:00.000Z",
+      "2026-12-25T15:00:00.000Z"
+    ]
+  },
+  {
+    "id": 802,
+    "scheduleType": "daily",
+    "timeOfDay": "17:00",
+    "valid": true,
+    "summary": "Daily at 17:00",
+    "nextRuns": [
+      "2026-12-23T16:00:00.000Z",
+      "2026-12-24T16:00:00.000Z",
+      "2026-12-25T16:00:00.000Z"
+    ]
+  },
+  {
+    "id": 803,
+    "scheduleType": "daily",
+    "timeOfDay": "18:00",
+    "valid": true,
+    "summary": "Daily at 18:00",
+    "nextRuns": [
+      "2026-12-23T17:00:00.000Z",
+      "2026-12-24T17:00:00.000Z",
+      "2026-12-25T17:00:00.000Z"
+    ]
+  },
+  {
+    "id": 804,
+    "scheduleType": "daily",
+    "timeOfDay": "07:00",
+    "valid": true,
+    "summary": "Daily at 07:00",
+    "nextRuns": [
+      "2026-12-24T06:00:00.000Z",
+      "2026-12-25T06:00:00.000Z",
+      "2026-12-26T06:00:00.000Z"
+    ]
+  },
+  {
+    "id": 805,
+    "scheduleType": "daily",
+    "timeOfDay": "08:00",
+    "valid": true,
+    "summary": "Daily at 08:00",
+    "nextRuns": [
+      "2026-12-24T07:00:00.000Z",
+      "2026-12-25T07:00:00.000Z",
+      "2026-12-26T07:00:00.000Z"
+    ]
+  },
+  {
+    "id": 806,
+    "scheduleType": "daily",
+    "timeOfDay": "09:00",
+    "valid": true,
+    "summary": "Daily at 09:00",
+    "nextRuns": [
+      "2026-12-24T08:00:00.000Z",
+      "2026-12-25T08:00:00.000Z",
+      "2026-12-26T08:00:00.000Z"
+    ]
+  },
+  {
+    "id": 807,
+    "scheduleType": "daily",
+    "timeOfDay": "10:00",
+    "valid": true,
+    "summary": "Daily at 10:00",
+    "nextRuns": [
+      "2026-12-24T09:00:00.000Z",
+      "2026-12-25T09:00:00.000Z",
+      "2026-12-26T09:00:00.000Z"
+    ]
+  },
+  {
+    "id": 808,
+    "scheduleType": "daily",
+    "timeOfDay": "11:00",
+    "valid": true,
+    "summary": "Daily at 11:00",
+    "nextRuns": [
+      "2026-12-24T10:00:00.000Z",
+      "2026-12-25T10:00:00.000Z",
+      "2026-12-26T10:00:00.000Z"
+    ]
+  },
+  {
+    "id": 809,
+    "scheduleType": "daily",
+    "timeOfDay": "12:00",
+    "valid": true,
+    "summary": "Daily at 12:00",
+    "nextRuns": [
+      "2026-12-24T11:00:00.000Z",
+      "2026-12-25T11:00:00.000Z",
+      "2026-12-26T11:00:00.000Z"
+    ]
+  },
+  {
+    "id": 810,
+    "scheduleType": "daily",
+    "timeOfDay": "13:00",
+    "valid": true,
+    "summary": "Daily at 13:00",
+    "nextRuns": [
+      "2026-12-23T12:00:00.000Z",
+      "2026-12-24T12:00:00.000Z",
+      "2026-12-25T12:00:00.000Z"
+    ]
+  },
+  {
+    "id": 811,
+    "scheduleType": "daily",
+    "timeOfDay": "14:00",
+    "valid": true,
+    "summary": "Daily at 14:00",
+    "nextRuns": [
+      "2026-12-23T13:00:00.000Z",
+      "2026-12-24T13:00:00.000Z",
+      "2026-12-25T13:00:00.000Z"
+    ]
+  },
+  {
+    "id": 812,
+    "scheduleType": "daily",
+    "timeOfDay": "15:00",
+    "valid": true,
+    "summary": "Daily at 15:00",
+    "nextRuns": [
+      "2026-12-23T14:00:00.000Z",
+      "2026-12-24T14:00:00.000Z",
+      "2026-12-25T14:00:00.000Z"
+    ]
+  },
+  {
+    "id": 813,
+    "scheduleType": "daily",
+    "timeOfDay": "16:00",
+    "valid": true,
+    "summary": "Daily at 16:00",
+    "nextRuns": [
+      "2026-12-23T15:00:00.000Z",
+      "2026-12-24T15:00:00.000Z",
+      "2026-12-25T15:00:00.000Z"
+    ]
+  },
+  {
+    "id": 814,
+    "scheduleType": "daily",
+    "timeOfDay": "17:00",
+    "valid": true,
+    "summary": "Daily at 17:00",
+    "nextRuns": [
+      "2026-12-23T16:00:00.000Z",
+      "2026-12-24T16:00:00.000Z",
+      "2026-12-25T16:00:00.000Z"
+    ]
+  },
+  {
+    "id": 815,
+    "scheduleType": "daily",
+    "timeOfDay": "18:00",
+    "valid": true,
+    "summary": "Daily at 18:00",
+    "nextRuns": [
+      "2026-12-23T17:00:00.000Z",
+      "2026-12-24T17:00:00.000Z",
+      "2026-12-25T17:00:00.000Z"
+    ]
+  },
+  {
+    "id": 816,
+    "scheduleType": "daily",
+    "timeOfDay": "07:00",
+    "valid": true,
+    "summary": "Daily at 07:00",
+    "nextRuns": [
+      "2026-12-24T06:00:00.000Z",
+      "2026-12-25T06:00:00.000Z",
+      "2026-12-26T06:00:00.000Z"
+    ]
+  },
+  {
+    "id": 817,
+    "scheduleType": "daily",
+    "timeOfDay": "08:00",
+    "valid": true,
+    "summary": "Daily at 08:00",
+    "nextRuns": [
+      "2026-12-24T07:00:00.000Z",
+      "2026-12-25T07:00:00.000Z",
+      "2026-12-26T07:00:00.000Z"
+    ]
+  },
+  {
+    "id": 818,
+    "scheduleType": "daily",
+    "timeOfDay": "09:00",
+    "valid": true,
+    "summary": "Daily at 09:00",
+    "nextRuns": [
+      "2026-12-24T08:00:00.000Z",
+      "2026-12-25T08:00:00.000Z",
+      "2026-12-26T08:00:00.000Z"
+    ]
+  },
+  {
+    "id": 819,
+    "scheduleType": "daily",
+    "timeOfDay": "10:00",
+    "valid": true,
+    "summary": "Daily at 10:00",
+    "nextRuns": [
+      "2026-12-24T09:00:00.000Z",
+      "2026-12-25T09:00:00.000Z",
+      "2026-12-26T09:00:00.000Z"
+    ]
+  },
+  {
+    "id": 820,
+    "scheduleType": "daily",
+    "timeOfDay": "11:00",
+    "valid": true,
+    "summary": "Daily at 11:00",
+    "nextRuns": [
+      "2026-12-24T10:00:00.000Z",
+      "2026-12-25T10:00:00.000Z",
+      "2026-12-26T10:00:00.000Z"
+    ]
+  },
+  {
+    "id": 821,
+    "scheduleType": "daily",
+    "timeOfDay": "12:00",
+    "valid": true,
+    "summary": "Daily at 12:00",
+    "nextRuns": [
+      "2026-12-24T11:00:00.000Z",
+      "2026-12-25T11:00:00.000Z",
+      "2026-12-26T11:00:00.000Z"
+    ]
+  },
+  {
+    "id": 822,
+    "scheduleType": "daily",
+    "timeOfDay": "13:00",
+    "valid": true,
+    "summary": "Daily at 13:00",
+    "nextRuns": [
+      "2026-12-23T12:00:00.000Z",
+      "2026-12-24T12:00:00.000Z",
+      "2026-12-25T12:00:00.000Z"
+    ]
+  },
+  {
+    "id": 823,
+    "scheduleType": "daily",
+    "timeOfDay": "14:00",
+    "valid": true,
+    "summary": "Daily at 14:00",
+    "nextRuns": [
+      "2026-12-23T13:00:00.000Z",
+      "2026-12-24T13:00:00.000Z",
+      "2026-12-25T13:00:00.000Z"
+    ]
+  },
+  {
+    "id": 824,
+    "scheduleType": "daily",
+    "timeOfDay": "15:00",
+    "valid": true,
+    "summary": "Daily at 15:00",
+    "nextRuns": [
+      "2026-12-23T14:00:00.000Z",
+      "2026-12-24T14:00:00.000Z",
+      "2026-12-25T14:00:00.000Z"
+    ]
+  },
+  {
+    "id": 825,
+    "scheduleType": "daily",
+    "timeOfDay": "16:00",
+    "valid": true,
+    "summary": "Daily at 16:00",
+    "nextRuns": [
+      "2026-12-23T15:00:00.000Z",
+      "2026-12-24T15:00:00.000Z",
+      "2026-12-25T15:00:00.000Z"
+    ]
+  },
+  {
+    "id": 826,
+    "scheduleType": "daily",
+    "timeOfDay": "17:00",
+    "valid": true,
+    "summary": "Daily at 17:00",
+    "nextRuns": [
+      "2026-12-23T16:00:00.000Z",
+      "2026-12-24T16:00:00.000Z",
+      "2026-12-25T16:00:00.000Z"
+    ]
+  },
+  {
+    "id": 827,
+    "scheduleType": "daily",
+    "timeOfDay": "18:00",
+    "valid": true,
+    "summary": "Daily at 18:00",
+    "nextRuns": [
+      "2026-12-23T17:00:00.000Z",
+      "2026-12-24T17:00:00.000Z",
+      "2026-12-25T17:00:00.000Z"
+    ]
+  },
+  {
+    "id": 828,
+    "scheduleType": "daily",
+    "timeOfDay": "07:00",
+    "valid": true,
+    "summary": "Daily at 07:00",
+    "nextRuns": [
+      "2026-12-24T06:00:00.000Z",
+      "2026-12-25T06:00:00.000Z",
+      "2026-12-26T06:00:00.000Z"
+    ]
+  },
+  {
+    "id": 829,
+    "scheduleType": "daily",
+    "timeOfDay": "08:00",
+    "valid": true,
+    "summary": "Daily at 08:00",
+    "nextRuns": [
+      "2026-12-24T07:00:00.000Z",
+      "2026-12-25T07:00:00.000Z",
+      "2026-12-26T07:00:00.000Z"
+    ]
+  },
+  {
+    "id": 830,
+    "scheduleType": "daily",
+    "timeOfDay": "09:00",
+    "valid": true,
+    "summary": "Daily at 09:00",
+    "nextRuns": [
+      "2026-12-24T08:00:00.000Z",
+      "2026-12-25T08:00:00.000Z",
+      "2026-12-26T08:00:00.000Z"
+    ]
+  },
+  {
+    "id": 831,
+    "scheduleType": "daily",
+    "timeOfDay": "10:00",
+    "valid": true,
+    "summary": "Daily at 10:00",
+    "nextRuns": [
+      "2026-12-24T09:00:00.000Z",
+      "2026-12-25T09:00:00.000Z",
+      "2026-12-26T09:00:00.000Z"
+    ]
+  },
+  {
+    "id": 832,
+    "scheduleType": "daily",
+    "timeOfDay": "11:00",
+    "valid": true,
+    "summary": "Daily at 11:00",
+    "nextRuns": [
+      "2026-12-24T10:00:00.000Z",
+      "2026-12-25T10:00:00.000Z",
+      "2026-12-26T10:00:00.000Z"
+    ]
+  },
+  {
+    "id": 833,
+    "scheduleType": "daily",
+    "timeOfDay": "12:00",
+    "valid": true,
+    "summary": "Daily at 12:00",
+    "nextRuns": [
+      "2026-12-24T11:00:00.000Z",
+      "2026-12-25T11:00:00.000Z",
+      "2026-12-26T11:00:00.000Z"
+    ]
+  },
+  {
+    "id": 834,
+    "scheduleType": "daily",
+    "timeOfDay": "13:00",
+    "valid": true,
+    "summary": "Daily at 13:00",
+    "nextRuns": [
+      "2026-12-23T12:00:00.000Z",
+      "2026-12-24T12:00:00.000Z",
+      "2026-12-25T12:00:00.000Z"
+    ]
+  },
+  {
+    "id": 835,
+    "scheduleType": "daily",
+    "timeOfDay": "14:00",
+    "valid": true,
+    "summary": "Daily at 14:00",
+    "nextRuns": [
+      "2026-12-23T13:00:00.000Z",
+      "2026-12-24T13:00:00.000Z",
+      "2026-12-25T13:00:00.000Z"
+    ]
+  },
+  {
+    "id": 836,
+    "scheduleType": "daily",
+    "timeOfDay": "15:00",
+    "valid": true,
+    "summary": "Daily at 15:00",
+    "nextRuns": [
+      "2026-12-23T14:00:00.000Z",
+      "2026-12-24T14:00:00.000Z",
+      "2026-12-25T14:00:00.000Z"
+    ]
+  },
+  {
+    "id": 837,
+    "scheduleType": "daily",
+    "timeOfDay": "16:00",
+    "valid": true,
+    "summary": "Daily at 16:00",
+    "nextRuns": [
+      "2026-12-23T15:00:00.000Z",
+      "2026-12-24T15:00:00.000Z",
+      "2026-12-25T15:00:00.000Z"
+    ]
+  },
+  {
+    "id": 838,
+    "scheduleType": "daily",
+    "timeOfDay": "17:00",
+    "valid": true,
+    "summary": "Daily at 17:00",
+    "nextRuns": [
+      "2026-12-23T16:00:00.000Z",
+      "2026-12-24T16:00:00.000Z",
+      "2026-12-25T16:00:00.000Z"
+    ]
+  },
+  {
+    "id": 839,
+    "scheduleType": "daily",
+    "timeOfDay": "18:00",
+    "valid": true,
+    "summary": "Daily at 18:00",
+    "nextRuns": [
+      "2026-12-23T17:00:00.000Z",
+      "2026-12-24T17:00:00.000Z",
+      "2026-12-25T17:00:00.000Z"
+    ]
+  },
+  {
+    "id": 840,
+    "scheduleType": "daily",
+    "timeOfDay": "07:00",
+    "valid": true,
+    "summary": "Daily at 07:00",
+    "nextRuns": [
+      "2026-12-24T06:00:00.000Z",
+      "2026-12-25T06:00:00.000Z",
+      "2026-12-26T06:00:00.000Z"
+    ]
+  },
+  {
+    "id": 841,
+    "scheduleType": "daily",
+    "timeOfDay": "08:00",
+    "valid": true,
+    "summary": "Daily at 08:00",
+    "nextRuns": [
+      "2026-12-24T07:00:00.000Z",
+      "2026-12-25T07:00:00.000Z",
+      "2026-12-26T07:00:00.000Z"
+    ]
+  },
+  {
+    "id": 842,
+    "scheduleType": "daily",
+    "timeOfDay": "09:00",
+    "valid": true,
+    "summary": "Daily at 09:00",
+    "nextRuns": [
+      "2026-12-24T08:00:00.000Z",
+      "2026-12-25T08:00:00.000Z",
+      "2026-12-26T08:00:00.000Z"
+    ]
+  },
+  {
+    "id": 843,
+    "scheduleType": "daily",
+    "timeOfDay": "10:00",
+    "valid": true,
+    "summary": "Daily at 10:00",
+    "nextRuns": [
+      "2026-12-24T09:00:00.000Z",
+      "2026-12-25T09:00:00.000Z",
+      "2026-12-26T09:00:00.000Z"
+    ]
+  },
+  {
+    "id": 844,
+    "scheduleType": "daily",
+    "timeOfDay": "11:00",
+    "valid": true,
+    "summary": "Daily at 11:00",
+    "nextRuns": [
+      "2026-12-24T10:00:00.000Z",
+      "2026-12-25T10:00:00.000Z",
+      "2026-12-26T10:00:00.000Z"
+    ]
+  },
+  {
+    "id": 845,
+    "scheduleType": "daily",
+    "timeOfDay": "12:00",
+    "valid": true,
+    "summary": "Daily at 12:00",
+    "nextRuns": [
+      "2026-12-24T11:00:00.000Z",
+      "2026-12-25T11:00:00.000Z",
+      "2026-12-26T11:00:00.000Z"
+    ]
+  },
+  {
+    "id": 846,
+    "scheduleType": "daily",
+    "timeOfDay": "13:00",
+    "valid": true,
+    "summary": "Daily at 13:00",
+    "nextRuns": [
+      "2026-12-23T12:00:00.000Z",
+      "2026-12-24T12:00:00.000Z",
+      "2026-12-25T12:00:00.000Z"
+    ]
+  },
+  {
+    "id": 847,
+    "scheduleType": "daily",
+    "timeOfDay": "14:00",
+    "valid": true,
+    "summary": "Daily at 14:00",
+    "nextRuns": [
+      "2026-12-23T13:00:00.000Z",
+      "2026-12-24T13:00:00.000Z",
+      "2026-12-25T13:00:00.000Z"
+    ]
+  },
+  {
+    "id": 848,
+    "scheduleType": "daily",
+    "timeOfDay": "15:00",
+    "valid": true,
+    "summary": "Daily at 15:00",
+    "nextRuns": [
+      "2026-12-23T14:00:00.000Z",
+      "2026-12-24T14:00:00.000Z",
+      "2026-12-25T14:00:00.000Z"
+    ]
+  },
+  {
+    "id": 849,
+    "scheduleType": "daily",
+    "timeOfDay": "16:00",
+    "valid": true,
+    "summary": "Daily at 16:00",
+    "nextRuns": [
+      "2026-12-23T15:00:00.000Z",
+      "2026-12-24T15:00:00.000Z",
+      "2026-12-25T15:00:00.000Z"
+    ]
+  },
+  {
+    "id": 850,
+    "scheduleType": "daily",
+    "timeOfDay": "17:00",
+    "valid": true,
+    "summary": "Daily at 17:00",
+    "nextRuns": [
+      "2026-12-23T16:00:00.000Z",
+      "2026-12-24T16:00:00.000Z",
+      "2026-12-25T16:00:00.000Z"
+    ]
+  },
+  {
+    "id": 851,
+    "scheduleType": "daily",
+    "timeOfDay": "18:00",
+    "valid": true,
+    "summary": "Daily at 18:00",
+    "nextRuns": [
+      "2026-12-23T17:00:00.000Z",
+      "2026-12-24T17:00:00.000Z",
+      "2026-12-25T17:00:00.000Z"
+    ]
+  },
+  {
+    "id": 852,
+    "scheduleType": "daily",
+    "timeOfDay": "07:00",
+    "valid": true,
+    "summary": "Daily at 07:00",
+    "nextRuns": [
+      "2026-12-24T06:00:00.000Z",
+      "2026-12-25T06:00:00.000Z",
+      "2026-12-26T06:00:00.000Z"
+    ]
+  },
+  {
+    "id": 853,
+    "scheduleType": "daily",
+    "timeOfDay": "08:00",
+    "valid": true,
+    "summary": "Daily at 08:00",
+    "nextRuns": [
+      "2026-12-24T07:00:00.000Z",
+      "2026-12-25T07:00:00.000Z",
+      "2026-12-26T07:00:00.000Z"
+    ]
+  },
+  {
+    "id": 854,
+    "scheduleType": "daily",
+    "timeOfDay": "09:00",
+    "valid": true,
+    "summary": "Daily at 09:00",
+    "nextRuns": [
+      "2026-12-24T08:00:00.000Z",
+      "2026-12-25T08:00:00.000Z",
+      "2026-12-26T08:00:00.000Z"
+    ]
+  },
+  {
+    "id": 855,
+    "scheduleType": "daily",
+    "timeOfDay": "10:00",
+    "valid": true,
+    "summary": "Daily at 10:00",
+    "nextRuns": [
+      "2026-12-24T09:00:00.000Z",
+      "2026-12-25T09:00:00.000Z",
+      "2026-12-26T09:00:00.000Z"
+    ]
+  },
+  {
+    "id": 856,
+    "scheduleType": "daily",
+    "timeOfDay": "11:00",
+    "valid": true,
+    "summary": "Daily at 11:00",
+    "nextRuns": [
+      "2026-12-24T10:00:00.000Z",
+      "2026-12-25T10:00:00.000Z",
+      "2026-12-26T10:00:00.000Z"
+    ]
+  },
+  {
+    "id": 857,
+    "scheduleType": "daily",
+    "timeOfDay": "12:00",
+    "valid": true,
+    "summary": "Daily at 12:00",
+    "nextRuns": [
+      "2026-12-24T11:00:00.000Z",
+      "2026-12-25T11:00:00.000Z",
+      "2026-12-26T11:00:00.000Z"
+    ]
+  },
+  {
+    "id": 858,
+    "scheduleType": "daily",
+    "timeOfDay": "13:00",
+    "valid": true,
+    "summary": "Daily at 13:00",
+    "nextRuns": [
+      "2026-12-23T12:00:00.000Z",
+      "2026-12-24T12:00:00.000Z",
+      "2026-12-25T12:00:00.000Z"
+    ]
+  },
+  {
+    "id": 859,
+    "scheduleType": "daily",
+    "timeOfDay": "14:00",
+    "valid": true,
+    "summary": "Daily at 14:00",
+    "nextRuns": [
+      "2026-12-23T13:00:00.000Z",
+      "2026-12-24T13:00:00.000Z",
+      "2026-12-25T13:00:00.000Z"
+    ]
+  },
+  {
+    "id": 860,
+    "scheduleType": "daily",
+    "timeOfDay": "15:00",
+    "valid": true,
+    "summary": "Daily at 15:00",
+    "nextRuns": [
+      "2026-12-23T14:00:00.000Z",
+      "2026-12-24T14:00:00.000Z",
+      "2026-12-25T14:00:00.000Z"
+    ]
+  },
+  {
+    "id": 861,
+    "scheduleType": "daily",
+    "timeOfDay": "16:00",
+    "valid": true,
+    "summary": "Daily at 16:00",
+    "nextRuns": [
+      "2026-12-23T15:00:00.000Z",
+      "2026-12-24T15:00:00.000Z",
+      "2026-12-25T15:00:00.000Z"
+    ]
+  },
+  {
+    "id": 862,
+    "scheduleType": "daily",
+    "timeOfDay": "17:00",
+    "valid": true,
+    "summary": "Daily at 17:00",
+    "nextRuns": [
+      "2026-12-23T16:00:00.000Z",
+      "2026-12-24T16:00:00.000Z",
+      "2026-12-25T16:00:00.000Z"
+    ]
+  },
+  {
+    "id": 863,
+    "scheduleType": "daily",
+    "timeOfDay": "18:00",
+    "valid": true,
+    "summary": "Daily at 18:00",
+    "nextRuns": [
+      "2026-12-23T17:00:00.000Z",
+      "2026-12-24T17:00:00.000Z",
+      "2026-12-25T17:00:00.000Z"
+    ]
+  },
+  {
+    "id": 864,
+    "scheduleType": "daily",
+    "timeOfDay": "07:00",
+    "valid": true,
+    "summary": "Daily at 07:00",
+    "nextRuns": [
+      "2026-12-24T06:00:00.000Z",
+      "2026-12-25T06:00:00.000Z",
+      "2026-12-26T06:00:00.000Z"
+    ]
+  },
+  {
+    "id": 865,
+    "scheduleType": "daily",
+    "timeOfDay": "08:00",
+    "valid": true,
+    "summary": "Daily at 08:00",
+    "nextRuns": [
+      "2026-12-24T07:00:00.000Z",
+      "2026-12-25T07:00:00.000Z",
+      "2026-12-26T07:00:00.000Z"
+    ]
+  },
+  {
+    "id": 866,
+    "scheduleType": "daily",
+    "timeOfDay": "09:00",
+    "valid": true,
+    "summary": "Daily at 09:00",
+    "nextRuns": [
+      "2026-12-24T08:00:00.000Z",
+      "2026-12-25T08:00:00.000Z",
+      "2026-12-26T08:00:00.000Z"
+    ]
+  },
+  {
+    "id": 867,
+    "scheduleType": "daily",
+    "timeOfDay": "10:00",
+    "valid": true,
+    "summary": "Daily at 10:00",
+    "nextRuns": [
+      "2026-12-24T09:00:00.000Z",
+      "2026-12-25T09:00:00.000Z",
+      "2026-12-26T09:00:00.000Z"
+    ]
+  },
+  {
+    "id": 868,
+    "scheduleType": "daily",
+    "timeOfDay": "11:00",
+    "valid": true,
+    "summary": "Daily at 11:00",
+    "nextRuns": [
+      "2026-12-24T10:00:00.000Z",
+      "2026-12-25T10:00:00.000Z",
+      "2026-12-26T10:00:00.000Z"
+    ]
+  },
+  {
+    "id": 869,
+    "scheduleType": "daily",
+    "timeOfDay": "12:00",
+    "valid": true,
+    "summary": "Daily at 12:00",
+    "nextRuns": [
+      "2026-12-24T11:00:00.000Z",
+      "2026-12-25T11:00:00.000Z",
+      "2026-12-26T11:00:00.000Z"
+    ]
+  },
+  {
+    "id": 870,
+    "scheduleType": "daily",
+    "timeOfDay": "13:00",
+    "valid": true,
+    "summary": "Daily at 13:00",
+    "nextRuns": [
+      "2026-12-23T12:00:00.000Z",
+      "2026-12-24T12:00:00.000Z",
+      "2026-12-25T12:00:00.000Z"
+    ]
+  },
+  {
+    "id": 871,
+    "scheduleType": "daily",
+    "timeOfDay": "14:00",
+    "valid": true,
+    "summary": "Daily at 14:00",
+    "nextRuns": [
+      "2026-12-23T13:00:00.000Z",
+      "2026-12-24T13:00:00.000Z",
+      "2026-12-25T13:00:00.000Z"
+    ]
+  },
+  {
+    "id": 872,
+    "scheduleType": "daily",
+    "timeOfDay": "15:00",
+    "valid": true,
+    "summary": "Daily at 15:00",
+    "nextRuns": [
+      "2026-12-23T14:00:00.000Z",
+      "2026-12-24T14:00:00.000Z",
+      "2026-12-25T14:00:00.000Z"
+    ]
+  },
+  {
+    "id": 873,
+    "scheduleType": "daily",
+    "timeOfDay": "16:00",
+    "valid": true,
+    "summary": "Daily at 16:00",
+    "nextRuns": [
+      "2026-12-23T15:00:00.000Z",
+      "2026-12-24T15:00:00.000Z",
+      "2026-12-25T15:00:00.000Z"
+    ]
+  },
+  {
+    "id": 874,
+    "scheduleType": "daily",
+    "timeOfDay": "17:00",
+    "valid": true,
+    "summary": "Daily at 17:00",
+    "nextRuns": [
+      "2026-12-23T16:00:00.000Z",
+      "2026-12-24T16:00:00.000Z",
+      "2026-12-25T16:00:00.000Z"
+    ]
+  },
+  {
+    "id": 875,
+    "scheduleType": "daily",
+    "timeOfDay": "18:00",
+    "valid": true,
+    "summary": "Daily at 18:00",
+    "nextRuns": [
+      "2026-12-23T17:00:00.000Z",
+      "2026-12-24T17:00:00.000Z",
+      "2026-12-25T17:00:00.000Z"
+    ]
+  },
+  {
+    "id": 876,
+    "scheduleType": "daily",
+    "timeOfDay": "07:00",
+    "valid": true,
+    "summary": "Daily at 07:00",
+    "nextRuns": [
+      "2026-12-24T06:00:00.000Z",
+      "2026-12-25T06:00:00.000Z",
+      "2026-12-26T06:00:00.000Z"
+    ]
+  },
+  {
+    "id": 877,
+    "scheduleType": "daily",
+    "timeOfDay": "08:00",
+    "valid": true,
+    "summary": "Daily at 08:00",
+    "nextRuns": [
+      "2026-12-24T07:00:00.000Z",
+      "2026-12-25T07:00:00.000Z",
+      "2026-12-26T07:00:00.000Z"
+    ]
+  },
+  {
+    "id": 878,
+    "scheduleType": "daily",
+    "timeOfDay": "09:00",
+    "valid": true,
+    "summary": "Daily at 09:00",
+    "nextRuns": [
+      "2026-12-24T08:00:00.000Z",
+      "2026-12-25T08:00:00.000Z",
+      "2026-12-26T08:00:00.000Z"
+    ]
+  },
+  {
+    "id": 879,
+    "scheduleType": "daily",
+    "timeOfDay": "10:00",
+    "valid": true,
+    "summary": "Daily at 10:00",
+    "nextRuns": [
+      "2026-12-24T09:00:00.000Z",
+      "2026-12-25T09:00:00.000Z",
+      "2026-12-26T09:00:00.000Z"
+    ]
+  },
+  {
+    "id": 880,
+    "scheduleType": "daily",
+    "timeOfDay": "11:00",
+    "valid": true,
+    "summary": "Daily at 11:00",
+    "nextRuns": [
+      "2026-12-24T10:00:00.000Z",
+      "2026-12-25T10:00:00.000Z",
+      "2026-12-26T10:00:00.000Z"
+    ]
+  },
+  {
+    "id": 881,
+    "scheduleType": "daily",
+    "timeOfDay": "12:00",
+    "valid": true,
+    "summary": "Daily at 12:00",
+    "nextRuns": [
+      "2026-12-24T11:00:00.000Z",
+      "2026-12-25T11:00:00.000Z",
+      "2026-12-26T11:00:00.000Z"
+    ]
+  },
+  {
+    "id": 882,
+    "scheduleType": "daily",
+    "timeOfDay": "13:00",
+    "valid": true,
+    "summary": "Daily at 13:00",
+    "nextRuns": [
+      "2026-12-23T12:00:00.000Z",
+      "2026-12-24T12:00:00.000Z",
+      "2026-12-25T12:00:00.000Z"
+    ]
+  },
+  {
+    "id": 883,
+    "scheduleType": "daily",
+    "timeOfDay": "14:00",
+    "valid": true,
+    "summary": "Daily at 14:00",
+    "nextRuns": [
+      "2026-12-23T13:00:00.000Z",
+      "2026-12-24T13:00:00.000Z",
+      "2026-12-25T13:00:00.000Z"
+    ]
+  },
+  {
+    "id": 884,
+    "scheduleType": "daily",
+    "timeOfDay": "15:00",
+    "valid": true,
+    "summary": "Daily at 15:00",
+    "nextRuns": [
+      "2026-12-23T14:00:00.000Z",
+      "2026-12-24T14:00:00.000Z",
+      "2026-12-25T14:00:00.000Z"
+    ]
+  },
+  {
+    "id": 885,
+    "scheduleType": "daily",
+    "timeOfDay": "16:00",
+    "valid": true,
+    "summary": "Daily at 16:00",
+    "nextRuns": [
+      "2026-12-23T15:00:00.000Z",
+      "2026-12-24T15:00:00.000Z",
+      "2026-12-25T15:00:00.000Z"
+    ]
+  },
+  {
+    "id": 886,
+    "scheduleType": "daily",
+    "timeOfDay": "17:00",
+    "valid": true,
+    "summary": "Daily at 17:00",
+    "nextRuns": [
+      "2026-12-23T16:00:00.000Z",
+      "2026-12-24T16:00:00.000Z",
+      "2026-12-25T16:00:00.000Z"
+    ]
+  },
+  {
+    "id": 887,
+    "scheduleType": "daily",
+    "timeOfDay": "18:00",
+    "valid": true,
+    "summary": "Daily at 18:00",
+    "nextRuns": [
+      "2026-12-23T17:00:00.000Z",
+      "2026-12-24T17:00:00.000Z",
+      "2026-12-25T17:00:00.000Z"
+    ]
+  },
+  {
+    "id": 888,
+    "scheduleType": "daily",
+    "timeOfDay": "07:00",
+    "valid": true,
+    "summary": "Daily at 07:00",
+    "nextRuns": [
+      "2026-12-24T06:00:00.000Z",
+      "2026-12-25T06:00:00.000Z",
+      "2026-12-26T06:00:00.000Z"
+    ]
+  },
+  {
+    "id": 889,
+    "scheduleType": "daily",
+    "timeOfDay": "08:00",
+    "valid": true,
+    "summary": "Daily at 08:00",
+    "nextRuns": [
+      "2026-12-24T07:00:00.000Z",
+      "2026-12-25T07:00:00.000Z",
+      "2026-12-26T07:00:00.000Z"
+    ]
+  },
+  {
+    "id": 890,
+    "scheduleType": "daily",
+    "timeOfDay": "09:00",
+    "valid": true,
+    "summary": "Daily at 09:00",
+    "nextRuns": [
+      "2026-12-24T08:00:00.000Z",
+      "2026-12-25T08:00:00.000Z",
+      "2026-12-26T08:00:00.000Z"
+    ]
+  },
+  {
+    "id": 891,
+    "scheduleType": "daily",
+    "timeOfDay": "10:00",
+    "valid": true,
+    "summary": "Daily at 10:00",
+    "nextRuns": [
+      "2026-12-24T09:00:00.000Z",
+      "2026-12-25T09:00:00.000Z",
+      "2026-12-26T09:00:00.000Z"
+    ]
+  },
+  {
+    "id": 892,
+    "scheduleType": "daily",
+    "timeOfDay": "11:00",
+    "valid": true,
+    "summary": "Daily at 11:00",
+    "nextRuns": [
+      "2026-12-24T10:00:00.000Z",
+      "2026-12-25T10:00:00.000Z",
+      "2026-12-26T10:00:00.000Z"
+    ]
+  },
+  {
+    "id": 893,
+    "scheduleType": "daily",
+    "timeOfDay": "12:00",
+    "valid": true,
+    "summary": "Daily at 12:00",
+    "nextRuns": [
+      "2026-12-24T11:00:00.000Z",
+      "2026-12-25T11:00:00.000Z",
+      "2026-12-26T11:00:00.000Z"
+    ]
+  },
+  {
+    "id": 894,
+    "scheduleType": "daily",
+    "timeOfDay": "13:00",
+    "valid": true,
+    "summary": "Daily at 13:00",
+    "nextRuns": [
+      "2026-12-23T12:00:00.000Z",
+      "2026-12-24T12:00:00.000Z",
+      "2026-12-25T12:00:00.000Z"
+    ]
+  },
+  {
+    "id": 895,
+    "scheduleType": "daily",
+    "timeOfDay": "14:00",
+    "valid": true,
+    "summary": "Daily at 14:00",
+    "nextRuns": [
+      "2026-12-23T13:00:00.000Z",
+      "2026-12-24T13:00:00.000Z",
+      "2026-12-25T13:00:00.000Z"
+    ]
+  },
+  {
+    "id": 896,
+    "scheduleType": "daily",
+    "timeOfDay": "15:00",
+    "valid": true,
+    "summary": "Daily at 15:00",
+    "nextRuns": [
+      "2026-12-23T14:00:00.000Z",
+      "2026-12-24T14:00:00.000Z",
+      "2026-12-25T14:00:00.000Z"
+    ]
+  },
+  {
+    "id": 897,
+    "scheduleType": "daily",
+    "timeOfDay": "16:00",
+    "valid": true,
+    "summary": "Daily at 16:00",
+    "nextRuns": [
+      "2026-12-23T15:00:00.000Z",
+      "2026-12-24T15:00:00.000Z",
+      "2026-12-25T15:00:00.000Z"
+    ]
+  },
+  {
+    "id": 898,
+    "scheduleType": "daily",
+    "timeOfDay": "17:00",
+    "valid": true,
+    "summary": "Daily at 17:00",
+    "nextRuns": [
+      "2026-12-23T16:00:00.000Z",
+      "2026-12-24T16:00:00.000Z",
+      "2026-12-25T16:00:00.000Z"
+    ]
+  },
+  {
+    "id": 899,
+    "scheduleType": "daily",
+    "timeOfDay": "18:00",
+    "valid": true,
+    "summary": "Daily at 18:00",
+    "nextRuns": [
+      "2026-12-23T17:00:00.000Z",
+      "2026-12-24T17:00:00.000Z",
+      "2026-12-25T17:00:00.000Z"
+    ]
+  },
+  {
+    "id": 900,
+    "scheduleType": "daily",
+    "timeOfDay": "07:00",
+    "valid": true,
+    "summary": "Daily at 07:00",
+    "nextRuns": [
+      "2026-12-24T06:00:00.000Z",
+      "2026-12-25T06:00:00.000Z",
+      "2026-12-26T06:00:00.000Z"
+    ]
+  }
+]

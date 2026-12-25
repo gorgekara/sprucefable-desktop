@@ -1,0 +1,22 @@
+[
+  ["bring in our existing codebase", "open my other repo from disk"],
+  ["start from a clean slate", "ask a new question in a fresh conversation"],
+  ["take me back one edit", "revert what you just wrote"],
+  ["how expensive was that last run", "can you break down our token usage"],
+  ["give me a copy of the chat for my records", "turn this discussion into a text file"],
+  ["keep this branch untouched while we try it", "work on two versions in parallel"],
+  ["pick up where we stopped last night", "bring me up to speed on yesterday's work"],
+  ["find a thread I put away last month", "I accidentally hid a conversation"],
+  ["where do I change the reasoning level", "can you spend longer thinking before answering"],
+  ["which message mentioned this error", "serach this discussion"],
+  ["check this every other week", "can you do this on weekdays at 8"],
+  ["open the terminaal", "can I type a command in a shell here"],
+  ["list the key combinations for navigating", "how can I work without a mouse"],
+  ["switch to a lighter theme", "make the background white"],
+  ["where can I update my login", "connect a different provider account"],
+  ["set guidelines for future edits", "remember how this project should be formatted"],
+  ["edit the team of specialists", "manage exprts"],
+  ["brainstorming with the team", "ask for a second opinion on the design"],
+  ["bring up the right panel", "let me inspect the changed files"],
+  ["clear room for another message", "fit a longer conversation into this window"]
+]

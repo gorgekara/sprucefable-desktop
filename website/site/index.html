@@ -1,0 +1,1062 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#dfa4d1" />
+    <title>SpruceFable — AI coding agent workspace for Mac</title>
+    <meta
+      name="description"
+      content="Run Codex and Antigravity together in SpruceFable for Mac. Hand off project context, work in parallel and review Git diffs. Try the interactive browser demo."
+    />
+    <link rel="canonical" href="https://sprucefable.com/" />
+    <link rel="icon" href="/assets/mark.svg" />
+    <meta
+      property="og:title"
+      content="SpruceFable — AI coding agent workspace for Mac"
+    />
+    <meta
+      property="og:description"
+      content="Run Codex and Antigravity together in SpruceFable for Mac. Hand off project context, work in parallel and review Git diffs. Try the interactive browser demo."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://sprucefable.com/" />
+    <meta property="og:site_name" content="SpruceFable" />
+    <meta
+      property="og:image"
+      content="https://sprucefable.com/assets/lookout-preview.jpg"
+    />
+    <meta
+      property="og:image:alt"
+      content="SpruceFable’s Mac workspace beneath a sunset sky and a forest lookout tower"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="robots" content="max-image-preview:large" />
+    <link
+      rel="preload"
+      as="image"
+      fetchpriority="high"
+      href="/assets/lookout.webp"
+      media="(min-width: 761px)"
+    />
+    <link
+      rel="preload"
+      as="image"
+      fetchpriority="high"
+      href="/assets/lookout-small.webp"
+      media="(max-width: 760px)"
+    />
+    <link
+      rel="preload"
+      href="/assets/fraunces.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/dm.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://sprucefable.com/#publisher",
+            "name": "SpruceFable",
+            "url": "https://sprucefable.com/"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://sprucefable.com/#site",
+            "url": "https://sprucefable.com/",
+            "name": "SpruceFable",
+            "alternateName": "Spruce Fable",
+            "publisher": {
+              "@id": "https://sprucefable.com/#publisher"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://sprucefable.com/#app",
+            "name": "SpruceFable",
+            "alternateName": "Spruce Fable",
+            "url": "https://sprucefable.com/",
+            "description": "Run Codex and Antigravity together in SpruceFable for Mac. Hand off project context, work in parallel and review Git diffs. Try the interactive browser demo.",
+            "operatingSystem": "macOS",
+            "applicationCategory": "DeveloperApplication",
+            "screenshot": "https://sprucefable.com/assets/app-workspace.webp",
+            "publisher": {
+              "@id": "https://sprucefable.com/#publisher"
+            },
+            "featureList": [
+              "Codex and Antigravity",
+              "Project handoffs",
+              "Git worktrees",
+              "Git diff review",
+              "Expert teams",
+              "Scheduled prompts"
+            ]
+          }
+        ]
+      }
+    </script>
+    <script src="/demo.js" defer></script>
+    <script src="/nav-demo.js" defer></script>
+    <script src="/inspector-demo.js" defer></script>
+    <script src="/analytics-demo.js" defer></script>
+    <script src="/automations-demo.js" defer></script>
+    <script src="/workspace.js" defer></script>
+    <script src="/lookout.js" defer></script>
+  </head>
+  <body class="home">
+    <div class="landscape" aria-hidden="true"></div>
+    <a class="skip" href="#content">Skip to content</a>
+    <header>
+      <a class="brand" href="/"
+        ><svg aria-hidden="true"><use href="/assets/woodland.svg#grove" /></svg
+        >SpruceFable</a
+      >
+      <nav aria-label="Main">
+        <a href="#features">Features</a><a href="#experts">Experts</a
+        ><a href="/blog/">Blog</a><a href="/compare/">Compare</a
+        ><a href="#faq">FAQ</a>
+      </nav>
+      <div class="actions">
+        <button
+          class="sound"
+          aria-label="Forest sounds"
+          aria-pressed="false"
+          title="Turn on forest sounds"
+          hidden
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M11 4 5 9H2v6h3l6 5Z" />
+            <path d="m16 10 5 5m0-5-5 5" />
+            <path d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" />
+          </svg>
+        </button>
+        <button
+          class="sky-switch"
+          aria-label="Night mode"
+          aria-pressed="false"
+          title="Switch to night"
+          hidden
+        >
+          <svg aria-hidden="true"><use href="/assets/woodland.svg#sun" /></svg>
+          <svg aria-hidden="true"><use href="/assets/woodland.svg#moon" /></svg>
+        </button>
+      </div>
+    </header>
+    <main id="content">
+      <div class="intro">
+        <h1>One home for your <br />AI coding agents.</h1>
+        <p>
+          Run Codex and Antigravity side by side on your Mac.
+          <span>Switch agents without losing project context.</span>
+        </p>
+        <div class="hero-links">
+          <a class="guide" href="#workspace" data-try
+            ><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor">
+              <path
+                d="M2 2.2a1.5 1.5 0 0 1 2.3-1.3l10 5.8a1.5 1.5 0 0 1 0 2.6l-10 5.8A1.5 1.5 0 0 1 2 13.8Z"
+              /></svg
+            >Try the demo</a
+          >
+          <a class="explore" href="#features"
+            >Explore features<svg aria-hidden="true">
+              <use href="/assets/workspace-icons.svg#ArrowDown" /></svg
+          ></a>
+        </div>
+      </div>
+      <section
+        data-nosnippet
+        id="workspace"
+        aria-label="SpruceFable for Mac"
+        tabindex="-1"
+      >
+        <a
+          class="hazel"
+          href="#award"
+          aria-label="Meet our award judge"
+          title="Meet our award judge"
+          ><img width="66" height="52" src="/assets/hazel.svg" alt=""
+        /></a>
+        <div class="window-bar" hidden>
+          <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div
+            class="tour-controls"
+            role="group"
+            aria-label="Explore SpruceFable"
+          >
+            <button data-screen="workspace" aria-pressed="true">
+              <svg aria-hidden="true">
+                <use href="/assets/workspace-icons.svg#PanelLeftOpen" /></svg
+              >Workspace
+            </button>
+            <button data-screen="experts" aria-pressed="false">
+              <svg aria-hidden="true">
+                <use href="/assets/workspace-icons.svg#Users" /></svg
+              >Experts
+            </button>
+            <button data-screen="changes" aria-pressed="false">
+              <svg aria-hidden="true">
+                <use href="/assets/tools.svg#GitBranch" /></svg
+              >Changes
+            </button>
+          </div>
+          <button
+            class="expand"
+            aria-label="Full screen demo"
+            title="Expand demo"
+            aria-pressed="false"
+            hidden
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            >
+              <path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6" />
+              <path d="M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6" />
+            </svg>
+          </button>
+        </div>
+        <figure id="app-tour">
+          <div id="interactive-app" hidden></div>
+          <a
+            id="full-screen"
+            href="/assets/app-workspace.webp"
+            target="_blank"
+            rel="noopener"
+          >
+            <img
+              id="app-screen"
+              src="/assets/app-workspace.webp"
+              width="2440"
+              height="1500"
+              loading="lazy"
+              fetchpriority="low"
+              alt="SpruceFable for Mac showing a project thread, four experts, completed tasks and a handoff summary"
+            />
+          </a>
+          <figcaption id="tour-caption" class="hint">
+            Mac app screenshot with sample data. Select the image to enlarge.
+          </figcaption>
+        </figure>
+        <div id="sandbox" hidden>
+          <section
+            class="window"
+            id="sample-window"
+            tabindex="-1"
+            aria-label="Interactive demo of Spruce Fable"
+          >
+            <div class="rail" role="group" aria-label="Workspace views">
+              <div class="rail-group">
+                <strong>Projects</strong>
+                <button data-go="trail" aria-pressed="true">
+                  <svg aria-hidden="true">
+                    <use href="/assets/tools.svg#Mountain" /></svg
+                  >Trailhead
+                </button>
+                <button data-go="notes" aria-pressed="false">
+                  <svg aria-hidden="true">
+                    <use href="/assets/tools.svg#NotebookPen" /></svg
+                  >Field Notes
+                </button>
+              </div>
+              <div class="rail-group">
+                <strong>Workspace</strong>
+                <button data-go="handoff" aria-pressed="false">
+                  <svg aria-hidden="true">
+                    <use href="/assets/tools.svg#ArrowLeftRight" /></svg
+                  >Handoff
+                </button>
+                <button data-go="schedule" aria-pressed="false">
+                  <svg aria-hidden="true">
+                    <use href="/assets/tools.svg#CalendarClock" /></svg
+                  >Automations
+                </button>
+                <button data-go="usage" aria-pressed="false">
+                  <svg aria-hidden="true">
+                    <use href="/assets/tools.svg#ChartNoAxesColumn" /></svg
+                  >Usage<span>&nbsp;&amp; stats</span>
+                </button>
+              </div>
+            </div>
+            <div class="pane" id="project">
+              <div class="conversation">
+                <h2 id="thread">Search saved trails</h2>
+                <p class="request" id="request">
+                  Let hikers search saved trails by name, even when they’re
+                  offline.
+                </p>
+                <div class="message">
+                  <img
+                    src="/assets/crew/captain.svg?v=woodland"
+                    alt=""
+                    width="36"
+                    height="36"
+                  />
+                  <div>
+                    <strong id="speaker">Project Manager</strong>
+                    <p id="response">
+                      Search now runs on the device. I’ve kept the changes in a
+                      separate Git worktree for review.
+                    </p>
+                  </div>
+                </div>
+                <div class="steps">
+                  <p>
+                    <svg aria-hidden="true">
+                      <use href="/assets/tools.svg#CircleCheck" /></svg
+                    ><span id="edit">Added local search</span
+                    ><img
+                      src="/assets/crew/pixel.svg?v=woodland"
+                      alt="Frontend"
+                      width="25"
+                      height="25"
+                    />
+                  </p>
+                  <p>
+                    <svg aria-hidden="true">
+                      <use href="/assets/tools.svg#CircleCheck" /></svg
+                    ><span id="check">Checked partial matches</span
+                    ><img
+                      src="/assets/crew/scout.svg?v=woodland"
+                      alt="QA"
+                      width="25"
+                      height="25"
+                    />
+                  </p>
+                </div>
+                <div class="action">
+                  <span id="provider">Codex</span
+                  ><button data-go="handoff">
+                    Hand off work
+                    <svg aria-hidden="true">
+                      <use href="/assets/tools.svg#ArrowRight" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="inspector">
+                <div class="switch" role="group" aria-label="Project inspector">
+                  <button data-tool="preview" hidden aria-pressed="false">
+                    Preview
+                  </button>
+                  <button data-tool="changes" aria-pressed="true">
+                    Changes
+                  </button>
+                  <button data-tool="terminal" aria-pressed="false">
+                    Terminal
+                  </button>
+                </div>
+                <div id="preview" hidden>
+                  <div id="trail-preview">
+                    <label for="query"
+                      >Saved trails <small>Offline</small></label
+                    >
+                    <input
+                      type="search"
+                      id="query"
+                      placeholder="Search by name"
+                      maxlength="60"
+                      autocomplete="off"
+                    />
+                    <div id="results" aria-live="polite"></div>
+                  </div>
+                  <div id="notes-preview" hidden>
+                    <label for="note-title">Note title</label>
+                    <input
+                      id="note-title"
+                      value="Ridge walk"
+                      maxlength="48"
+                      autocomplete="off"
+                    />
+                    <label for="tags"
+                      >Tags <small>Comma separated</small></label
+                    >
+                    <input
+                      id="tags"
+                      value="hiking, weekend"
+                      maxlength="64"
+                      autocomplete="off"
+                    />
+                    <pre
+                      id="markdown"
+                      aria-label="Markdown export"
+                      aria-live="polite"
+                    ></pre>
+                  </div>
+                  <button class="quiet" id="follow-up"></button>
+                </div>
+                <div id="changes">
+                  <p class="branch">
+                    <svg aria-hidden="true">
+                      <use href="/assets/tools.svg#GitBranch" /></svg
+                    ><span id="branch">feat/trail-search</span>
+                  </p>
+                  <div class="diff">
+                    <p>
+                      <svg aria-hidden="true">
+                        <use href="/assets/tools.svg#FileCode2" /></svg
+                      ><span id="filename">search.ts</span><b>+3</b> <em>−1</em>
+                    </p>
+                    <code id="patch"
+                      ><del>- return fetchTrails(q)</del
+                      ><ins>+ const key = s =&gt; s.toLowerCase()</ins
+                      ><ins>+ return saved.filter(t =&gt;</ins
+                      ><ins>+ key(t.name).includes(key(q)))</ins></code
+                    >
+                  </div>
+                  <button class="quiet" data-tool="terminal">
+                    <svg aria-hidden="true">
+                      <use href="/assets/tools.svg#Terminal" /></svg
+                    >View test output
+                  </button>
+                </div>
+                <div id="terminal" hidden>
+                  <samp id="test-output"></samp>
+                  <button class="quiet" id="rerun">Run tests again</button>
+                  <button class="quiet" data-tool="changes">
+                    <svg aria-hidden="true">
+                      <use href="/assets/tools.svg#Files" /></svg
+                    >View changes
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="pane detail" id="handoff" hidden>
+              <h2>Project handoff</h2>
+              <p>
+                Edit the next task and pass the project brief to another model.
+                This demo stays in your browser.
+              </p>
+              <div class="paper">
+                <strong
+                  ><svg aria-hidden="true">
+                    <use href="/assets/tools.svg#FileCode2" /></svg
+                  >HANDOFF.md</strong
+                >
+                <p id="summary"></p>
+                <label for="todo">Next task</label
+                ><textarea rows="2" maxlength="150" id="todo"></textarea>
+              </div>
+              <div class="action">
+                <span id="from"></span><button id="transfer"></button>
+              </div>
+            </div>
+            <div class="pane detail" id="schedule" hidden>
+              <h2>Automations</h2>
+              <p>
+                Choose a routine to run in this sample workspace. The real app
+                runs scheduled tasks on your Mac.
+              </p>
+              <div class="job">
+                <div>
+                  <strong>Draft release notes</strong>
+                  <p>Trailhead · Fridays at 9 AM</p>
+                </div>
+                <button data-job="release" data-enabled="false">Enable</button>
+              </div>
+              <div class="job">
+                <div>
+                  <strong>Check for broken links</strong>
+                  <p>Field Notes · Daily at 8 AM</p>
+                </div>
+                <button data-job="links" data-enabled="true">Pause</button>
+              </div>
+              <p class="caption">
+                Demo only. No tasks will run on your device.
+              </p>
+            </div>
+            <div class="pane detail" id="usage" hidden>
+              <h2>Usage &amp; stats</h2>
+              <p>
+                Compare model usage across your projects. These are sample token
+                counts for the last seven days.
+              </p>
+              <div class="switch" role="group" aria-label="Usage by project">
+                <button data-report="trail" aria-pressed="true">
+                  Trailhead
+                </button>
+                <button data-report="notes" aria-pressed="false">
+                  Field Notes
+                </button>
+              </div>
+              <div class="chart" id="chart"></div>
+            </div>
+            <p id="notice" role="status" class="sr"></p>
+          </section>
+          <div class="hint">
+            Try a handoff, inspect a change or switch projects.
+            <span>All data is simulated.</span>
+          </div>
+        </div>
+      </section>
+      <section id="award" aria-label="A woodland awards parody" data-nosnippet>
+        <div class="prize">
+          <img
+            loading="lazy"
+            src="/assets/laurel.svg"
+            width="48"
+            height="106"
+            alt=""
+          />
+          <div>
+            <h2>App of the Year</h2>
+            <p>Woodland Software Awards 2026</p>
+          </div>
+          <img
+            loading="lazy"
+            src="/assets/laurel.svg"
+            width="48"
+            height="106"
+            alt=""
+          />
+        </div>
+        <figure>
+          <blockquote>
+            “Finally, a place to keep track of all my branches.”
+          </blockquote>
+          <figcaption>
+            <img width="44" height="35" src="/assets/hazel.svg" alt="" />Hazel
+            the squirrel, sole judge
+          </figcaption>
+        </figure>
+      </section>
+      <section class="section" id="features" aria-labelledby="toolkit">
+        <div class="feature-heading">
+          <h2 id="toolkit">What can SpruceFable do?</h2>
+          <label class="feature-search" hidden
+            ><svg aria-hidden="true">
+              <use href="/assets/tools.svg#Search" /></svg
+            ><input
+              id="find-feature"
+              type="search"
+              placeholder="Search features"
+              aria-label="Search features"
+          /></label>
+        </div>
+        <div class="feature-browser">
+          <div
+            class="feature-list"
+            role="group"
+            aria-label="Feature categories"
+            hidden
+          >
+            <button aria-pressed="true" aria-controls="feature-results">
+              <svg aria-hidden="true">
+                <use href="/assets/tools.svg#Workflow" /></svg
+              ><span
+                >Agents<small>Models, subagents and parallel work</small></span
+              ></button
+            ><button aria-pressed="false" aria-controls="feature-results">
+              <svg aria-hidden="true">
+                <use href="/assets/tools.svg#MessagesSquare" /></svg
+              ><span
+                >Expert teams<small
+                  >Playbooks, channels and decisions</small
+                ></span
+              ></button
+            ><button aria-pressed="false" aria-controls="feature-results">
+              <svg aria-hidden="true">
+                <use href="/assets/tools.svg#NotebookTabs" /></svg
+              ><span
+                >Project memory<small>Rules, handoffs and search</small></span
+              ></button
+            ><button aria-pressed="false" aria-controls="feature-results">
+              <svg aria-hidden="true">
+                <use href="/assets/tools.svg#GitPullRequest" /></svg
+              ><span
+                >Code & QA<small>Diffs, checkpoints and video</small></span
+              ></button
+            ><button aria-pressed="false" aria-controls="feature-results">
+              <svg aria-hidden="true">
+                <use href="/assets/tools.svg#CalendarClock" /></svg
+              ><span
+                >Automation<small>Schedules, tools and usage</small></span
+              ></button
+            ><button aria-pressed="false" aria-controls="feature-results">
+              <svg aria-hidden="true">
+                <use href="/assets/tools.svg#Feather" /></svg
+              ><span
+                >X publishing<small>Voice, accounts and scheduling</small></span
+              >
+            </button>
+          </div>
+          <div id="feature-results">
+            <div id="feature-count" role="status" class="sr"></div>
+            <article>
+              <h3>Agents</h3>
+              <div>
+                <h4>Switch providers mid-project</h4>
+                <p>
+                  Choose Codex or Antigravity, set the model and reasoning
+                  effort, then pass the work to another model with an editable
+                  handoff.
+                </p>
+                <a href="#workspace" data-go="handoff"
+                  >Try a handoff<svg aria-hidden="true">
+                    <use href="/assets/tools.svg#ArrowUpRight" /></svg
+                ></a>
+              </div>
+              <div>
+                <h4>Give each task its own worktree</h4>
+                <p>
+                  Run a bug fix alongside a redesign in separate Git worktrees.
+                  Switch between project threads to check on either one.
+                </p>
+                <a href="#workspace" data-go="notes"
+                  >Explore Field Notes<svg aria-hidden="true">
+                    <use href="/assets/tools.svg#ArrowUpRight" /></svg
+                ></a>
+              </div>
+              <div>
+                <h4>Delegate to subagents</h4>
+                <p>
+                  Send a focused question to a subagent. Inspect its work and
+                  bring the findings back into the main thread.
+                </p>
+              </div>
+              <div>
+                <h4>Steer a run in progress</h4>
+                <p>
+                  Queue the next prompt, correct the current task as it runs or
+                  ask a quick side question with /btw.
+                </p>
+              </div>
+            </article>
+            <article>
+              <h3>Expert teams</h3>
+              <div>
+                <h4>Build a team from the Expert Store</h4>
+                <p>
+                  Pick specialists for a project and give each one a playbook,
+                  reference material and a preferred model.
+                </p>
+                <a href="#team"
+                  >Meet the experts<svg aria-hidden="true">
+                    <use href="/assets/tools.svg#ArrowUpRight" /></svg
+                ></a>
+              </div>
+              <div>
+                <h4>Chat in Spruce</h4>
+                <p>
+                  DM one expert or invite several into a channel. Share files,
+                  mention a teammate and react to a reply.
+                </p>
+              </div>
+              <div>
+                <h4>Compare recommendations in the forum</h4>
+                <p>
+                  Bring design and engineering into the same discussion. Pin the
+                  decision and the tradeoffs for the next session.
+                </p>
+              </div>
+              <div>
+                <h4>Turn a brief into a plan</h4>
+                <p>
+                  Review a visual breakdown of priorities, owners and affected
+                  files. Answer the team’s questions before work starts.
+                </p>
+              </div>
+            </article>
+            <article>
+              <h3>Project memory</h3>
+              <div>
+                <h4>Keep project rules close to the code</h4>
+                <p>
+                  Edit AGENTS.md in the workspace so agents can follow your
+                  build steps, conventions and project constraints.
+                </p>
+              </div>
+              <div>
+                <h4>Pick up where you left off</h4>
+                <p>
+                  The project handoff tracks decisions, changed files and
+                  unfinished tasks. Review the notes before starting a new
+                  thread.
+                </p>
+                <a href="#workspace" data-go="handoff"
+                  >Edit a sample handoff<svg aria-hidden="true">
+                    <use href="/assets/tools.svg#ArrowUpRight" /></svg
+                ></a>
+              </div>
+              <div>
+                <h4>Find an earlier decision</h4>
+                <p>
+                  Search across projects, look inside a thread or bring up an
+                  archived conversation from the command palette.
+                </p>
+              </div>
+              <div>
+                <h4>Explore a different direction</h4>
+                <p>
+                  Fork a conversation from an earlier message. Compact a long
+                  thread or export it as Markdown to share with a teammate.
+                </p>
+              </div>
+            </article>
+            <article>
+              <h3>Code & QA</h3>
+              <div>
+                <h4>Inspect a change before committing</h4>
+                <p>
+                  Browse project files, switch Git branches and read the diff
+                  alongside the agent’s explanation.
+                </p>
+                <a href="#workspace" data-go="trail"
+                  >Inspect a change<svg aria-hidden="true">
+                    <use href="/assets/tools.svg#ArrowUpRight" /></svg
+                ></a>
+              </div>
+              <div>
+                <h4>Run checks in the terminal</h4>
+                <p>
+                  Run a local command, inspect its output and rerun it after a
+                  fix.
+                </p>
+                <a href="#workspace" data-go="trail" data-terminal
+                  >See test output<svg aria-hidden="true">
+                    <use href="/assets/tools.svg#ArrowUpRight" /></svg
+                ></a>
+              </div>
+              <div>
+                <h4>Rewind to a checkpoint</h4>
+                <p>
+                  Review Git checkpoints and return to an earlier state when an
+                  experiment goes sideways.
+                </p>
+              </div>
+              <div>
+                <h4>Show exactly what needs fixing</h4>
+                <p>
+                  Annotate screenshots with arrows and labels. Ask QA to run a
+                  browser check and record a narrated video walkthrough.
+                </p>
+              </div>
+            </article>
+            <article>
+              <h3>Automation</h3>
+              <div>
+                <h4>Put recurring work on a schedule</h4>
+                <p>
+                  Schedule a prompt or shell command, pause it when needed and
+                  check its run history. Local jobs need the Mac awake and the
+                  app running.
+                </p>
+                <a href="#workspace" data-go="schedule"
+                  >Try a schedule<svg aria-hidden="true">
+                    <use href="/assets/tools.svg#ArrowUpRight" /></svg
+                ></a>
+              </div>
+              <div>
+                <h4>Connect tools with MCP</h4>
+                <p>
+                  Add local or remote MCP servers so agents can work with the
+                  services your project uses. Review tool permission requests in
+                  the thread.
+                </p>
+              </div>
+              <div>
+                <h4>Track usage and cost</h4>
+                <p>
+                  Check the cost of a thread and compare token usage across
+                  projects to see where the work adds up.
+                </p>
+                <a href="#workspace" data-go="usage"
+                  >Compare sample usage<svg aria-hidden="true">
+                    <use href="/assets/tools.svg#ArrowUpRight" /></svg
+                ></a>
+              </div>
+              <div>
+                <h4>Reuse your own commands</h4>
+                <p>
+                  Save common instructions as custom slash commands. Run a
+                  background task while you keep working in chat.
+                </p>
+              </div>
+            </article>
+            <article>
+              <h3>X publishing</h3>
+              <div>
+                <h4>Teach the X expert your voice</h4>
+                <p>
+                  Answer one question at a time in chat. Pick sample posts that
+                  sound like you and review the profile before saving.
+                </p>
+              </div>
+              <div>
+                <h4>Manage multiple accounts</h4>
+                <p>
+                  Switch between handles with separate writing profiles and
+                  queues. Check the destination account beside the publish
+                  button.
+                </p>
+              </div>
+              <div>
+                <h4>Review a post in chat</h4>
+                <p>
+                  Read the draft, publish immediately or open the scheduler to
+                  edit the wording and choose a time.
+                </p>
+              </div>
+              <div>
+                <h4>Publish while your Mac sleeps</h4>
+                <p>
+                  Cloud scheduling can deliver posts while the app is closed.
+                  Choose local scheduling if you prefer to keep the queue on
+                  your Mac.
+                </p>
+                <a href="/setup/"
+                  >See how X setup works<svg aria-hidden="true">
+                    <use href="/assets/tools.svg#ArrowUpRight" /></svg
+                ></a>
+              </div>
+            </article>
+            <div id="no-features" hidden>
+              <h3>No matching features</h3>
+              <p>Try “Git”, “voice” or “handoff”.</p>
+              <button>Clear search</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="experts" class="section experts" aria-labelledby="team">
+        <div>
+          <h2 id="team">Meet your experts</h2>
+          <p>
+            Message an expert or bring several into a shared channel. Give each
+            one its own playbook, references and model. Pin decisions in the
+            team forum for your next session.
+          </p>
+        </div>
+        <div class="voices">
+          <div
+            class="faces"
+            role="group"
+            aria-label="Choose an expert for a sample opinion"
+          >
+            <button data-expert="captain" aria-pressed="false">
+              <img
+                src="/assets/crew/captain.svg?v=woodland"
+                alt="Project Manager"
+                width="90"
+                height="90"
+              />
+            </button>
+            <button data-expert="muse" aria-pressed="true">
+              <img
+                src="/assets/crew/muse.svg?v=woodland"
+                alt="Product Design"
+                width="90"
+                height="90"
+              />
+            </button>
+            <button data-expert="pixel" aria-pressed="false">
+              <img
+                src="/assets/crew/pixel.svg?v=woodland"
+                alt="Web and Frontend"
+                width="90"
+                height="90"
+              />
+            </button>
+            <button data-expert="scout" aria-pressed="false">
+              <img
+                src="/assets/crew/scout.svg?v=woodland"
+                alt="Testing and QA"
+                width="90"
+                height="90"
+              />
+            </button>
+          </div>
+          <div aria-live="polite" class="opinion">
+            <strong id="role">Product Design</strong>
+            <p id="advice">
+              “Label the field ‘Search saved trails’ so hikers know what they’ll
+              find offline.”
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="blog" aria-labelledby="reading">
+        <div class="shelf">
+          <h2 id="reading">From the blog</h2>
+          <a href="/blog/"
+            >All posts
+            <svg aria-hidden="true">
+              <use href="/assets/tools.svg#ArrowRight" /></svg
+          ></a>
+        </div>
+        <div class="stories">
+          <a href="/blog/agent-handoffs/">
+            <div class="stamp">
+              <svg aria-hidden="true">
+                <use href="/assets/woodland.svg#book" />
+              </svg>
+            </div>
+            <h3>How to hand off a coding task from Codex to Antigravity</h3>
+            <p>
+              Write a project handoff that tells the next agent what changed,
+              what you checked and where to start. Includes a worked example and
+              a reusable template.
+            </p>
+          </a>
+          <a href="/blog/git-worktrees/">
+            <div class="stamp">
+              <svg aria-hidden="true">
+                <use href="/assets/woodland.svg#fork" />
+              </svg>
+            </div>
+            <h3>How to run two AI agents in parallel with Git worktrees</h3>
+            <p>
+              Give each coding agent a separate checkout, test two changes side
+              by side and review the result. Includes Git commands and a guide
+              to shared resources.
+            </p>
+          </a>
+          <a href="/blog/review-ai-code/">
+            <div class="stamp">
+              <svg aria-hidden="true">
+                <use href="/assets/woodland.svg#glass" />
+              </svg>
+            </div>
+            <h3>How to review AI-generated code before you commit</h3>
+            <p>
+              Walk through an offline search bug, catch a misleading test result
+              and turn an AI-generated patch into a change you can explain.
+            </p>
+          </a>
+        </div>
+      </section>
+      <section class="section" id="compare" aria-labelledby="choices">
+        <div>
+          <h2 id="choices">Compare tools</h2>
+          <a class="more" href="/compare/"
+            >All comparisons
+            <svg aria-hidden="true">
+              <use href="/assets/tools.svg#ArrowRight" /></svg
+          ></a>
+        </div>
+        <div class="versus">
+          <a href="/compare/codex-cli/"
+            >SpruceFable vs Codex CLI<svg aria-hidden="true">
+              <use href="/assets/tools.svg#ArrowUpRight" /></svg
+          ></a>
+          <a href="/compare/claude-code/"
+            >SpruceFable vs Claude Code<svg aria-hidden="true">
+              <use href="/assets/tools.svg#ArrowUpRight" /></svg
+          ></a>
+        </div>
+      </section>
+      <section class="section" id="faq">
+        <h2>Common questions</h2>
+        <div>
+          <details open>
+            <summary>What is SpruceFable?</summary>
+            <p>
+              SpruceFable is an AI coding agent workspace for macOS. It connects
+              Codex and Antigravity to your projects, Git worktrees and
+              terminal. You can give each agent a separate task, pass along a
+              project brief and review changes before you commit.
+            </p>
+          </details>
+          <details>
+            <summary>What does an AI harness do?</summary>
+            <p>
+              An AI harness connects a model to tools, files and permissions.
+              For example, in SpruceFable you can ask an agent to fix a search
+              bug, run a test and show you the diff. You decide which tool
+              requests to approve.
+            </p>
+          </details>
+          <details>
+            <summary>How do I switch from Codex to Antigravity?</summary>
+            <p>
+              Open the project handoff, save your notes and choose a target
+              model. Select <strong>Hand over in new thread</strong> to prepare
+              a message that points to your handoff file. Review it before
+              sending. <a href="/blog/agent-handoffs/">See a worked handoff</a>.
+            </p>
+          </details>
+          <details>
+            <summary>Which providers can I use?</summary>
+            <p>
+              Connect Codex or Antigravity in the Mac app. You can use either on
+              its own, or connect both to hand off work across providers.
+              Available models and usage limits depend on your account.
+            </p>
+          </details>
+          <details>
+            <summary>Can I try it without signing in?</summary>
+            <p>
+              Yes. The <a href="#workspace" data-try>browser demo</a> uses
+              sample projects and scripted replies. Review changes, switch
+              providers or pause a sample automation without connecting an
+              account or touching local files.
+            </p>
+          </details>
+          <details>
+            <summary>Can I connect my own tools?</summary>
+            <p>
+              Yes. Add local or remote MCP servers in Settings to give your
+              agents access to tools and services you use.
+            </p>
+          </details>
+          <details id="scheduling">
+            <summary>Does my Mac need to stay awake?</summary>
+            <p>
+              For local automations, yes. Keep SpruceFable running and your Mac
+              awake when the task is due. Optional cloud scheduling for social
+              posts works separately.
+            </p>
+          </details>
+          <details>
+            <summary>Where does my data go?</summary>
+            <p>
+              The Mac app keeps project history and preferences locally. Your
+              connected provider receives your prompts and relevant project
+              context. <a href="/privacy/">Read about privacy</a>.
+            </p>
+          </details>
+        </div>
+      </section>
+      <div class="return">
+        <a data-try href="#workspace"
+          >Explore the workspace
+          <svg aria-hidden="true">
+            <use href="/assets/tools.svg#ArrowRight" /></svg
+        ></a>
+      </div>
+    </main>
+    <footer>
+      <a class="brand" href="/"
+        ><svg aria-hidden="true"><use href="/assets/woodland.svg#grove" /></svg
+        >SpruceFable</a
+      >
+      <a href="/blog/">Blog</a><a href="/compare/">Compare</a
+      ><a href="/setup/">X setup</a><a href="/privacy/">Privacy</a>
+    </footer>
+  </body>
+</html>

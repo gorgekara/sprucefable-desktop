@@ -1,0 +1,25 @@
+# SpruceFable
+
+> SpruceFable (Spruce Fable) is an AI coding agent workspace for macOS. It connects Codex and Antigravity to local projects. The website demo runs scripted examples in a browser.
+
+## Product
+
+- [SpruceFable for Mac](https://sprucefable.com/): Project threads, expert teams, editable handoffs, Git worktrees and local automations.
+- [Interactive demo](https://sprucefable.com/#workspace): Sample data only, with no provider connection.
+- [Frequently asked questions](https://sprucefable.com/#faq): Providers, model switching, MCP tools and local scheduling.
+
+## Blog
+
+- [How to hand off a coding task from Codex to Antigravity](https://sprucefable.com/blog/agent-handoffs/)
+- [How to run two AI agents in parallel with Git worktrees](https://sprucefable.com/blog/git-worktrees/)
+- [How to review AI-generated code before you commit](https://sprucefable.com/blog/review-ai-code/)
+
+## Comparisons
+
+- [SpruceFable vs Codex CLI](https://sprucefable.com/compare/codex-cli/)
+- [SpruceFable vs Claude Code](https://sprucefable.com/compare/claude-code/)
+
+## Support
+
+- [Connect X](https://sprucefable.com/setup/): Cloud and local scheduling options.
+- [Privacy](https://sprucefable.com/privacy/): Local storage, connected providers and account data.

@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#1c172a" />
+    <title>
+      How to review AI-generated code before you commit | SpruceFable
+    </title>
+    <meta
+      name="description"
+      content="Walk through an offline search bug, catch a misleading test result and turn an AI-generated patch into a change you can explain."
+    />
+    <link rel="canonical" href="https://sprucefable.com/blog/review-ai-code/" />
+    <link rel="icon" href="/assets/mark.svg" />
+    <meta
+      property="og:title"
+      content="How to review AI-generated code before you commit | SpruceFable"
+    />
+    <meta
+      property="og:description"
+      content="Walk through an offline search bug, catch a misleading test result and turn an AI-generated patch into a change you can explain."
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://sprucefable.com/blog/review-ai-code/"
+    />
+    <meta property="og:site_name" content="SpruceFable" />
+    <meta
+      property="og:image"
+      content="https://sprucefable.com/assets/review-ai-code.jpg"
+    />
+    <meta
+      property="og:image:alt"
+      content="How to review AI-generated code before you commit — SpruceFable"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="robots" content="max-image-preview:large" />
+    <link
+      rel="preload"
+      href="/assets/fraunces.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/dm.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "url": "https://sprucefable.com/blog/review-ai-code/",
+            "mainEntityOfPage": "https://sprucefable.com/blog/review-ai-code/",
+            "headline": "How to review AI-generated code before you commit",
+            "description": "Walk through an offline search bug, catch a misleading test result and turn an AI-generated patch into a change you can explain.",
+            "author": {
+              "@type": "Organization",
+              "@id": "https://sprucefable.com/#publisher",
+              "name": "SpruceFable",
+              "url": "https://sprucefable.com/"
+            },
+            "publisher": {
+              "@id": "https://sprucefable.com/#publisher"
+            },
+            "datePublished": "2026-12-24",
+            "dateModified": "2026-12-24",
+            "inLanguage": "en",
+            "image": "https://sprucefable.com/assets/review-ai-code.jpg",
+            "isPartOf": {
+              "@type": "Blog",
+              "url": "https://sprucefable.com/blog/",
+              "name": "SpruceFable blog"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "SpruceFable",
+                "item": "https://sprucefable.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blog",
+                "item": "https://sprucefable.com/blog/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "How to review AI-generated code before you commit",
+                "item": "https://sprucefable.com/blog/review-ai-code/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="doc reading">
+    <a class="skip" href="#content">Skip to content</a>
+    <header>
+      <a class="brand" href="/"
+        ><svg aria-hidden="true"><use href="/assets/woodland.svg#grove" /></svg
+        >SpruceFable</a
+      >
+      <nav aria-label="Main">
+        <a href="/#features">Features</a><a href="/#experts">Experts</a
+        ><a href="/blog/">Blog</a><a href="/compare/">Compare</a
+        ><a href="/#faq">FAQ</a>
+      </nav>
+      <a class="guide" href="/#workspace">Try the demo</a>
+    </header>
+    <main id="content">
+      <div class="crumb">
+        <a href="/">Home</a><span>/</span><a href="/blog/">Blog</a>
+      </div>
+      <article>
+        <h1>How to review AI-generated code before you commit</h1>
+        <p class="byline">
+          By SpruceFable ·
+          <time datetime="2026-12-24">December 24, 2026</time> · 7 min read
+        </p>
+        <div class="reader">
+          <aside aria-label="On this page">
+            <details open>
+              <summary>On this page</summary>
+              <a href="#how-can-three-tests-pass-while-search-is-broken"
+                >How can three tests pass while search is broken?</a
+              >
+              <a href="#decide-what-counts-as-a-fix"
+                >Decide what counts as a fix</a
+              >
+              <a href="#read-the-smallest-meaningful-diff"
+                >Read the smallest meaningful diff</a
+              >
+              <a href="#look-for-the-new-behavior-you-didnt-ask-for"
+                >Look for the new behavior you didn’t ask for</a
+              >
+              <a href="#what-does-the-fourth-passing-test-prove"
+                >What does the fourth passing test prove?</a
+              >
+              <a href="#separate-a-function-check-from-an-offline-test"
+                >Separate a function check from an offline test</a
+              >
+              <a href="#check-what-youre-about-to-commit"
+                >Check what you’re about to commit</a
+              >
+              <a href="#how-do-i-ask-an-agent-for-an-independent-review"
+                >How do I ask an agent for an independent review?</a
+              >
+              <a href="#a-short-review-note-for-the-next-agent"
+                >A short review note for the next agent</a
+              >
+            </details>
+          </aside>
+          <div class="prose">
+            <p class="lead">
+              Start an AI code review by reproducing the user’s problem. Read
+              the diff, check which cases the tests actually cover and run one
+              independent check that could disprove the agent’s explanation.
+              Review the files you’re about to commit separately from the
+              summary in chat.
+            </p>
+            <p>
+              You can try this review here. Open the
+              <a href="/?demo=trail#workspace">Trailhead search example</a> in
+              another tab. It runs a small JavaScript filter and its checks in
+              your browser. The agent replies and Git changes are scripted. The
+              data set has three trails, which makes it easy to see exactly what
+              each check proves.
+            </p>
+
+            <h2 id="how-can-three-tests-pass-while-search-is-broken">
+              How can three tests pass while search is broken?
+            </h2>
+            <p>
+              In Preview, type <code>ridge</code>. You should see Peña Ridge,
+              6.4 km. Replace that query with <code>pena</code>. No matches. Now
+              open Terminal. The original version passes three checks.
+            </p>
+            <table>
+              <caption>
+                What the original checks exercise
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Input</th>
+                  <th scope="col">What the test checks</th>
+                  <th scope="col">What it leaves open</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Empty query</td>
+                  <td>The result contains three entries.</td>
+                  <td>Do they have the correct names and order?</td>
+                </tr>
+                <tr>
+                  <td><code>ced</code></td>
+                  <td>The first match is Cedar Loop.</td>
+                  <td>Would a query in capitals also find it?</td>
+                </tr>
+                <tr>
+                  <td><code>desert</code></td>
+                  <td>The result has no entries.</td>
+                  <td>Can the user tell why the list is empty?</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              None of the checks asks what happens when a hiker leaves off the
+              tilde. That’s why the terminal and the failed search can both be
+              right. When you review a patch, write down the input that prompted
+              the change before looking at the test count. It’s much easier to
+              spot a gap that way.
+            </p>
+
+            <h2 id="decide-what-counts-as-a-fix">
+              Decide what counts as a fix
+            </h2>
+            <p>
+              Consider three possible results for <code>pena</code>. An empty
+              list fails the request. A row labeled “Pena Ridge” makes the trail
+              discoverable but changes the spelling. A row labeled “Peña Ridge”
+              points in the right direction, but a hiker still needs it to open
+              the correct saved trail.
+            </p>
+            <p>
+              Write an acceptance test that distinguishes those outcomes.
+              Include an identifying field such as the trail ID if the
+              application has one. Here’s a small example using the browser
+              demo’s data shape. The additional distance check helps catch a
+              lookup that returns a different fixture.
+            </p>
+            <pre><code>const [result] = search("pena", true)
+assert.equal(result.name, "Peña Ridge")
+assert.equal(result.distance, "6.4 km")</code></pre>
+            <p>
+              In the demo, the second argument chooses the matching behavior.
+              The original version passes <code>false</code>. The revised
+              version passes <code>true</code>. In a real repository, you would
+              usually run the same new assertion against the original
+              implementation and then against the patch, using the project’s
+              test runner.
+            </p>
+
+            <h2 id="read-the-smallest-meaningful-diff">
+              Read the smallest meaningful diff
+            </h2>
+            <p>
+              Return to Preview and select
+              <strong>Ask the team to match “pena” to “Peña”</strong>. The
+              result should appear. Switch to Changes. The proposed fix changes
+              the function that builds a comparison key.
+            </p>
+            <pre><code>const key = s =&gt; s.toLowerCase()
+  .normalize("NFD")
+  .replace(/\p{M}/gu, "")</code></pre>
+            <p>
+              Follow one word through that code. Lowercasing turns “Peña” into
+              “peña”. Unicode normalization in NFD form separates the
+              <code>ñ</code> into an <code>n</code> and a combining tilde. The
+              regular expression removes marks, leaving “pena”. The filter
+              applies the same transformation to the query and the trail name,
+              then returns the original trail record.
+            </p>
+            <p>
+              These details matter. Normalizing only the query would still leave
+              the stored name unmatched. Replacing the name on the record would
+              change what users see. For the JavaScript semantics, see MDN’s
+              references for
+              <a
+                href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/normalize"
+                >string normalization</a
+              >
+              and
+              <a
+                href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Unicode_character_class_escape"
+                >Unicode character class escapes</a
+              >.
+            </p>
+
+            <h2 id="look-for-the-new-behavior-you-didnt-ask-for">
+              Look for the new behavior you didn’t ask for
+            </h2>
+            <p>
+              The patch removes marks from every comparison key. It does more
+              than handle one Spanish trail name. What happens if two different
+              trails share a key? Imagine “Peña Ridge” and “Pena Ridge” in the
+              same search area. A partial match might reasonably return both. An
+              exact lookup that automatically opens the first result could now
+              take a hiker to the wrong trail.
+            </p>
+            <p>
+              Ask the agent where the comparison key is used. A key suitable for
+              a forgiving filter may be a poor choice for a unique identifier.
+              If a function also groups records, constructs URLs or selects the
+              result to open, inspect each caller before accepting the proposed
+              change.
+            </p>
+            <p>
+              For a multilingual product, ask someone who understands the target
+              languages to check the matching policy. Decide how exact matches
+              should rank and which distinctions must remain meaningful. The
+              three example trails cannot answer those questions.
+            </p>
+
+            <h2 id="what-does-the-fourth-passing-test-prove">
+              What does the fourth passing test prove?
+            </h2>
+            <p>
+              Open Terminal again and select <strong>Run tests again</strong>.
+              The revised example adds a fourth check. It tests whether the
+              first result for <code>pena</code> has the name “Peña Ridge”.
+              That’s evidence for one specific requirement. It doesn’t tell you
+              whether tapping the result opens the right map, whether the app
+              restored saved data after restarting or whether another screen
+              still makes a network request.
+            </p>
+            <p>
+              Try a separate check in Preview. Search for <code>PEÑA</code>,
+              then clear the field. Confirm that all three trails return and
+              that the original spelling is still visible. Select
+              <strong>Restore original version</strong> to compare the two
+              versions again. Watch which input changes the outcome and which
+              stays the same.
+            </p>
+            <p>
+              There’s a subtle detail in this particular demo. Restoring the
+              original also restores the three-test suite. That makes the
+              missing coverage easy to demonstrate, but it can hide a
+              regression. In a real review, keep the new test in place while you
+              temporarily run it against the old behavior. Make sure it fails
+              for the reason you expect.
+            </p>
+
+            <h2 id="separate-a-function-check-from-an-offline-test">
+              Separate a function check from an offline test
+            </h2>
+            <p>
+              A filter working on an array proves the array can be searched. The
+              real offline requirement starts earlier. Can the app load a saved
+              trail after it has been closed? Does it try to refresh the list
+              before showing local data? A test that starts with an array in
+              memory skips those questions.
+            </p>
+            <ol>
+              <li>
+                Save a known trail while connected. Record its name and
+                distance.
+              </li>
+              <li>
+                Disconnect the test device, close the application and launch it
+                again.
+              </li>
+              <li>
+                Open saved trails. Search for a partial name, the unaccented
+                spelling and a name that doesn’t exist.
+              </li>
+              <li>
+                Open the matching result. Check the distance against the record
+                you saved.
+              </li>
+              <li>
+                Reconnect and confirm that synchronization keeps the original
+                name and avoids duplicates.
+              </li>
+            </ol>
+            <p>
+              Run that sequence on the actual product when available. The
+              browser demo has fixed in-memory data and no persistent trail
+              store. It can’t provide evidence for a device restart.
+            </p>
+
+            <h2 id="check-what-youre-about-to-commit">
+              Check what you’re about to commit
+            </h2>
+            <p>
+              Back in your project, select the working thread and open the Git
+              changes. Compare the file list to the original request. A change
+              to the local filter and a related test is easy to explain. A
+              changed dependency lockfile, rewritten snapshots or a migration
+              deserves a separate explanation.
+            </p>
+            <pre><code>git status --short
+git diff
+git diff --cached</code></pre>
+            <p>
+              Check for untracked tests in the status output. A test file can
+              exist on your machine and pass locally while being absent from the
+              commit. Review the staged patch again after adding the intended
+              files. If the agent worked in a
+              <a href="/blog/git-worktrees/">separate Git worktree</a>, run the
+              checks there.
+            </p>
+
+            <h2 id="how-do-i-ask-an-agent-for-an-independent-review">
+              How do I ask an agent for an independent review?
+            </h2>
+            <p>
+              Give the reviewer the intended behavior, the relevant diff and the
+              test command. Hold back the implementing agent’s explanation until
+              the reviewer has formed an opinion. That makes it easier to
+              compare two readings of the code. Here’s a prompt for the
+              Trailhead change.
+            </p>
+            <blockquote>
+              <p>
+                Review the saved-trail search diff. A hiker with no signal
+                should find Peña Ridge by typing “pena” and still see the
+                original spelling. Trace how a result is selected. Try two
+                records with the same comparison key. Report any reproducible
+                failure with the input, observed result and file location. If
+                you can’t run a check, say which one and why. Leave files
+                unchanged.
+              </p>
+            </blockquote>
+            <p>
+              Compare the response with your own checks. If the reviewer says
+              matching can delete a duplicate, ask for the exact line that
+              removes it. The sample filter returns every matching record, so a
+              warning about a record disappearing needs evidence from a
+              different part of the application. On the other hand, a report
+              that the first result opens automatically is worth investigating
+              even if all four filter tests pass.
+            </p>
+            <p>
+              A useful review can also end with a precise limit on confidence.
+              “I verified both entries appear in the filtered array, but the
+              detail screen isn’t in this checkout” tells you exactly what
+              remains. Turn that gap into a device check or a request for the
+              missing component. Once you have a reproduction, give a single
+              agent ownership of the fix and ask the reviewer to repeat the same
+              steps on the revised patch.
+            </p>
+
+            <h2 id="a-short-review-note-for-the-next-agent">
+              A short review note for the next agent
+            </h2>
+            <blockquote>
+              <p>
+                Verified the local filter with three saved trails. Typing “pena”
+                returns “Peña Ridge” and preserves the display name. The four
+                browser checks pass. Still open — test a cold start offline and
+                decide how to order two names that differ only by an accent.
+                Keep the trail ID as the selection key.
+              </p>
+            </blockquote>
+            <p>
+              That note gives the next reviewer a reproducible result and two
+              specific open questions. Add it to the
+              <a href="/blog/agent-handoffs/">project handoff</a> if another
+              agent will finish the work. Commit once the evidence covers the
+              behavior you intend to ship.
+            </p>
+
+            <div class="next">
+              <strong>Read next</strong
+              ><a href="/blog/agent-handoffs/"
+                >How to hand off a coding task from Codex to Antigravity</a
+              >
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+    <footer>
+      <a class="brand" href="/"
+        ><svg aria-hidden="true"><use href="/assets/woodland.svg#grove" /></svg
+        >SpruceFable</a
+      >
+      <a href="/blog/">Blog</a><a href="/compare/">Compare</a
+      ><a href="/setup/">X setup</a><a href="/privacy/">Privacy</a>
+    </footer>
+  </body>
+</html>

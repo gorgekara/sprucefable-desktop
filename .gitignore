@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.build/
+.cache/
+.DS_Store
+*.log
+.bldy-data/
+
+# Local workspace state and generated previews
+.bldy/HANDOFF.md
+.bldy/app-preview/
+.bldy/*.png
+.wrangler/
+macos/*.app/
+.env*
+!.env.example
+.dev.vars*

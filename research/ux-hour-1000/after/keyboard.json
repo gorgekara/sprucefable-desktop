@@ -1,0 +1,44 @@
+[
+  {
+    "engine": "chromium",
+    "key": "Tab",
+    "explicitTabIndex": false,
+    "first": "Skip to composer",
+    "reached": true
+  },
+  {
+    "engine": "chromium",
+    "key": "Alt+Tab",
+    "explicitTabIndex": false,
+    "first": "Skip to composer",
+    "reached": true
+  },
+  {
+    "engine": "chromium",
+    "key": "Tab",
+    "explicitTabIndex": true,
+    "first": "Skip to composer",
+    "reached": true
+  },
+  {
+    "engine": "webkit",
+    "key": "Tab",
+    "explicitTabIndex": false,
+    "first": "Skip to composer",
+    "reached": true
+  },
+  {
+    "engine": "webkit",
+    "key": "Alt+Tab",
+    "explicitTabIndex": false,
+    "first": "Skip to composer",
+    "reached": true
+  },
+  {
+    "engine": "webkit",
+    "key": "Tab",
+    "explicitTabIndex": true,
+    "first": "Skip to composer",
+    "reached": true
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "name": "sprucefable-x",
+  "private": true,
+  "scripts": {
+    "test": "node --test worker.test.cjs"
+  },
+  "devDependencies": {
+    "miniflare": "4.20260114.0"
+  }
+}

@@ -1,0 +1,127 @@
+:root {
+  --modal-backdrop: rgb(0 0 0 / 58%);
+  --modal-inset: 20px;
+  --modal-control: 32px;
+}
+html.light { --modal-backdrop: rgb(15 23 42 / 34%); }
+
+.modal-overlay,
+dialog.studio-modal::backdrop {
+  background: var(--modal-backdrop);
+  backdrop-filter: blur(3px);
+}
+.studio-modal {
+  color: var(--ink);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-modal);
+  border-radius: var(--radius-2xl, 16px);
+  overscroll-behavior: contain;
+  min-width: 0;
+}
+dialog.studio-modal {
+  margin: auto;
+  padding: var(--modal-inset);
+  border: 0;
+  max-width: calc(100vw - 32px);
+  max-height: 90dvh;
+  overflow: auto;
+}
+.studio-modal .modal-header,
+.studio-modal .modal-footer {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 14px var(--modal-inset);
+  line-height: 1.45;
+}
+.studio-modal .modal-header {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  padding-block: 11px;
+}
+.studio-modal .modal-title {
+  min-width: 0;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -.01em;
+  overflow-wrap: anywhere;
+}
+.studio-modal .modal-footer {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--border);
+}
+.studio-modal .modal-footer.between { justify-content: space-between; }
+dialog.studio-modal > .modal-header {
+  margin: calc(-1 * var(--modal-inset)) calc(-1 * var(--modal-inset)) 16px;
+}
+.studio-modal .modal-padded > .modal-footer,
+.studio-modal.modal-padded > .modal-footer,
+dialog.studio-modal > .modal-footer {
+  margin: 20px calc(-1 * var(--modal-inset)) calc(-1 * var(--modal-inset));
+}
+.studio-modal.modal-padded, .studio-modal .modal-padded { padding: var(--modal-inset); }
+.studio-modal button:is(.modal-button, .modal-close) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--modal-control);
+  padding: 6px 12px;
+  border-radius: var(--radius-lg, 8px);
+  color: var(--ink);
+  font-size: 12.5px;
+  line-height: 1.4;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 140ms, color 140ms;
+}
+.studio-modal button.modal-close {
+  width: var(--modal-control);
+  flex: none;
+  padding: 0;
+  color: var(--ink-muted);
+  margin-inline-end: -6px;
+}
+.studio-modal button.modal-button {
+  background: var(--bg-subtle);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+.studio-modal button:is(.modal-button,.modal-close):hover:not(:disabled) {
+  background: var(--bg-subtle-hover);
+  color: var(--ink);
+}
+.studio-modal button.modal-button.primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: none;
+  min-width: 72px;
+}
+.studio-modal button.modal-button.primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  color: var(--on-accent);
+}
+.studio-modal button.modal-button.danger { color: var(--danger); }
+.studio-modal button.modal-button.danger:hover:not(:disabled) {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.studio-modal button.modal-button.danger.primary,
+.studio-modal button.modal-button.danger.primary:hover:not(:disabled) {
+  background: var(--danger-solid);
+  color: white;
+}
+.studio-modal button:is(.modal-button,.modal-close):disabled { opacity: .45; cursor: default; }
+.studio-modal .modal-title:focus { box-shadow: none; }
+.studio-modal.modal-scroll { max-height: 90dvh; overflow-y: auto; }
+@media (max-width: 480px) {
+  :root { --modal-inset: 16px; }
+  .studio-modal .modal-footer.between { justify-content: flex-end; }
+  .studio-modal .modal-footer > div { max-width: 100%; flex-wrap: wrap; }
+}
+@media (pointer: coarse) {
+  :root { --modal-control: 44px; }
+}

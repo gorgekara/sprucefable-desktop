@@ -1,0 +1,330 @@
+{
+  "directives": [
+    {
+      "kind": "override",
+      "text": "Give me options before moving forward.",
+      "history": [
+        "Just build it. Don't ask me any questions."
+      ],
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "kind": "override",
+      "text": "Show options for the layout.",
+      "history": [
+        "Just build it. Don't ask me any questions."
+      ],
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "kind": "override",
+      "text": "Ask me questions about the requirements first.",
+      "history": [
+        "Just build it. Don't ask me any questions."
+      ],
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "kind": "override",
+      "text": "Let me choose the database.",
+      "history": [
+        "Just build it. Don't ask me any questions."
+      ],
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "kind": "override",
+      "text": "Ask me before making any changes.",
+      "history": [
+        "Just build it. Don't ask me any questions."
+      ],
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "kind": "override",
+      "text": "Stop and wait for my decision on the next step.",
+      "history": [
+        "Just build it. Don't ask me any questions."
+      ],
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "kind": "override",
+      "text": "Can you give me three options to pick from?",
+      "history": [
+        "Just build it. Don't ask me any questions."
+      ],
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "kind": "override",
+      "text": "Please ask a few clarifying questions first.",
+      "history": [
+        "Just build it. Don't ask me any questions."
+      ],
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "kind": "override",
+      "text": "Check with me before you proceed.",
+      "history": [
+        "Just build it. Don't ask me any questions."
+      ],
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "kind": "override",
+      "text": "Pause for approval after the plan.",
+      "history": [
+        "Just build it. Don't ask me any questions."
+      ],
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "kind": "override",
+      "text": "I changed my mind. Ask which version I prefer.",
+      "history": [
+        "Just build it. Don't ask me any questions."
+      ],
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "kind": "override",
+      "text": "This time I want to decide. Show me the alternatives first.",
+      "history": [
+        "Just build it. Don't ask me any questions."
+      ],
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "kind": "neutral or negated",
+      "text": "What does the setting called ‘one-shot’ mean?",
+      "history": [],
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "kind": "neutral or negated",
+      "text": "Explain the phrase ‘just build it’ in the guide.",
+      "history": [],
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "kind": "neutral or negated",
+      "text": "The empty state should read “No questions yet”.",
+      "history": [],
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "kind": "neutral or negated",
+      "text": "Do not decide for me. Ask first.",
+      "history": [],
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "kind": "direct",
+      "text": "Go with your recommendation and finish the update.",
+      "history": [],
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "kind": "direct",
+      "text": "Don't ask me questions. Handle this end to end.",
+      "history": [],
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "kind": "direct",
+      "text": "Decide for me and implement it.",
+      "history": [],
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "kind": "direct",
+      "text": "Just build it.",
+      "history": [],
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ],
+  "evidence": [
+    {
+      "text": "The settings migration still needs a staging run.",
+      "expected": true,
+      "actual": true,
+      "quoted": "The settings migration still needs a staging run.",
+      "pass": true
+    },
+    {
+      "text": "Checks passed. Mobile checkout remains untested.",
+      "expected": true,
+      "actual": true,
+      "quoted": "Mobile checkout remains untested.",
+      "pass": true
+    },
+    {
+      "text": "Which of the two budgets should I use?",
+      "expected": true,
+      "actual": true,
+      "quoted": "Which of the two budgets should I use?",
+      "pass": true
+    },
+    {
+      "text": "The release is blocked by a missing icon.",
+      "expected": true,
+      "actual": true,
+      "quoted": "The release is blocked by a missing icon.",
+      "pass": true
+    },
+    {
+      "text": "The last scenario failed twice.",
+      "expected": true,
+      "actual": true,
+      "quoted": "The last scenario failed twice.",
+      "pass": true
+    },
+    {
+      "text": "Waiting for your approval before going ahead.",
+      "expected": true,
+      "actual": true,
+      "quoted": "Waiting for your approval before going ahead.",
+      "pass": true
+    },
+    {
+      "text": "I haven't checked the keyboard shortcuts yet.",
+      "expected": true,
+      "actual": true,
+      "quoted": "I haven't checked the keyboard shortcuts yet.",
+      "pass": true
+    },
+    {
+      "text": "I was unable to open the settings page.",
+      "expected": true,
+      "actual": true,
+      "quoted": "I was unable to open the settings page.",
+      "pass": true
+    },
+    {
+      "text": "The sign-in button is broken on mobile.",
+      "expected": true,
+      "actual": true,
+      "quoted": "The sign-in button is broken on mobile.",
+      "pass": true
+    },
+    {
+      "text": "The only outstanding task is to rerun the export.",
+      "expected": true,
+      "actual": true,
+      "quoted": "The only outstanding task is to rerun the export.",
+      "pass": true
+    },
+    {
+      "text": "All checks passed.",
+      "expected": false,
+      "actual": false,
+      "quoted": null,
+      "pass": true
+    },
+    {
+      "text": "I verified checkout in WebKit and Chromium.",
+      "expected": false,
+      "actual": false,
+      "quoted": null,
+      "pass": true
+    },
+    {
+      "text": "The missing icon was restored and the build passed.",
+      "expected": false,
+      "actual": false,
+      "quoted": null,
+      "pass": true
+    },
+    {
+      "text": "The migration is complete. No further action is required.",
+      "expected": false,
+      "actual": false,
+      "quoted": null,
+      "pass": true
+    },
+    {
+      "text": "The editor is no longer blocked by the missing setting.",
+      "expected": false,
+      "actual": false,
+      "quoted": null,
+      "pass": true
+    },
+    {
+      "text": "The build was blocked by a typo. I fixed it and verified the result.",
+      "expected": false,
+      "actual": false,
+      "quoted": null,
+      "pass": true
+    },
+    {
+      "text": "I couldn't run it at first. The rerun passed.",
+      "expected": false,
+      "actual": false,
+      "quoted": null,
+      "pass": true
+    },
+    {
+      "text": "No next steps are required.",
+      "expected": false,
+      "actual": false,
+      "quoted": null,
+      "pass": true
+    },
+    {
+      "text": "The label now reads ‘Pending review’. The copy change is live.",
+      "expected": false,
+      "actual": false,
+      "quoted": null,
+      "pass": true
+    },
+    {
+      "text": "We changed the tooltip to explain what happens next. Done.",
+      "expected": false,
+      "actual": false,
+      "quoted": null,
+      "pass": true
+    }
+  ]
+}
