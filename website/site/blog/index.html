@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#1c172a" />
+    <meta name="theme-color" content="#080f20" />
     <title>SpruceFable blog — AI coding guides for Mac</title>
     <meta
       name="description"
-      content="Hands-on guides to working with AI coding agents on a Mac. Learn how to write a handoff, work on two branches at once and review generated code."
+      content="Short SpruceFable guides for Mac. Find keyboard shortcuts, steer a running agent, review changes, schedule checks and recover work."
     />
     <link rel="canonical" href="https://sprucefable.com/blog/" />
     <link rel="icon" href="/assets/mark.svg" />
@@ -17,30 +17,24 @@
     />
     <meta
       property="og:description"
-      content="Hands-on guides to working with AI coding agents on a Mac. Learn how to write a handoff, work on two branches at once and review generated code."
+      content="Short SpruceFable guides for Mac. Find keyboard shortcuts, steer a running agent, review changes, schedule checks and recover work."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://sprucefable.com/blog/" />
     <meta property="og:site_name" content="SpruceFable" />
     <meta
       property="og:image"
-      content="https://sprucefable.com/assets/lookout-preview.jpg"
+      content="https://sprucefable.com/assets/workspace-preview.jpg"
     />
     <meta
       property="og:image:alt"
-      content="SpruceFable’s Mac workspace beneath a sunset sky and a forest lookout tower"
+      content="The Mac app for coding agents. SpruceFable, an open-source workspace for Codex and Antigravity."
     />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="robots" content="max-image-preview:large" />
-    <link
-      rel="preload"
-      href="/assets/fraunces.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
+
     <link
       rel="preload"
       href="/assets/dm.woff2"
@@ -49,6 +43,7 @@
       crossorigin
     />
     <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/docs.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -56,7 +51,7 @@
           {
             "@type": "Blog",
             "name": "SpruceFable blog",
-            "description": "Hands-on guides to working with AI coding agents on a Mac. Learn how to write a handoff, work on two branches at once and review generated code.",
+            "description": "Short SpruceFable guides for Mac. Find keyboard shortcuts, steer a running agent, review changes, schedule checks and recover work.",
             "url": "https://sprucefable.com/blog/",
             "publisher": {
               "@type": "Organization",
@@ -69,19 +64,73 @@
               "itemListElement": [
                 {
                   "@type": "ListItem",
-                  "position": 1,
+                  "name": "Mac shortcuts and slash commands",
+                  "url": "https://sprucefable.com/blog/mac-shortcuts/",
+                  "position": 1
+                },
+                {
+                  "@type": "ListItem",
+                  "name": "Steer the fix or queue the next task?",
+                  "url": "https://sprucefable.com/blog/steer-or-queue/",
+                  "position": 2
+                },
+                {
+                  "@type": "ListItem",
+                  "name": "Find the thread you meant to come back to",
+                  "url": "https://sprucefable.com/blog/find-a-thread/",
+                  "position": 3
+                },
+                {
+                  "@type": "ListItem",
+                  "name": "Report a bug with your voice and a screenshot",
+                  "url": "https://sprucefable.com/blog/voice-and-markup/",
+                  "position": 4
+                },
+                {
+                  "@type": "ListItem",
+                  "name": "Tune the workspace before a long coding session",
+                  "url": "https://sprucefable.com/blog/workspace-settings/",
+                  "position": 5
+                },
+                {
+                  "@type": "ListItem",
+                  "name": "Give a specialist one rule worth remembering",
+                  "url": "https://sprucefable.com/blog/expert-playbooks/",
+                  "position": 6
+                },
+                {
+                  "@type": "ListItem",
+                  "name": "Run a check once, for an hour or every morning",
+                  "url": "https://sprucefable.com/blog/background-checks/",
+                  "position": 7
+                },
+                {
+                  "@type": "ListItem",
+                  "name": "Undo one file and keep the conversation",
+                  "url": "https://sprucefable.com/blog/restore-files/",
+                  "position": 8
+                },
+                {
+                  "@type": "ListItem",
+                  "name": "Check the X queue before posting a release note",
+                  "url": "https://sprucefable.com/blog/orbit-x-queue/",
+                  "position": 9
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 10,
                   "name": "How to hand off a coding task from Codex to Antigravity",
                   "url": "https://sprucefable.com/blog/agent-handoffs/"
                 },
                 {
                   "@type": "ListItem",
-                  "position": 2,
+                  "position": 11,
                   "name": "How to run two AI agents in parallel with Git worktrees",
                   "url": "https://sprucefable.com/blog/git-worktrees/"
                 },
                 {
                   "@type": "ListItem",
-                  "position": 3,
+                  "position": 12,
                   "name": "How to review AI-generated code before you commit",
                   "url": "https://sprucefable.com/blog/review-ai-code/"
                 }
@@ -109,36 +158,75 @@
       }
     </script>
   </head>
-  <body class="doc collection">
+  <body class="doc collection journal">
     <a class="skip" href="#content">Skip to content</a>
     <header>
-      <a class="brand" href="/"
-        ><svg aria-hidden="true"><use href="/assets/woodland.svg#grove" /></svg
-        >SpruceFable</a
-      >
+      <a class="brand" href="/"><img src="/assets/mark.svg" alt="" width="36" height="36">SpruceFable</a>
       <nav aria-label="Main">
-        <a href="/#features">Features</a><a href="/#experts">Experts</a
+        <a href="/#details">Features</a><a href="/#experts">Experts</a
         ><a href="/blog/" aria-current="page">Blog</a
         ><a href="/compare/">Compare</a><a href="/#faq">FAQ</a>
       </nav>
-      <a class="guide" href="/#workspace">Try the demo</a>
+      <a class="repo" href="https://github.com/gorgekara/sprucefable-desktop">GitHub <svg aria-hidden="true"><use href="/assets/tools.svg#ArrowUpRight"/></svg></a>
     </header>
     <main id="content">
-      <div class="cover">
-        <h1>SpruceFable blog</h1>
-        <p>
-          Follow one offline search bug from a failing query to a reviewed
-          patch. Each guide uses Trailhead, the sample hiking app in our browser
-          demo.
-        </p>
+      <div class="journal-intro">
+        <div>
+          <h1>How SpruceFable works.</h1>
+          <p>Short guides to the Mac app, from the first prompt to the final commit.</p>
+          <a class="reference" href="/blog/mac-shortcuts/">Mac shortcuts and slash commands</a>
+        </div>
+        <a class="stash" href="/blog/steer-or-queue/#stash">
+          <span class="key-pair" aria-hidden="true"><kbd><span>⌃</span>control</kbd><kbd>S</kbd></span>
+          <span>Stash a draft with Control + S</span>
+        </a>
       </div>
+      <div class="guide-list">
+        <a href="/blog/steer-or-queue/">
+          <span class="keys" aria-hidden="true"><kbd>⌥</kbd> <kbd>Return</kbd></span>
+          <div><h2>Steer the fix or queue the next task?</h2><p>Correct a running agent, ask a side question with /btw, and stash a half-written prompt without losing its attachments.</p></div>
+          <svg aria-hidden="true"><use href="/assets/tools.svg#ArrowRight"/></svg>
+        </a>
+        <a href="/blog/find-a-thread/">
+          <span class="keys" aria-hidden="true"><kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>F</kbd></span>
+          <div><h2>Find the thread you meant to come back to</h2><p>Sort projects and threads independently, pin a conversation, find a line in a long reply and recover an archived thread.</p></div>
+          <svg aria-hidden="true"><use href="/assets/tools.svg#ArrowRight"/></svg>
+        </a>
+        <a href="/blog/voice-and-markup/">
+          <span class="keys" aria-hidden="true"><kbd>⌥</kbd> <kbd>Space</kbd></span>
+          <div><h2>Report a bug with your voice and a screenshot</h2><p>Dictate a draft, talk hands-free, compare image variants and send a marked-up screenshot to the right conversation.</p></div>
+          <svg aria-hidden="true"><use href="/assets/tools.svg#ArrowRight"/></svg>
+        </a>
+        <a href="/blog/workspace-settings/">
+          <span class="keys" aria-hidden="true"><kbd>⌘</kbd> <kbd>,</kbd></span>
+          <div><h2>Tune the workspace before a long coding session</h2><p>Adjust theme colors, try live CSS changes, set a low quota warning and keep a long thread useful as its context fills up.</p></div>
+          <svg aria-hidden="true"><use href="/assets/tools.svg#ArrowRight"/></svg>
+        </a>
+        <a href="/blog/expert-playbooks/">
+          <span class="keys" aria-hidden="true"><kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>E</kbd></span>
+          <div><h2>Give a specialist one rule worth remembering</h2><p>Preview expert matches, compare Solo, Auto and Deep panel, and save a project decision where the next reviewer can find it.</p></div>
+          <svg aria-hidden="true"><use href="/assets/tools.svg#ArrowRight"/></svg>
+        </a>
+        <a href="/blog/background-checks/">
+          <span class="keys" aria-hidden="true"><kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>A</kbd></span>
+          <div><h2>Run a check once, for an hour or every morning</h2><p>Choose between a background task, a timed loop and an automation. Find the pass that failed and turn a useful check into a slash command.</p></div>
+          <svg aria-hidden="true"><use href="/assets/tools.svg#ArrowRight"/></svg>
+        </a>
+        <a href="/blog/restore-files/">
+          <span class="keys" aria-hidden="true"><code>/rewind</code></span>
+          <div><h2>Undo one file and keep the conversation</h2><p>Compare a checkpoint with your working copy, choose individual files to restore and check what will go into the next Git commit.</p></div>
+          <svg aria-hidden="true"><use href="/assets/tools.svg#ArrowRight"/></svg>
+        </a>
+        <a href="/blog/orbit-x-queue/">
+          <span class="keys" aria-hidden="true">Orbit X</span>
+          <div><h2>Check the X queue before posting a release note</h2><p>Read today’s Orbit X schedule, check an account’s writing voice and choose where a release post will wait for its publishing time.</p></div>
+          <svg aria-hidden="true"><use href="/assets/tools.svg#ArrowRight"/></svg>
+        </a>
+      </div>
+      <h2 class="more-reading">One bug, three guides.</h2>
+      <p>Follow a search bug in Trailhead, a sample hiking app, from handoff to code review.</p>
       <div class="stories">
         <a href="/blog/agent-handoffs/">
-          <div class="stamp">
-            <svg aria-hidden="true">
-              <use href="/assets/woodland.svg#book" />
-            </svg>
-          </div>
           <h2>How to hand off a coding task from Codex to Antigravity</h2>
           <p>
             Write a project handoff that tells the next agent what changed, what
@@ -147,11 +235,6 @@
           </p>
         </a>
         <a href="/blog/git-worktrees/">
-          <div class="stamp">
-            <svg aria-hidden="true">
-              <use href="/assets/woodland.svg#fork" />
-            </svg>
-          </div>
           <h2>How to run two AI agents in parallel with Git worktrees</h2>
           <p>
             Give each coding agent a separate checkout, test two changes side by
@@ -160,11 +243,6 @@
           </p>
         </a>
         <a href="/blog/review-ai-code/">
-          <div class="stamp">
-            <svg aria-hidden="true">
-              <use href="/assets/woodland.svg#glass" />
-            </svg>
-          </div>
           <h2>How to review AI-generated code before you commit</h2>
           <p>
             Walk through an offline search bug, catch a misleading test result
@@ -172,30 +250,10 @@
           </p>
         </a>
       </div>
-      <section class="how">
-        <h2>Where should I start?</h2>
-        <p>
-          If a task keeps stalling when you change models, start with the
-          handoff template. If two tasks need the same repository, use the
-          worktree walkthrough to give each one a separate folder. For a quick
-          exercise, open
-          <a href="/?demo=trail#workspace">the search example</a> and try to
-          find Peña Ridge by typing “pena”. The review guide shows how to catch
-          the missing test.
-        </p>
-        <p>
-          Still choosing a workspace?
-          <a href="/compare/"
-            >Compare SpruceFable with Codex CLI and Claude Code</a
-          >.
-        </p>
-      </section>
+
     </main>
     <footer>
-      <a class="brand" href="/"
-        ><svg aria-hidden="true"><use href="/assets/woodland.svg#grove" /></svg
-        >SpruceFable</a
-      >
+      <a class="brand" href="/"><img src="/assets/mark.svg" alt="" width="36" height="36">SpruceFable</a>
       <a href="/blog/">Blog</a><a href="/compare/">Compare</a
       ><a href="/setup/">X setup</a><a href="/privacy/">Privacy</a>
     </footer>

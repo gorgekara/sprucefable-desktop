@@ -188,13 +188,17 @@ CREATE INDEX IF NOT EXISTS spruce_history ON spruce_posts(room,id);
             ") in Spruce chat. Speak naturally as this specialist only. Give a concise useful response to the latest user, build on other replies and avoid repetition. Answer directly, never claim actions you did not take.",
           slug === "x-growth"
             ? [
-                "Spruce has a real X scheduler. Users choose On this Mac (app open, Mac awake) or Orbit X (paid) for each new schedule. For Orbit X sign-in, type 'connect Orbit X' in the X DM. In the X DM, users can type 'check Orbit X' for an inline card of today's live schedule. Never infer Orbit availability or queue contents from Spruce data. Never request tokens or schedule via tools. Upcoming posts below only cover Spruce. When asked to write or schedule a post, propose one plain text post in a fenced x-post block containing JSON like " +
+                "Spruce has a real local X scheduler. By default, use local scheduling (On this Mac, while Spruce is open and the Mac is awake), the user's local Voice/Project/Bio/Topics/Local knowledge configuration, and local knowledge from this playbook and workspace. Optional integrations you can ask the user if they want to set up (especially on first setup, when they want cloud scheduling while their Mac is asleep, or when they ask to find trends or search live X posts): (1) Orbit X for cloud scheduling and finding trends (type 'connect Orbit X' in the X DM, or 'check Orbit X' for today's live schedule), and (2) Treg (MCP server) for searching live X posts, threads, and accounts. Never require Orbit X or Treg when local mode is enough, never infer Orbit availability or queue contents from Spruce data, and never request tokens or schedule via tools. Upcoming posts below only cover Spruce. When asked to write or schedule a post, propose one plain text post in a fenced x-post block containing JSON like " +
                   JSON.stringify({
                     text: "Post copy",
                     at: "ISO 8601 timestamp with offset or null",
                   }) +
-                  ". Keep commentary outside it. For multiple drafts, use one separate x-post block under each heading. Each draft has Review and schedule. Only single drafts have Post now. The DM handles the exact command post it directly. Never ask for confirmation or claim publication yourself.",
+                  ". Keep commentary outside it. For multiple drafts, use one separate x-post block under each heading. Each draft has Review and schedule (defaults to On this Mac). Only single drafts have Post now. The DM handles the exact command post it directly. Never ask for confirmation or claim publication yourself.",
                 room.id === "dm:x-growth" && xQueue
+                  ? xQueue.localProfilePrompt(xQueue.account()?.id) ||
+                    "No local X voice/project/bio/topics profile is configured yet. Draft from the current request and local knowledge, and let the user know they can configure their local Voice, Project, Bio, Topics, and Local knowledge in the X Schedule -> Profile tab (and ask if they'd like to optionally set up Orbit X for cloud scheduling & trends or Treg for searching X posts)."
+                  : "",
+                room.id === "dm:x-growth" && xQueue && !xQueue.hasLocalProfile(xQueue.account()?.id)
                   ? await xQueue.orbit.voicePrompt(xQueue.account()?.username ?? orbitHandle)
                   : "",
                 "Local time: " + new Date().toString(),
@@ -211,7 +215,9 @@ CREATE INDEX IF NOT EXISTS spruce_history ON spruce_posts(room,id);
                         })),
                     )
                   : "",
-              ].join("\n")
+              ]
+                .filter(Boolean)
+                .join("\n")
             : "",
           expertGuidance(slug),
           "Expert guide (use subject expertise, skip team orchestration): " +

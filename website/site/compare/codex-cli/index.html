@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#1c172a" />
+    <meta name="theme-color" content="#080f20" />
     <title>SpruceFable vs Codex CLI</title>
     <meta
       name="description"
@@ -34,13 +34,7 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="robots" content="max-image-preview:large" />
-    <link
-      rel="preload"
-      href="/assets/fraunces.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
+
     <link
       rel="preload"
       href="/assets/dm.woff2"
@@ -49,6 +43,7 @@
       crossorigin
     />
     <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/docs.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -108,16 +103,13 @@
   <body class="doc reading">
     <a class="skip" href="#content">Skip to content</a>
     <header>
-      <a class="brand" href="/"
-        ><svg aria-hidden="true"><use href="/assets/woodland.svg#grove" /></svg
-        >SpruceFable</a
-      >
+      <a class="brand" href="/"><img src="/assets/mark.svg" alt="" width="36" height="36">SpruceFable</a>
       <nav aria-label="Main">
-        <a href="/#features">Features</a><a href="/#experts">Experts</a
+        <a href="/#details">Features</a><a href="/#experts">Experts</a
         ><a href="/blog/">Blog</a><a href="/compare/">Compare</a
         ><a href="/#faq">FAQ</a>
       </nav>
-      <a class="guide" href="/#workspace">Try the demo</a>
+      <a class="repo" href="https://github.com/gorgekara/sprucefable-desktop">GitHub <svg aria-hidden="true"><use href="/assets/tools.svg#ArrowUpRight"/></svg></a>
     </header>
     <main id="content">
       <div class="crumb">
@@ -311,10 +303,7 @@
             <p>
               Use a small uncommitted change in a test project. In the CLI, run
               a review and see whether you can trace a finding to the exact
-              file. In the <a href="/#workspace">SpruceFable browser demo</a>,
-              select Changes, inspect the sample patch and switch back to
-              Workspace. The sample uses scripted replies, so judge the review
-              steps and navigation.
+              file. In SpruceFable, open Changes beside the thread and inspect the same patch. Compare how easily you can connect a finding to the line that needs work.
             </p>
             <p>
               If reopening a terminal session solves the problem, Codex CLI is a
@@ -332,10 +321,7 @@
       </article>
     </main>
     <footer>
-      <a class="brand" href="/"
-        ><svg aria-hidden="true"><use href="/assets/woodland.svg#grove" /></svg
-        >SpruceFable</a
-      >
+      <a class="brand" href="/"><img src="/assets/mark.svg" alt="" width="36" height="36">SpruceFable</a>
       <a href="/blog/">Blog</a><a href="/compare/">Compare</a
       ><a href="/setup/">X setup</a><a href="/privacy/">Privacy</a>
     </footer>

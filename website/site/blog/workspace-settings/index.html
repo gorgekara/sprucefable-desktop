@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#080f20" />
+    <title>
+      Tune the workspace before a long coding session | SpruceFable
+    </title>
+    <meta
+      name="description"
+      content="Adjust theme colors, try live CSS changes, set a low quota warning and keep a long thread useful as its context fills up."
+    />
+    <link rel="canonical" href="https://sprucefable.com/blog/workspace-settings/" />
+    <link rel="icon" href="/assets/mark.svg" />
+    <meta
+      property="og:title"
+      content="Tune the workspace before a long coding session | SpruceFable"
+    />
+    <meta
+      property="og:description"
+      content="Adjust theme colors, try live CSS changes, set a low quota warning and keep a long thread useful as its context fills up."
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://sprucefable.com/blog/workspace-settings/"
+    />
+    <meta property="og:site_name" content="SpruceFable" />
+    <meta
+      property="og:image"
+      content="https://sprucefable.com/assets/workspace-preview.jpg"
+    />
+    <meta
+      property="og:image:alt"
+      content="The Mac app for coding agents. SpruceFable for Mac."
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="robots" content="max-image-preview:large" />
+
+    <link
+      rel="preload"
+      href="/assets/dm.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/docs.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "url": "https://sprucefable.com/blog/workspace-settings/",
+            "mainEntityOfPage": "https://sprucefable.com/blog/workspace-settings/",
+            "headline": "Tune the workspace before a long coding session",
+            "description": "Adjust theme colors, try live CSS changes, set a low quota warning and keep a long thread useful as its context fills up.",
+            "author": {
+              "@type": "Organization",
+              "@id": "https://sprucefable.com/#publisher",
+              "name": "SpruceFable",
+              "url": "https://sprucefable.com/"
+            },
+            "publisher": {
+              "@id": "https://sprucefable.com/#publisher"
+            },
+            "datePublished": "2026-12-25",
+            "dateModified": "2026-12-25",
+            "inLanguage": "en",
+            "image": "https://sprucefable.com/assets/workspace-preview.jpg",
+            "isPartOf": {
+              "@type": "Blog",
+              "url": "https://sprucefable.com/blog/",
+              "name": "SpruceFable blog"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "SpruceFable",
+                "item": "https://sprucefable.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blog",
+                "item": "https://sprucefable.com/blog/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Tune the workspace before a long coding session",
+                "item": "https://sprucefable.com/blog/workspace-settings/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="doc reading">
+    <a class="skip" href="#content">Skip to content</a>
+    <header>
+      <a class="brand" href="/"><img src="/assets/mark.svg" alt="" width="36" height="36">SpruceFable</a>
+      <nav aria-label="Main">
+        <a href="/#details">Features</a><a href="/#experts">Experts</a
+        ><a href="/blog/">Blog</a><a href="/compare/">Compare</a
+        ><a href="/#faq">FAQ</a>
+      </nav>
+      <a class="repo" href="https://github.com/gorgekara/sprucefable-desktop">GitHub <svg aria-hidden="true"><use href="/assets/tools.svg#ArrowUpRight"/></svg></a>
+    </header>
+    <main id="content">
+      <div class="crumb">
+        <a href="/">Home</a><span>/</span><a href="/blog/">Blog</a>
+      </div>
+      <article>
+        <h1>Tune the workspace before a long coding session</h1>
+        <p class="byline">By SpruceFable · <time datetime="2026-12-25">December 25, 2026</time></p>
+        <div class="reader">
+          <aside aria-label="On this page">
+            <details open>
+              <summary>On this page</summary>
+              <a href="#quota">Leave room to finish the turn</a>
+              <a href="#context">Keep the test case when you compact</a>
+              <a href="#theme">Make an accent color easier to read</a>
+              <a href="#developer">Try a source edit in Developer Mode</a>
+            </details>
+          </aside>
+          <div class="prose">
+            <p class="lead">Two percentages can interrupt a long session. One measures how much of the provider’s allowance remains. The other measures how much of the model’s context window you’ve filled. They call for different decisions.</p>
+            <table>
+              <caption>Three places to check before switching models</caption>
+              <thead><tr><th scope="col">Situation</th><th scope="col">What to do</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Provider quota</th><td>Open <strong>Settings → Quota &amp; usage</strong> to set a warning based on the remaining allowance.</td></tr>
+                <tr><th scope="row">Context window</th><td>Open the context meter in the thread. Summarize older work with <code>/compact</code> or set an automatic threshold in General.</td></tr>
+                <tr><th scope="row">Estimated cost</th><td>Use <code>/cost</code> for this thread. Press <kbd>Command + Shift + U</kbd> for usage across projects.</td></tr>
+              </tbody>
+            </table>
+            <h2 id="quota">Leave room to finish the turn</h2>
+            <p>The low quota warning defaults to 20% remaining. Pick a threshold from 5% to 50%, or choose Off. The lowest current limit reported by the provider can trigger the warning, so read the label to see which limit is running low.</p>
+            <figure><img src="/assets/usage.webp" width="872" height="330" loading="lazy" alt="Weekly limit at 12 percent with an option to switch to Antigravity"><figcaption>The warning offers a choice. Dismiss it to keep the current provider.</figcaption></figure>
+            <p>If another connected provider is available, wait for the turn to finish before switching. Check the selected model and reasoning effort afterward. Use <code>/model</code> and <code>/effort</code> when changing either from the keyboard.</p>
+            <p>In Usage &amp; Stats, set a time range and decide whether to include archived work. Export the timeline as CSV for a spreadsheet or take the full JSON snapshot. Use the API value as an estimate and check your provider for billing.</p>
+            <h2 id="context">Keep the test case when you compact</h2>
+            <p>Try <code>/compact Keep the Peña Ridge fixture, the failing query and the offline restart test.</code> The focus tells the summary what you still need. You can search older messages afterward. Compaction doesn’t replenish provider quota.</p>
+            <p>For an ongoing thread, enable <strong>Auto-compact context</strong> in General and choose a threshold. For a change of model or teammate, record the unfinished test in a <a href="/blog/agent-handoffs/">handoff</a>.</p>
+            <h2 id="theme">Make an accent color easier to read</h2>
+            <p>Open <strong>Settings → Appearance</strong>. Start with a light or dark preset. Adjust the accent, corner radius and optional canvas glow. In <strong>Custom palette &amp; JSON</strong>, compare the primary text against both the canvas and the card surface. A color that works on one may disappear on the other.</p>
+            <p>Export the theme before replacing custom colors. Import the JSON to reuse it or pick <strong>Reset default</strong> to return to the starting palette.</p>
+            <h2 id="developer">Try a source edit in Developer Mode</h2>
+            <p>In a developer build, go to <strong>Settings → General → Developer Mode</strong>. Save pending edits and finish with attachments first. Switching reloads the window once. Running tasks continue.</p>
+            <figure><img src="/assets/tweak.webp" width="848" height="584" loading="lazy" alt="Developer Mode switch and an example CSS color edit"><figcaption>The CSS is an example of a source edit. The switch enables live updates.</figcaption></figure>
+            <p>Edit the interface source and save to see the result in the app. Restarting the server turns live updates off. Use Git to review the edits you made on disk.</p>
+            <div class="next"><strong>Read next</strong><a href="/blog/expert-playbooks/">Give a specialist one rule worth remembering</a></div>
+          </div>
+        </div>
+      </article>
+    </main>
+    <footer>
+      <a class="brand" href="/"><img src="/assets/mark.svg" alt="" width="36" height="36">SpruceFable</a>
+      <a href="/blog/">Blog</a><a href="/compare/">Compare</a
+      ><a href="/setup/">X setup</a><a href="/privacy/">Privacy</a>
+    </footer>
+  </body>
+</html>

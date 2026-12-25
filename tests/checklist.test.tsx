@@ -86,3 +86,14 @@ test("one expert card keeps the checklist and expert controls independent", asyn
   click('[data-live-todo-checklist="completed"] button');
   assert.ok(main.querySelector('[data-live-todo-checklist="expanded"]'));
 });
+
+test("the waiting chat shows the owner even if an older checklist has focus", async () => {
+  const { renderToStaticMarkup } = await import("react-dom/server");
+  const { LiveTurnStatus } = await import("../src/client/components/LiveTodoChecklist.js");
+  const html = renderToStaticMarkup(<LiveTurnStatus
+    plan={{ threadId: "t", messageId: "m", source: "provider", focus: "Preparing", steps: [], startedAt: "", updatedAt: "" }}
+    livePhase="Waiting for “Design settings” to finish editing"
+  />);
+  assert.match(html, /role="status"[^>]*>Waiting for “Design settings” to finish editing/);
+  assert.doesNotMatch(html, /Preparing/);
+});

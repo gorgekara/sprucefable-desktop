@@ -1,6 +1,6 @@
 import { useSidebarSize, SidebarGrip } from "./SidebarSize";
 import { SidebarSort, readSidebarOrder } from "./SidebarSort";
-import { ProjectThreads } from "./ProjectThreads";
+import { ProjectThreads, type DraggingThreadInfo } from "./ProjectThreads";
 import { ProjectIcon } from "./ProjectIcon";
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -193,6 +193,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
   }, [usageOpen, open]);
 
   const [projectMenuOpen, setProjectMenuOpen] = useState(false);
+  const [draggingThread, setDraggingThread] = useState<DraggingThreadInfo | null>(null);
+  const [singleDropZone, setSingleDropZone] = useState<"pinned" | "unpinned" | null>(null);
   const [projectQuery, setProjectQuery] = useState("");
   const [projectHighlightIdx, setProjectHighlightIdx] = useState(0);
   const [projectMenuStyle, setProjectMenuStyle] = useState<React.CSSProperties | null>(null);
@@ -985,11 +987,36 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 const isRenaming = renamingThreadId === t.id;
                 const forumMeta = forumByThread[t.id];
 
+                const isDragging = draggingThread?.id === t.id;
+                const canDrag = !isRenaming && Boolean(onTogglePinThread);
+
                 return (
                   <div
                     key={t.id}
                     role="listitem"
                     data-selected={selected ? "true" : undefined}
+                    draggable={canDrag}
+                    onDragStart={
+                      canDrag
+                        ? (e) => {
+                            e.dataTransfer.effectAllowed = "move";
+                            e.dataTransfer.setData("text/plain", t.id);
+                            setDraggingThread({
+                              id: t.id,
+                              pinned: Boolean(t.pinned),
+                              projectId: t.projectId,
+                            });
+                          }
+                        : undefined
+                    }
+                    onDragEnd={
+                      canDrag
+                        ? () => {
+                            setDraggingThread(null);
+                            setSingleDropZone(null);
+                          }
+                        : undefined
+                    }
                     onContextMenu={(e) => {
                       e.preventDefault();
                       setRowMenuState({
@@ -1006,7 +1033,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       selected
                         ? "text-[var(--ink)] font-medium"
                         : "text-[var(--ink-secondary)] hover:text-[var(--ink)]"
-                    }`}
+                    } ${isDragging ? "opacity-45" : ""}`}
                   >
                     {isRenaming ? (
                       <form
@@ -1201,19 +1228,45 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   renderActive={renderThreadRow}
                   editProject={onManageProjectFolders}
                   select={onSelectGrouped}
+                  draggingThread={draggingThread}
+                  onDragStartThread={setDraggingThread}
+                  onDragEndThread={() => setDraggingThread(null)}
+                  onTogglePinActiveThread={onTogglePinThread}
+                  onNotify={onNotify}
                 />;
               }
 
-              const sections: Array<{ key: string; label?: string; listLabel: string; items: Thread[] }> = [];
-              if (pinnedThreads.length > 0) {
-                sections.push({
-                  key: "__pinned__",
-                  listLabel: "Pinned threads",
-                  items: pinnedThreads,
-                });
-              }
+              const handleSingleDragOver = (zone: "pinned" | "unpinned", e: React.DragEvent) => {
+                if (!draggingThread) return;
+                const valid = zone === "pinned" ? !draggingThread.pinned : draggingThread.pinned;
+                if (!valid) return;
+                e.preventDefault();
+                e.dataTransfer.dropEffect = "move";
+                if (singleDropZone !== zone) setSingleDropZone(zone);
+              };
+
+              const handleSingleDragLeave = (zone: "pinned" | "unpinned", e: React.DragEvent) => {
+                if (e.currentTarget.contains(e.relatedTarget as Node | null)) return;
+                if (singleDropZone === zone) setSingleDropZone(null);
+              };
+
+              const handleSingleDrop = (zone: "pinned" | "unpinned", e: React.DragEvent) => {
+                if (!draggingThread || !onTogglePinThread) return;
+                const targetPinned = zone === "pinned";
+                if (draggingThread.pinned === targetPinned) return;
+                e.preventDefault();
+                const target = threads.find((th) => th.id === draggingThread.id);
+                setDraggingThread(null);
+                setSingleDropZone(null);
+                if (target) void onTogglePinThread(target);
+              };
+
+              const showPinnedDropPlaceholder =
+                pinnedThreads.length === 0 && Boolean(draggingThread && !draggingThread.pinned);
+
+              const unpinnedSections: Array<{ key: string; label?: string; listLabel: string; items: Thread[] }> = [];
               for (const g of sectionGroups) {
-                sections.push({
+                unpinnedSections.push({
                   key: `sec:${g.name}`,
                   label: g.name,
                   listLabel: `${g.name} threads`,
@@ -1221,43 +1274,95 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 });
               }
               if (unsectionedThreads.length > 0) {
-                sections.push({
+                unpinnedSections.push({
                   key: "__threads__",
                   label: "Threads",
                   listLabel: "Threads",
                   items: unsectionedThreads,
                 });
               }
+              const totalSections = (pinnedThreads.length > 0 ? 1 : 0) + unpinnedSections.length;
 
               return (
                 <>
-                  {sections.map((sec, idx) => {
-                    const showSectionHeading =
-                      sec.label && (sections.length > 1 || sec.key !== "__threads__");
-                    return (
-                      <React.Fragment key={sec.key}>
-                        {showSectionHeading && (
-                          <div className={idx === 0 ? "pt-0.5 pb-1" : "pt-2.5 pb-1"}>
-                            {idx > 0 && (
-                              <div className="mx-1.5 mb-2 border-t border-[var(--border)]" />
-                            )}
-                            <div className="px-2">
-                              <span className="text-[11px] font-medium text-[var(--ink-muted)] truncate block">
-                                {sec.label}
-                              </span>
-                            </div>
-                          </div>
-                        )}
+                  {(pinnedThreads.length > 0 || showPinnedDropPlaceholder) && (
+                    <div
+                      data-drop-zone="pinned"
+                      onDragOver={(e) => handleSingleDragOver("pinned", e)}
+                      onDragLeave={(e) => handleSingleDragLeave("pinned", e)}
+                      onDrop={(e) => handleSingleDrop("pinned", e)}
+                      className="relative"
+                    >
+                      {pinnedThreads.length > 0 ? (
                         <div
                           role="list"
-                          aria-label={sec.listLabel}
+                          aria-label="Pinned threads"
                           className="space-y-0.5"
                         >
-                          {sec.items.map(renderThreadRow)}
+                          {pinnedThreads.map(renderThreadRow)}
                         </div>
-                      </React.Fragment>
-                    );
-                  })}
+                      ) : (
+                        <div
+                          className={`px-2.5 py-1.5 flex items-center gap-1.5 text-[12px] transition-colors ${
+                            singleDropZone === "pinned"
+                              ? "text-[var(--ink)]"
+                              : "text-[var(--ink-muted)]"
+                          }`}
+                        >
+                          <Pin size={12} className="shrink-0" />
+                          <span>Pin thread</span>
+                        </div>
+                      )}
+                      {singleDropZone === "pinned" && (
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-x-2 -bottom-0.5 h-[2px] rounded-full bg-[var(--accent)]"
+                        />
+                      )}
+                    </div>
+                  )}
+                  <div
+                    data-drop-zone="unpinned"
+                    onDragOver={(e) => handleSingleDragOver("unpinned", e)}
+                    onDragLeave={(e) => handleSingleDragLeave("unpinned", e)}
+                    onDrop={(e) => handleSingleDrop("unpinned", e)}
+                    className="relative"
+                  >
+                    {singleDropZone === "unpinned" && (
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-2 top-0 h-[2px] rounded-full bg-[var(--accent)]"
+                      />
+                    )}
+                    {unpinnedSections.map((sec, idx) => {
+                      const effectiveIdx = idx + (pinnedThreads.length > 0 ? 1 : 0);
+                      const showSectionHeading =
+                        sec.label && (totalSections > 1 || sec.key !== "__threads__");
+                      return (
+                        <React.Fragment key={sec.key}>
+                          {showSectionHeading && (
+                            <div className={effectiveIdx === 0 ? "pt-0.5 pb-1" : "pt-2.5 pb-1"}>
+                              {effectiveIdx > 0 && (
+                                <div className="mx-1.5 mb-2 border-t border-[var(--border)]" />
+                              )}
+                              <div className="px-2">
+                                <span className="text-[11px] font-medium text-[var(--ink-muted)] truncate block">
+                                  {sec.label}
+                                </span>
+                              </div>
+                            </div>
+                          )}
+                          <div
+                            role="list"
+                            aria-label={sec.listLabel}
+                            className="space-y-0.5"
+                          >
+                            {sec.items.map(renderThreadRow)}
+                          </div>
+                        </React.Fragment>
+                      );
+                    })}
+                  </div>
                 </>
               );
             })()}

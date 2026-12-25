@@ -24,11 +24,11 @@ test("five consecutive icons share one uncropped gallery and lightbox order", ()
     assert.equal(images.length, 5);
     for (const image of images) {
       const preview = image.closest("button")!;
-      assert.ok(preview.classList.contains("aspect-square"));
+      assert.ok(preview.classList.contains("h-[148px]"));
       assert.equal(preview.children.length, 1);
       assert.ok(preview.nextElementSibling?.hasAttribute("data-image-caption"));
     }
-    assert.ok(images.every(img => img.classList.contains("object-contain")));
+    assert.ok(images.every(img => img.classList.contains("object-contain") && img.classList.contains("h-full") && img.classList.contains("w-auto")));
     assert.deepEqual(images.map(img => img.getAttribute("src")), extractPreviewableMediaFromMarkdown(content,"demo").map(item => item.src));
   }
 });

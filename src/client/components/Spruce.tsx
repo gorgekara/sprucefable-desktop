@@ -1,5 +1,5 @@
 import { orbit } from "./OrbitX";
-import { scheduleDrafts, scheduleIntent } from "../lib/scheduleDrafts";
+import { scheduleDrafts, scheduleIntent, wantsOrbitSchedule } from "../lib/scheduleDrafts";
 import { ModalHeader } from "./ModalHeader";
 import { OrbitVoiceCard } from "./OrbitVoiceCard";
 import { OrbitTimeline } from "./OrbitTimeline";
@@ -279,11 +279,30 @@ export function Spruce({
         question: { id: -2 * previous.length - 1, author: null, content: draft, time, invite: null },
         answer: { id: -2 * previous.length - 2, author: "x-growth", content: "Checking drafts and schedules…", time, invite: null, card: "receipt" },
       }]);
-      void scheduleDrafts(intent, target, handle, {
-        spruce: () => apiRequest<XSchedule>("/api/spruce/x"),
-        list: handle => orbit("list", { handle }),
-        save: (handle, post) => orbit("schedule", { handle, ...post, confirmed: true }),
-      }).catch(() => "I couldn’t check the schedules. Nothing was submitted. Check your X connections.")
+      const preferOrbit = wantsOrbitSchedule(draft);
+      void scheduleDrafts(
+        intent,
+        target,
+        handle,
+        {
+          spruce: () => apiRequest<XSchedule>("/api/spruce/x"),
+          saveLocal: (accountId, post) =>
+            apiRequest<XSchedule>("/api/spruce/x", {
+              method: "POST",
+              body: JSON.stringify({
+                action: "schedule",
+                accountId,
+                destination: "local",
+                text: post.text,
+                due: post.due,
+              }),
+            }),
+          list: (handle) => orbit("list", { handle }),
+          save: (handle, post) =>
+            orbit("schedule", { handle, ...post, confirmed: true }),
+        },
+        { preferOrbit },
+      ).catch(() => "I couldn’t check the schedules. Nothing was submitted. Check your X connections.")
         .then(content => setExchanges(previous => previous.map(turn =>
           turn.answer.card === "receipt" && turn.answer.time === time
             ? { ...turn, answer: { ...turn.answer, content } } : turn)))
@@ -655,7 +674,7 @@ export function Spruce({
                         {isX && draftCount > 0 && p.id === savedPosts.at(-1)?.id && !p.publishedUrl &&
                           parts.every(part => typeof part === "string" || ("due" in part && part.due !== undefined)) && (
                             <p className="x-schedule-hint muted">
-                              Type “{single ? "schedule it" : "schedule the rest"}” to queue {single ? "this draft" : "unscheduled drafts"} on Orbit X at the suggested {single ? "time" : "times"}.
+                              Type “{single ? "schedule it" : "schedule the rest"}” to queue {single ? "this draft" : "unscheduled drafts"} on this Mac at the suggested {single ? "time" : "times"} (or add “on Orbit X”).
                             </p>
                           )}
                       </div>
@@ -663,7 +682,7 @@ export function Spruce({
                       p.content && (
                         <div
                           title={date.toLocaleString()}
-                          className="max-w-full px-4 py-2.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-strong)] text-[14.5px] leading-snug whitespace-pre-wrap break-words"
+                          className="message-bubble max-w-full px-4 py-2.5 rounded-xl bg-[var(--bg-surface)] text-[14.5px] leading-snug whitespace-pre-wrap break-words"
                         >
                           {p.content}
                         </div>

@@ -787,8 +787,8 @@ function MarkdownMedia({
     <span
       className={
         gridItem
-          ? "image-preview relative w-full min-w-0 flex flex-col"
-          : "image-preview relative my-2 min-w-0 max-w-[min(100%,520px)] inline-flex flex-col align-top"
+          ? "image-preview relative inline-flex flex-col shrink-0 max-w-full"
+          : "image-preview relative my-2 min-w-0 max-w-[min(100%,340px)] inline-flex flex-col align-top"
       }
     >
       <button
@@ -803,7 +803,7 @@ function MarkdownMedia({
         aria-label={`Inspect full size: ${resolved.displayName}`}
         className={
           gridItem
-            ? "relative block w-full shrink-0 aspect-square cursor-zoom-in"
+            ? "relative block h-[148px] max-w-full shrink-0 cursor-zoom-in"
             : "block cursor-zoom-in"
         }
       >
@@ -820,8 +820,8 @@ function MarkdownMedia({
           }}
           className={
             gridItem
-              ? "absolute inset-0 block w-full h-full object-contain"
-              : "block mx-auto max-w-full max-h-[380px] object-contain"
+              ? "block h-full w-auto max-w-full object-contain"
+              : "block mx-auto max-w-full max-h-[180px] object-contain"
           }
         />
       </button>
@@ -1344,7 +1344,7 @@ export function ImageComparison({ images, onOpenLightbox }: {
   if (!images.length) return null;
   return (
     <div data-image-gallery={images.length > 1 ? "grid" : "single"}
-      className={images.length > 1 ? "comparison-grid grid gap-2.5" : "flex"}>
+      className={images.length > 1 ? "comparison-grid flex flex-wrap items-stretch gap-2" : "flex"}>
       {images.map(({ url, name }) => (
         <MarkdownMedia key={url} target={url} alt={name} ctx={{ onOpenLightbox }} gridItem={images.length > 1} />
       ))}
@@ -1623,7 +1623,7 @@ const MarkdownBody: React.FC<MarkdownContentProps> = React.memo(
               <div
                 key={idx}
                 data-image-gallery="grid"
-                className="my-2 comparison-grid grid gap-2.5 items-stretch"
+                className="my-2 comparison-grid flex flex-wrap items-stretch gap-2"
               >
                 {block.galleryImages.map((img, imgIdx) => (
                   <MarkdownMedia
@@ -1660,8 +1660,8 @@ const MarkdownBody: React.FC<MarkdownContentProps> = React.memo(
             data-image-gallery={linkedImages.length >= 2 ? "grid" : "single"}
             className={
               linkedImages.length >= 2
-                ? "comparison-grid grid gap-2.5 pt-1 items-stretch"
-                : "flex flex-wrap items-start gap-2.5 pt-1"
+                ? "comparison-grid flex flex-wrap items-stretch gap-2 pt-1"
+                : "flex flex-wrap items-start gap-2 pt-1"
             }
           >
             {linkedImages.map((item) => (

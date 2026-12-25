@@ -118,10 +118,10 @@ export const LiveTodoChecklist: React.FC<LiveTodoChecklistProps> = ({
 
   // Compact single-line summary pill when collapsed (either completed or manually collapsed while running)
   const summaryClass = embedded
-    ? "w-full border-t border-[var(--border)] px-3.5 py-2.5 focus-visible:outline-offset-[-2px]"
+    ? "w-full border-t border-[var(--border)]/50 px-3 py-2 focus-visible:outline-offset-[-2px]"
     : isStreaming
-      ? "px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--bg-surface)]/75"
-      : "px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--bg-surface)]/70";
+      ? "px-3 py-1.5 rounded-xl bg-[var(--bg-surface)]/75"
+      : "px-2.5 py-1 rounded-lg bg-[var(--bg-surface)]/70";
   if (collapsed) {
     if (isStreaming) {
       return (
@@ -170,7 +170,7 @@ export const LiveTodoChecklist: React.FC<LiveTodoChecklistProps> = ({
       className={embedded ? "w-full bg-[var(--bg-surface)]/75" : "space-y-2 pt-0.5 w-full"}
     >
       {/* Clean studio checklist card */}
-      <div className={embedded ? "relative" : "relative rounded-xl border border-[var(--border)] bg-[var(--bg-surface)]/75 overflow-hidden"}>
+      <div className={embedded ? "relative" : "relative rounded-xl bg-[var(--bg-surface)]/75 overflow-hidden"}>
         {plan?.source === "ai" && (
           <div className="px-3.5 pt-2 text-xs text-[var(--ink-muted)]">Proposed steps</div>
         )}
@@ -378,7 +378,9 @@ export function LiveTurnStatus({ plan, livePhase, startedAt, experts = [] }: {
   const elapsedLabel = formatElapsed(Number.isFinite(start) ? now - start : 0);
   const showExpertAvatars = experts.length > 0 &&
     /expert|manager|consult|team|panel|specialist|forum/i.test(livePhase ?? "");
+  const waiting = livePhase?.startsWith("Waiting for ") && livePhase.trim();
   const liveStatusLine =
+    waiting ||
     (plan?.focus && plan.focus.trim()) ||
     (livePhase && livePhase.trim()) ||
     plan?.steps.find((s) => s.status === "in_progress")?.title ||
@@ -408,7 +410,7 @@ export function LiveTurnStatus({ plan, livePhase, startedAt, experts = [] }: {
           </div>
         )}
         <MatrixPulseLoader />
-        <span role="status" className="text-[12.5px] leading-snug truncate">
+        <span role="status" className={`text-[12.5px] leading-snug ${waiting ? "break-words" : "truncate"}`}>
           {liveStatusLine}
         </span>
       </div>

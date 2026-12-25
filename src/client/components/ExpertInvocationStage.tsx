@@ -457,14 +457,6 @@ export const ExpertInvocationStage: React.FC<ExpertInvocationStageProps> = ({
     [dispatches, selectedId]
   );
 
-  // Subtle multi-expert top aurora gradient built from the actual invoked experts' colors
-  const auroraColors = useMemo(() => {
-    const unique = Array.from(new Set(dispatches.map((d) => d.color))).slice(0, 4);
-    if (unique.length === 0) return ["#6E73FF", "#38BDF8"];
-    if (unique.length === 1) return [unique[0], "#6E73FF"];
-    return unique;
-  }, [dispatches]);
-
   const headerTitle = useMemo(() => {
     const count = dispatches.length;
     if (count === 0 && orchestration) {
@@ -483,18 +475,10 @@ export const ExpertInvocationStage: React.FC<ExpertInvocationStageProps> = ({
   );
 
   return (
-    <div
-      className="relative rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)]/85 overflow-hidden shadow-xs"
-      style={{
-        backgroundImage: `linear-gradient(125deg, ${auroraColors[0]}12 0%, transparent 45%, ${
-          auroraColors[auroraColors.length - 1]
-        }10 100%)`,
-      }}
-    >
-      {/* Mission Header Bar */}
+    <div className="relative rounded-xl bg-[var(--bg-surface)]/55 overflow-hidden">
+      {/* Compact Header Bar */}
       <div className="px-3 py-2 flex items-center justify-between gap-2 flex-wrap">
         <div className="flex items-center gap-2 min-w-0">
-          {/* Hub mascot (Project Manager or multi-expert spark node) */}
           {pmExpert || orchestration ? (
             <button
               type="button"
@@ -508,8 +492,8 @@ export const ExpertInvocationStage: React.FC<ExpertInvocationStageProps> = ({
                   ? "Inspect Project Manager orchestration plan"
                   : pmExpert?.name ?? "Project Manager"
               }
-              className={`relative inline-flex items-center justify-center rounded-lg shrink-0 ${
-                orchestration ? "cursor-pointer hover:scale-105 transition-transform" : "cursor-default"
+              className={`relative inline-flex items-center justify-center rounded-md shrink-0 ${
+                orchestration ? "cursor-pointer hover:opacity-85 transition-opacity" : "cursor-default"
               }`}
             >
               <ExpertCharacter
@@ -518,15 +502,12 @@ export const ExpertInvocationStage: React.FC<ExpertInvocationStageProps> = ({
                 avatar={pmExpert?.avatar ?? "captain"}
                 category="management"
                 role="manager"
-                size={24}
+                size={18}
                 mood={isLive ? "working" : "idle"}
-                framed
               />
             </button>
           ) : (
-            <span className="w-6 h-6 rounded-lg bg-[var(--accent-soft)] border border-[var(--accent-ring)]/50 flex items-center justify-center text-[var(--accent-ink)] shrink-0">
-              <Radio className={`w-3.5 h-3.5 ${isLive ? "animate-pulse" : ""}`} />
-            </span>
+            <Radio className={`w-3.5 h-3.5 text-[var(--ink-muted)] shrink-0 ${isLive ? "animate-pulse text-[var(--accent-ink)]" : ""}`} />
           )}
 
           {hasRunningExpert && (
@@ -537,36 +518,22 @@ export const ExpertInvocationStage: React.FC<ExpertInvocationStageProps> = ({
             </span>
           )}
 
-          <div className="min-w-0 flex items-center gap-2">
-            <span className="text-[12.5px] font-semibold text-[var(--ink)] truncate">
+          <div className="min-w-0 flex items-center gap-1.5">
+            <span className="text-[12px] font-medium text-[var(--ink-secondary)] truncate">
               {headerTitle}
             </span>
             {isLive ? (
               dispatches.length > 0 && doneCount < dispatches.length && (
-                <span className="shrink-0 text-[11px] text-[var(--ink-muted)]">
-                  {doneCount}/{dispatches.length} ready
+                <span className="shrink-0 text-[11px] font-mono tabular-nums text-[var(--ink-muted)]">
+                  · {doneCount}/{dispatches.length}
                 </span>
               )
-            ) : (
-              <span
-                className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-mono shrink-0 ${
-                  failedCount > 0
-                    ? "bg-[var(--warning-soft)] text-[var(--warning)]"
-                    : "bg-[var(--success-soft)] text-[var(--success)]"
-                }`}
-              >
-                {failedCount > 0 ? (
-                  <AlertTriangle className="w-2.5 h-2.5" />
-                ) : (
-                  <Check className="w-2.5 h-2.5" />
-                )}
-                <span>
-                  {dispatches.length > 0
-                    ? `${doneCount}/${dispatches.length} aligned`
-                    : "Ready"}
-                </span>
+            ) : failedCount > 0 ? (
+              <span className="inline-flex items-center gap-1 text-[11px] font-mono tabular-nums text-[var(--warning)] shrink-0">
+                <AlertTriangle className="w-3 h-3" />
+                <span>{failedCount} failed</span>
               </span>
-            )}
+            ) : null}
           </div>
         </div>
 
@@ -623,41 +590,9 @@ export const ExpertInvocationStage: React.FC<ExpertInvocationStageProps> = ({
         </div>
       </div>
 
-      {/* Collapsed compact avatar strip */}
-      {collapsed && dispatches.length > 0 && (
-        <div className="px-3 pb-2.5 flex items-center gap-1.5 flex-wrap">
-          {dispatches.map((d) => (
-            <button
-              key={d.id}
-              type="button"
-              onClick={() => {
-                setCollapsed(false);
-                setSelectedId(d.id);
-              }}
-              className="inline-flex items-center gap-1.5 pl-1 pr-2 py-0.5 rounded-md bg-[var(--bg-canvas)] border border-[var(--border)] hover:border-[var(--border-strong)] text-[11.5px] text-[var(--ink-secondary)] hover:text-[var(--ink)] cursor-pointer transition-colors"
-            >
-              <ExpertCharacter
-                slug={d.slug}
-                color={d.color}
-                avatar={d.avatar}
-                category={d.category}
-                role={d.role}
-                size={17}
-                mood={d.status === "running" && isMessageStreaming ? "working" : "idle"}
-              />
-              <span>{d.name}</span>
-            </button>
-          ))}
-        </div>
-      )}
-
-      {/* Expanded Interactive Squad Cards Grid */}
+      {/* Compact Inline Expert Chips */}
       {!collapsed && dispatches.length > 0 && (
-        <div
-          className={`px-3 pb-3 grid gap-2 ${
-            dispatches.length === 1 ? "grid-cols-1" : "grid-cols-1 sm:grid-cols-2"
-          }`}
-        >
+        <div className="px-3 pb-2.5 flex items-center gap-1.5 flex-wrap">
           {dispatches.map((d, idx) => {
             const isSelected = selectedId === d.id;
             const active = isMessageStreaming && d.status === "running";
@@ -669,71 +604,38 @@ export const ExpertInvocationStage: React.FC<ExpertInvocationStageProps> = ({
                 aria-expanded={isSelected}
                 onClick={() => setSelectedId(isSelected ? null : d.id)}
                 style={{
-                  animationDelay: `${idx * 65}ms`,
-                  borderColor: isSelected
-                    ? `${d.color}78`
-                    : active
-                      ? `${d.color}55`
-                      : undefined,
-                  backgroundColor: isSelected ? `${d.color}14` : undefined,
+                  animationDelay: `${idx * 45}ms`,
+                  backgroundColor: isSelected ? `${d.color}1c` : undefined,
                 }}
-                className={`expert-stage-card group relative text-left rounded-lg border px-2.5 py-2 transition-all cursor-pointer overflow-hidden ${
+                className={`expert-stage-card group relative inline-flex items-center gap-1.5 pl-1.5 pr-2 py-1 rounded-md text-[12px] font-medium transition-colors cursor-pointer overflow-hidden ${
                   isSelected
-                    ? "shadow-xs"
-                    : "bg-[var(--bg-canvas)]/88 border-[var(--border)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-canvas)]"
+                    ? "text-[var(--ink)]"
+                    : "bg-[var(--bg-canvas)]/65 text-[var(--ink-secondary)] hover:bg-[var(--bg-canvas)] hover:text-[var(--ink)]"
                 }`}
               >
-                <div className="flex items-center gap-2.5 min-w-0">
-                  {/* Living mascot with status indicator */}
-                  <div className="relative shrink-0 mt-0.5">
-                    {active && (
-                      <span
-                        aria-hidden="true"
-                        className="expert-radar-ring absolute -inset-1 rounded-xl border"
-                        style={{ borderColor: `${d.color}88` }}
-                      />
-                    )}
-                    <ExpertCharacter
-                      slug={d.slug}
-                      color={d.color}
-                      avatar={d.avatar}
-                      category={d.category}
-                      role={d.role}
-                      size={26}
-                      mood={active ? "working" : "idle"}
-                      framed
-                      className="group-hover:scale-105 transition-transform"
-                    />
-                    <span
-                      aria-hidden="true"
-                      className={`absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full border-2 border-[var(--bg-canvas)] flex items-center justify-center ${
-                        active
-                          ? "bg-[var(--accent)]"
-                          : effectivelyFailed
-                            ? "bg-[var(--danger)]"
-                            : "bg-[var(--success)]"
-                      }`}
-                    >
-                      {active ? (
-                        <span className="w-1.5 h-1.5 rounded-full bg-[var(--on-accent)] animate-pulse" />
-                      ) : effectivelyFailed ? (
-                        <span className="text-[8px] font-bold text-white leading-none">!</span>
-                      ) : (
-                        <Check className="w-2 h-2 text-white stroke-[3]" />
-                      )}
-                    </span>
-                  </div>
-
-                  <span className="flex-1 min-w-0 text-[12.5px] font-semibold text-[var(--ink)] break-words">
-                    {d.name}
-                  </span>
-                  <span className="sr-only">{active ? "Working" : effectivelyFailed ? "Failed" : "Included"}</span>
-                  {isSelected ? (
-                    <ChevronDown className="w-3 h-3 shrink-0 text-[var(--ink-muted)]" />
-                  ) : (
-                    <ChevronRight className="w-3 h-3 shrink-0 text-[var(--ink-muted)] opacity-60 group-hover:opacity-100" />
-                  )}
-                </div>
+                <ExpertCharacter
+                  slug={d.slug}
+                  color={d.color}
+                  avatar={d.avatar}
+                  category={d.category}
+                  role={d.role}
+                  size={18}
+                  mood={active ? "working" : "idle"}
+                />
+                <span className="truncate max-w-[220px]">{d.name}</span>
+                {active && (
+                  <span
+                    aria-hidden="true"
+                    className="w-1.5 h-1.5 rounded-full bg-[var(--accent-ink)] animate-pulse shrink-0"
+                  />
+                )}
+                {effectivelyFailed && (
+                  <span
+                    aria-hidden="true"
+                    className="w-1.5 h-1.5 rounded-full bg-[var(--danger)] shrink-0"
+                  />
+                )}
+                <span className="sr-only">{active ? "Working" : effectivelyFailed ? "Failed" : "Included"}</span>
 
                 {/* Live bottom sweep track while working */}
                 {active && (
@@ -757,7 +659,7 @@ export const ExpertInvocationStage: React.FC<ExpertInvocationStageProps> = ({
 
       {/* Inline expandable Mission / Grounded Brief Inspector */}
       {!collapsed && selectedId === "__pm__" && orchestration && (
-        <div className="mx-3 mb-3 p-3 rounded-lg bg-[var(--bg-canvas)] border border-[var(--accent-ring)]/40 space-y-2 text-[12px]">
+        <div className="mx-3 mb-2.5 p-3 rounded-lg bg-[var(--bg-canvas)]/80 space-y-2 text-[12px]">
           <div className="flex items-center justify-between gap-2">
             <span className="font-semibold text-[var(--ink)] flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 text-[var(--accent-ink)]" />
@@ -781,10 +683,7 @@ export const ExpertInvocationStage: React.FC<ExpertInvocationStageProps> = ({
       )}
 
       {!collapsed && selectedDispatch && (
-        <div
-          className="mx-3 mb-3 p-3 rounded-lg bg-[var(--bg-canvas)] border space-y-2.5 text-[12px]"
-          style={{ borderColor: `${selectedDispatch.color}48` }}
-        >
+        <div className="mx-3 mb-2.5 p-3 rounded-lg bg-[var(--bg-canvas)]/80 space-y-2.5 text-[12px]">
           <div className="flex items-center justify-between gap-2 flex-wrap">
             <div className="flex items-center gap-2 min-w-0">
               <span

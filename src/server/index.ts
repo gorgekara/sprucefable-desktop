@@ -1,3 +1,4 @@
+import { isProcessAlive } from "./processAlive.js";
 import { developerMode } from "./developerMode.js";
 import { XQueue } from "./xSchedule.js";
 import { spruceRouter } from "./routes/spruce.js";
@@ -102,17 +103,6 @@ const activeProviderProxy = providers.asActiveProxy();
 const SERVER_PID_PATH = path.join(getAppDataDir(), "server.pid");
 let ownsServerPidFile = false;
 
-function isProcessAlive(pid: number): boolean {
-  if (!Number.isInteger(pid) || pid <= 1) return false;
-  try {
-    process.kill(pid, 0);
-    return true;
-  } catch (err) {
-    const code = (err as NodeJS.ErrnoException)?.code;
-    return code === "EPERM";
-  }
-}
-
 function hasOtherRunningServer(): boolean {
   try {
     const raw = fs.readFileSync(SERVER_PID_PATH, "utf8").trim();
@@ -128,6 +118,7 @@ function hasOtherRunningServer(): boolean {
 
 const anotherServerActive =
   process.env.SPRUCEFABLE_SKIP_CRASH_RECOVERY === "1" || hasOtherRunningServer();
+db.recoverInterruptedTurns(anotherServerActive ? "shared" : "exclusive");
 if (!anotherServerActive) {
   try {
     fs.writeFileSync(SERVER_PID_PATH, `${process.pid}\n`, { encoding: "utf8", mode: 0o600 });
@@ -135,13 +126,6 @@ if (!anotherServerActive) {
   } catch {
     // Non-fatal if pid file cannot be written
   }
-  // Reset any stale is_running flags and stuck streaming messages left behind by a prior hard crash
-  for (const t of db.listThreads(undefined, true)) {
-    if (t.isRunning) {
-      db.updateThread(t.id, { isRunning: false });
-    }
-  }
-  db.recoverInterruptedMessages();
   for (const ft of db.listForumTopics()) {
     if (ft.isRunning) {
       db.updateForumTopic(ft.id, {
@@ -199,7 +183,10 @@ app.use((req, res, next) => {
 
 const server = http.createServer(app);
 const serverDir = path.dirname(fileURLToPath(import.meta.url));
-const live = developerMode(path.resolve(serverDir, serverDir.endsWith("/src/server") ? "../.." : "../../.."));
+const live = developerMode(
+  path.resolve(serverDir, serverDir.endsWith("/src/server") ? "../.." : "../../.."),
+  process.env.SPRUCEFABLE_DEVELOPER_ROOT,
+);
 const wsHub = new WsHub(server, { liveUpgrade: live.upgrade, allowedOrigins: ALLOWED_ORIGINS, port: PORT });
 const voiceService = new LocalVoiceService(db, wsHub);
 const terminalService = new LocalTerminalService(wsHub);
@@ -504,6 +491,7 @@ function shutdown(): void {
 
   automationService.stop();
   abortAllActiveThreadRuns();
+  db.recoverInterruptedTurns("shutdown");
   forumEngine.shutdown();
   mcpService.shutdown();
   qaUatJobService.shutdown();

@@ -4,7 +4,7 @@ import type { ExpertCategory, ExpertCharacterId } from "../../shared/types.js";
 import type { HarnessDb } from "../db.js";
 import { buildWebGroundedExpert, refreshExpertWebDocs } from "../experts/builder.js";
 import { extractUploadedFileAsMarkdown, fetchUrlAsMarkdown } from "../experts/ingest.js";
-import { extractExplicitMentions, routeSpecialistsLocally } from "../experts/router.js";
+import { routeSpecialistsLocally } from "../experts/router.js";
 import { STARTER_EXPERTS } from "../experts/starterLibrary.js";
 import type { ExpertStore } from "../experts/store.js";
 import type { AgentProvider } from "../providers/types.js";
@@ -59,11 +59,11 @@ export function createExpertsRouter(deps: {
       return;
     }
     const prompt = typeof req.body?.prompt === "string" ? req.body.prompt.trim() : "";
-    if (!prompt || (req.body.depth === "off" && !extractExplicitMentions(prompt, store.listProjectExperts(project)).size)) {
+    if (!prompt) {
       res.json([]);
       return;
     }
-    const matches = routeSpecialistsLocally(db, store, project, prompt);
+    const matches = routeSpecialistsLocally(db, store, project, prompt, 3, req.body.depth ?? "auto_fast");
     res.json(matches.map(({ expert, reason }) => ({ slug: expert.slug, name: expert.name, reason })));
   });
 

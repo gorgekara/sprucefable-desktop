@@ -1,0 +1,405 @@
+.doc main { width: min(720px, 89%); margin: 72px auto 100px; overflow-wrap: anywhere }
+.doc h1 { font-size: clamp(38px, 5.3vw, 72px); margin-bottom: 28px }
+.doc h2 { font-size: 31px; margin: 46px 0 14px }
+.doc code { background: var(--surface); padding: 4px; border-radius: 5px; font-size: 14px }
+.doc li { padding-left: 6px }
+.doc ul, .doc ol { padding-left: 22px }
+.doc p, .doc li { line-height: 1.65; color: var(--muted); margin: 16px 0 }
+.doc main a { color: var(--accent) }
+.stories { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px }
+.stories a, .versus a { text-decoration: none; border-bottom: 1px solid var(--border) }
+.versus a { display: flex; justify-content: space-between; align-items: center }
+@media (max-width: 760px) {
+  .stories { grid-template-columns: 100%; gap: 12px }
+  .doc main { margin: 40px auto 60px }
+}
+/* Guides and comparisons */
+.collection main,
+.reading main {
+  width: min(1100px, 88%);
+}
+.collection main {
+  margin-top: 40px;
+}
+.cover {
+  text-align: center;
+  margin: 0 auto clamp(45px, 7vw, 90px);
+  max-width: 900px;
+}
+.cover h1 {
+  margin-bottom: 20px;
+}
+.cover p {
+  max-width: 55ch;
+  margin-inline: auto;
+  font-size: clamp(17px, 1.5vw, 20px);
+}
+.collection main .stories a,
+.collection main .versus a {
+  color: var(--ink);
+}
+.collection .stories h2 {
+  font:
+    600 clamp(22px, 2vw, 27px)/1.18 DM,
+    sans-serif;
+  margin: 20px 0 0;
+  letter-spacing: -0.03em;
+}
+.collection .versus {
+  max-width: 870px;
+  margin: auto;
+  border-top: 1px solid var(--border);
+}
+.collection .versus a {
+  padding-block: 32px;
+  gap: 8%;
+}
+.collection .versus h2 {
+  margin: 0;
+  font-size: clamp(28px, 3.5vw, 42px);
+}
+.collection .versus p {
+  font-size: 17px;
+  font-weight: 400;
+  margin: 12px 0 0;
+  letter-spacing: -0.01em;
+}
+.collection .versus svg {
+  width: 32px;
+  height: 32px;
+}
+.collection :is(.versus, .stories) a:hover h2 {
+  color: var(--accent);
+}
+.how {
+  max-width: 700px;
+  margin: 82px auto;
+}
+.crumb,
+.byline {
+  font-size: 15px;
+  color: var(--muted);
+}
+.crumb {
+  display: flex;
+  gap: 13px;
+  margin-bottom: 25px;
+}
+.crumb a {
+  text-decoration: none;
+}
+.crumb a:hover {
+  text-decoration: underline;
+}
+.reading h1 {
+  max-width: 21ch;
+  line-height: 1.04;
+  margin-bottom: 20px;
+}
+.reader {
+  display: grid;
+  grid-template-columns: minmax(0, 2.65fr) minmax(210px, 1fr);
+  gap: 8%;
+  align-items: start;
+  margin-top: 40px;
+  padding-top: 38px;
+  border-top: 1px solid var(--border);
+}
+.reader aside {
+  grid-column: 2;
+  grid-row: 1;
+  position: sticky;
+  top: 24px;
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.reader aside summary {
+  min-height: 44px;
+  padding: 5px 0 12px;
+}
+.reader aside a {
+  display: block;
+  text-decoration: none;
+  color: var(--muted);
+  padding: 8px 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.reader aside a:hover {
+  color: var(--accent);
+}
+.reader aside details {
+  border: none;
+}
+.prose {
+  min-width: 0;
+  font-size: 18px;
+}
+.prose .lead {
+  font-size: clamp(20px, 1.75vw, 24px);
+  letter-spacing: -0.022em;
+  line-height: 1.5;
+  margin-top: 0;
+  color: var(--ink);
+}
+.prose p,
+.prose li {
+  color: #d6e1f5;
+}
+.prose :is(strong, code, th) {
+  color: var(--ink);
+}
+.prose h2 {
+  font-size: clamp(29px, 2.9vw, 41px);
+  margin-top: 54px;
+  scroll-margin-top: 30px;
+  line-height: 1.15;
+}
+.prose blockquote {
+  margin-block: 28px;
+  padding: 4px 24px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+  border-radius: 0 14px 14px 0;
+}
+.prose pre {
+  padding: 24px;
+  border-radius: 12px;
+  background: var(--deep);
+  border: 1px solid var(--border);
+  white-space: pre-wrap;
+  font-size: 15px;
+  line-height: 1.7;
+  tab-size: 2;
+}
+.prose pre code {
+  padding: 0;
+  background: none;
+  color: var(--accent);
+}
+.prose table {
+  width: 100%;
+  font-size: 16px;
+  border-collapse: collapse;
+  text-align: left;
+  margin-block: 28px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.prose caption {
+  text-align: left;
+  font-size: 15px;
+  padding-bottom: 14px;
+}
+.prose th,
+.prose td {
+  padding: 16px 12px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+.prose thead {
+  background: var(--surface);
+}
+.prose tbody th {
+  width: 22%;
+}
+.next {
+  display: grid;
+  gap: 12px;
+  margin-top: 50px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+.next strong {
+  font-size: 15px;
+}
+.next a {
+  font-size: 22px;
+  font-weight: 600;
+}
+@media (max-width: 950px) {
+  .reader {
+    display: block;
+  }
+  .reading main {
+    max-width: 705px;
+  }
+  .reader aside { display: none }
+  .shortcuts aside {
+    display: block;
+    position: static;
+    max-height: none;
+    margin-bottom: 26px;
+    border-bottom: 1px solid var(--border);
+  }
+  .shortcuts aside a { min-height: 44px; color: var(--accent) }
+}
+@media (max-width: 760px) {
+  .reading main {
+    width: 90%;
+  }
+  .reader {
+    padding-top: 24px;
+    margin-top: 25px;
+  }
+  .byline {
+    font-size: 13px;
+  }
+  .prose,
+  .collection .versus p {
+    font-size: 16px;
+  }
+  .prose table { font-size: 15px }
+  .prose th,
+  .prose td {
+    padding: 12px 7px;
+  }
+  .prose pre {
+    padding: 15px;
+  }
+  .prose code { font-size: 14px }
+  .collection .versus a {
+    gap: 4%;
+  }
+  .how {
+    margin-block: 48px;
+  }
+}
+@media (max-width: 570px) {
+  .prose table:has(th[scope="row"]) tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .prose table:has(th[scope="row"]) thead th:first-child {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .prose tbody th {
+    grid-column: 1 / -1;
+    width: auto;
+    padding: 16px 7px 0;
+    border: 0;
+    color: var(--accent);
+  }
+  .prose table:has(th[scope="row"]) td {
+    padding-top: 6px;
+  }
+}
+
+/* The two keys link directly to the draft shortcut. */
+.journal-intro {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 5%;
+  align-items: center;
+  padding-block: clamp(24px, 4vw, 70px) clamp(54px, 7vw, 104px);
+}
+.journal-intro h1 {
+  font-size: clamp(54px, 7.3vw, 106px);
+  line-height: .95;
+  letter-spacing: -.069em;
+  max-width: 7em;
+  font-weight: 695;
+}
+.journal-intro .reference { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; font-weight: 560 }
+.journal-intro p { max-width: 23em; font-size: clamp(18px, 1.6vw, 23px); line-height: 1.45; margin: 0 }
+.journal main .stash {
+  display: grid;
+  justify-items: center;
+  justify-self: center;
+  gap: 48px;
+  color: var(--muted);
+  text-decoration: none;
+}
+.key-pair {
+  font-size: clamp(14px, 1.6vw, 22px);
+  display: flex;
+  gap: .65em;
+  transform: perspective(40em) rotateX(25deg) rotateZ(-10deg);
+}
+.key-pair kbd {
+  display: grid;
+  width: 7.4em;
+  height: 7.4em;
+  padding: .85em;
+  align-content: space-between;
+  justify-items: end;
+  font: 520 1em/1 DM, sans-serif;
+  color: #18284a;
+  background: linear-gradient(160deg, white, #d5e4ff);
+  border: 2px solid white;
+  border-radius: 1.3em;
+  box-shadow: inset 0 0 .6em #8195cc55, 0 .13em 0 #ccd9f5, 0 .63em 0 #8f9fc5, 0 1.3em 1.2em #010619aa;
+}
+.key-pair kbd span { font: 1.7em/1 system-ui }
+.key-pair kbd + kbd {
+  font-size: 3em;
+  width: 2.467em;
+  height: 2.467em;
+  padding: 0;
+  place-content: center;
+  border-radius: .43em;
+  background: linear-gradient(165deg, #437cff, var(--blue));
+  border-color: #5686ff;
+  color: white;
+  box-shadow: inset 0 0 .35em #1236de, 0 .04em 0 #224dee, 0 .21em 0 #102fbc, 0 .4em .6em #001057;
+}
+.stash:is(:hover,:focus-visible) > span:last-child { color: var(--accent); text-decoration: underline }
+@media (prefers-reduced-motion: no-preference) {
+  .key-pair kbd { transition: transform .16s ease }
+  .stash:is(:hover,:focus-visible) kbd { transform: translateY(6px) }
+}
+.guide-list a {
+  display: grid;
+  grid-template-columns: 15% 1fr auto;
+  align-items: center;
+  gap: 4%;
+  border-top: 1px solid var(--border);
+  text-decoration: none;
+  padding: clamp(26px, 2.6vw, 40px) 0;
+}
+.guide-list h2 { margin: 0; color: var(--ink); font-size: clamp(24px, 2.4vw, 34px); letter-spacing: -.042em; line-height: 1.14 }
+.guide-list a:is(:hover,:focus-visible) h2 { color: var(--accent) }
+.guide-list p { margin: 9px 0 0; max-width: 64ch; line-height: 1.5; font-size: 17px }
+.guide-list svg { width: 24px; height: 24px }
+.journal .more-reading { font-size: clamp(36px, 4vw, 60px); margin-top: 70px; padding-top: 70px; border-top: 1px solid var(--border) }
+.journal .stories { margin-top: 36px }
+.journal .stories a { padding-bottom: 16px }
+.prose figure { max-width: 510px; margin: 30px auto }
+.prose .wide { max-width: 100% }
+.prose figure img { border-radius: 12px; outline: 1px solid var(--border) }
+.prose figcaption { color: var(--muted); font-size: 15px; margin-top: 12px }
+.prose kbd { color: var(--ink); font: 550 .94em DM, system-ui, sans-serif; border-bottom: 1px solid var(--accent) }
+.prose table:has(th + td:last-child) tbody th { width: 32% }
+@media (max-width: 780px) {
+  .guide-list a { grid-template-columns: 1fr auto; gap: 20px 16px }
+  .guide-list .keys { grid-column: 1 / -1 }
+  .guide-list p { font-size: 16px }
+}
+@media (max-width: 670px) {
+  .journal-intro { display: block; padding-block: 8px 36px }
+  .journal-intro h1 { font-size: min(15vw, 74px); margin-bottom: 20px }
+  .journal main .stash {
+    display: flex;
+    align-items: center;
+    justify-self: start;
+    gap: 24px;
+    margin-block: 19px 7px;
+    font-size: 16px;
+    line-height: 1.35;
+  }
+  .key-pair { font-size: 9px }
+  .guide-list a > div { grid-column: 1 / -1 }
+  .guide-list .keys { grid-column: 1 }
+  .guide-list svg { grid-area: 1 / 2 }
+  .guide-list p { text-wrap: pretty }
+}
+@media (max-width: 570px) {
+  .prose table:has(th + td:last-child) tr { grid-template-columns: 1fr }
+  .prose table:has(th + td:last-child) tbody th { width: 100% }
+  .prose table:has(th + td:last-child) thead { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden }
+}

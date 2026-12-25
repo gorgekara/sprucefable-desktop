@@ -1,4 +1,6 @@
-# The lookout
+# The lookout archive
+
+These notes document the previous design. The landing page now uses the Mac app mark and cobalt SVG contours.
 
 The sunset and night illustrations are original outputs of the built-in ImageGen tool. They share a horizon so switching scenes can leave the live demo untouched. [Screenery’s Mesa Land Co](https://screeneryui.com/t/desertplot/) informed the time-of-day interaction. [Valbrise](https://screeneryui.com/t/alpine/) was another reference for using a mountain skyline to frame a large heading. The website uses its own HTML, CSS, controls and illustrations.
 

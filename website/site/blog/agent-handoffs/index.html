@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#1c172a" />
+    <meta name="theme-color" content="#080f20" />
     <title>
       How to hand off a coding task from Codex to Antigravity | SpruceFable
     </title>
@@ -39,13 +39,7 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="robots" content="max-image-preview:large" />
-    <link
-      rel="preload"
-      href="/assets/fraunces.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
+
     <link
       rel="preload"
       href="/assets/dm.woff2"
@@ -54,6 +48,7 @@
       crossorigin
     />
     <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/docs.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -113,16 +108,13 @@
   <body class="doc reading">
     <a class="skip" href="#content">Skip to content</a>
     <header>
-      <a class="brand" href="/"
-        ><svg aria-hidden="true"><use href="/assets/woodland.svg#grove" /></svg
-        >SpruceFable</a
-      >
+      <a class="brand" href="/"><img src="/assets/mark.svg" alt="" width="36" height="36">SpruceFable</a>
       <nav aria-label="Main">
-        <a href="/#features">Features</a><a href="/#experts">Experts</a
+        <a href="/#details">Features</a><a href="/#experts">Experts</a
         ><a href="/blog/">Blog</a><a href="/compare/">Compare</a
         ><a href="/#faq">FAQ</a>
       </nav>
-      <a class="guide" href="/#workspace">Try the demo</a>
+      <a class="repo" href="https://github.com/gorgekara/sprucefable-desktop">GitHub <svg aria-hidden="true"><use href="/assets/tools.svg#ArrowUpRight"/></svg></a>
     </header>
     <main id="content">
       <div class="crumb">
@@ -439,16 +431,14 @@ Where should it stop for review?</code></pre>
 
             <h2 id="try-a-two-minute-rehearsal">Try a two-minute rehearsal</h2>
             <p>
-              Open the <a href="/?demo=handoff#workspace">sample handoff</a>.
-              Replace the next task with “Use the saved trail Peña Ridge. Check
-              whether a search for pena returns the correct name and preserves
-              the accent.” Then select <strong>Continue in Antigravity</strong>.
+              Write a handoff for a teammate who has never seen the project.
+              Give them this task. “Search for pena in saved trails. Check
+              whether Peña Ridge appears with its accent intact.”
             </p>
             <p>
-              The example shows the edited task in a scripted response. It stays
-              in your tab, so you can experiment without sharing a repository.
-              In a real project, ask for the before-and-after result, check the
-              file diff and save the outcome for the next session.
+              Read the note in isolation. Can you tell which branch to open,
+              how to run the search and where to record the result? Add
+              any missing steps before sending it to the next agent.
             </p>
             <p>
               To see what the evidence should look like, follow the same bug
@@ -469,10 +459,7 @@ Where should it stop for review?</code></pre>
       </article>
     </main>
     <footer>
-      <a class="brand" href="/"
-        ><svg aria-hidden="true"><use href="/assets/woodland.svg#grove" /></svg
-        >SpruceFable</a
-      >
+      <a class="brand" href="/"><img src="/assets/mark.svg" alt="" width="36" height="36">SpruceFable</a>
       <a href="/blog/">Blog</a><a href="/compare/">Compare</a
       ><a href="/setup/">X setup</a><a href="/privacy/">Privacy</a>
     </footer>

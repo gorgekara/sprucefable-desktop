@@ -39,6 +39,7 @@ test("transformed prompts and indented examples cannot start loops", async t => 
   const deps = {
     db: {
       getThread: () => thread, getProject: () => ({ id: "p", folders: [] }),
+      recoverInterruptedTurns: () => 0,
       enqueueCommand: (command: unknown) => command, listQueuedCommands: () => [],
     },
     providers: { get: () => ({}) },

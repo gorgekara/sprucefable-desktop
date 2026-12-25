@@ -18,6 +18,7 @@ Open http://127.0.0.1:4318 and configure a provider in Settings. The local API l
 - Run `npm run typecheck` for the client and server type checks.
 - Run `npm test` for the test suite.
 - Run `npm run build` followed by `npm start` to serve the built app locally.
+- Build a local standalone app with `SPRUCEFABLE_LOCAL_DEVELOPER_MODE=1 npm run mac:standalone` to enable **Settings → General → Developer Mode**. The live interface uses this checkout while the bundled server keeps running. Keep the flag off for distribution.
 - See `macos/` and `scripts/` for the native Mac shell and packaging scripts.
 
 The [public website](website/README.md), [X scheduling service](x-cloud/README.md) and [opt-in usage collector](usage-cloud/README.md) have separate deployment instructions. Usage sharing is off by default.

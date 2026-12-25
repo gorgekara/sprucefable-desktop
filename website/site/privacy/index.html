@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#1c172a" />
+    <meta name="theme-color" content="#080f20" />
     <title>Privacy and your data | SpruceFable</title>
     <meta
       name="description"
@@ -21,23 +21,17 @@
     <meta property="og:site_name" content="SpruceFable" />
     <meta
       property="og:image"
-      content="https://sprucefable.com/assets/lookout-preview.jpg"
+      content="https://sprucefable.com/assets/workspace-preview.jpg"
     />
     <meta
       property="og:image:alt"
-      content="SpruceFable’s Mac workspace beneath a sunset sky and a forest lookout tower"
+      content="The Mac app for coding agents. SpruceFable, an open-source workspace for Codex and Antigravity."
     />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="robots" content="max-image-preview:large" />
-    <link
-      rel="preload"
-      href="/assets/fraunces.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
+
     <link
       rel="preload"
       href="/assets/dm.woff2"
@@ -46,6 +40,7 @@
       crossorigin
     />
     <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/docs.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -69,16 +64,13 @@
   <body class="doc">
     <a class="skip" href="#content">Skip to content</a>
     <header>
-      <a class="brand" href="/"
-        ><svg aria-hidden="true"><use href="/assets/woodland.svg#grove" /></svg
-        >SpruceFable</a
-      >
+      <a class="brand" href="/"><img src="/assets/mark.svg" alt="" width="36" height="36">SpruceFable</a>
       <nav aria-label="Main">
-        <a href="/#features">Features</a><a href="/#experts">Experts</a
+        <a href="/#details">Features</a><a href="/#experts">Experts</a
         ><a href="/blog/">Blog</a><a href="/compare/">Compare</a
         ><a href="/#faq">FAQ</a>
       </nav>
-      <a class="guide" href="/#workspace">Try the demo</a>
+      <a class="repo" href="https://github.com/gorgekara/sprucefable-desktop">GitHub <svg aria-hidden="true"><use href="/assets/tools.svg#ArrowUpRight"/></svg></a>
     </header>
     <main id="content">
       <h1>Privacy and your data</h1>
@@ -88,9 +80,7 @@
       </p>
       <h2>On this website</h2>
       <p>
-        The demo uses sample messages. It runs in your browser and does not
-        connect to your Mac workspace, an AI provider or your X account. This
-        site uses no advertising pixels or analytics scripts. Cloudflare serves
+        The screenshots and animations show sample projects. This site uses no advertising pixels or analytics scripts. Cloudflare serves
         the files and may process network information such as your IP address
         and browser details to deliver and protect the site. See
         <a href="https://www.cloudflare.com/privacypolicy/"
@@ -99,7 +89,7 @@
       </p>
       <h2>In the Mac app</h2>
       <p>
-        Spruce Fable stores Spruce chats, files, preferences, voice profiles and
+        Spruce Fable stores Spruce chats, files, preferences and
         a local copy of your post schedule. When you ask an expert for help, the
         selected AI provider receives your request and relevant context. This
         can include earlier messages, attached files and the writing samples you
@@ -138,9 +128,14 @@
       </p>
       <p>
         When you request recent posts, the cloud service relays them from X for
-        cloud accounts. It does not save those results to the queue. You can
-        choose recent posts as examples for your voice profile. The saved
-        profile is used in the X expert’s direct chat.
+        cloud accounts. It does not save those results to the queue.
+      </p>
+      <p>
+        If you connect Orbit X, SpruceFable can request your writing profile
+        and scheduled posts for the selected account. The X expert can use
+        that profile when drafting. Scheduling through Orbit X sends the post
+        text, selected account and delivery time to Orbit X.
+        <a href="/blog/orbit-x-queue/">Check which queue holds your post</a>.
       </p>
       <p>
         Spruce Fable sends the post text to X when you publish it or when your
@@ -149,25 +144,22 @@
       </p>
       <h2>Your controls</h2>
       <p>
-        Open <strong>My voice → Reset profile</strong> to clear saved
-        preferences and examples. Use <strong>Schedule</strong> to cancel
-        pending posts. Click the active handle and choose
+        Manage your writing profile and Orbit X posts in Orbit X. Disconnecting
+        Orbit X leaves its scheduled posts in place. Use <strong>Schedule</strong>
+        in SpruceFable to cancel local or existing Spruce cloud posts. Click the active handle and choose
         <strong>Disconnect</strong> to remove stored credentials after pending
         posts are cleared. You can also revoke access in
         <a href="https://x.com/settings/connected_apps">X’s connected apps</a>.
       </p>
       <p>
-        Disconnecting leaves local chat history and voice settings on your Mac.
+        Disconnecting leaves local chat history on your Mac.
         It does not remove published posts from X. Each connected account has
-        its own schedule and voice settings, while the X expert conversation is
+        its own schedule, while the X expert conversation is
         shared across accounts on your Mac.
       </p>
     </main>
     <footer>
-      <a class="brand" href="/"
-        ><svg aria-hidden="true"><use href="/assets/woodland.svg#grove" /></svg
-        >SpruceFable</a
-      >
+      <a class="brand" href="/"><img src="/assets/mark.svg" alt="" width="36" height="36">SpruceFable</a>
       <a href="/blog/">Blog</a><a href="/compare/">Compare</a
       ><a href="/setup/">X setup</a><a href="/privacy/">Privacy</a>
     </footer>

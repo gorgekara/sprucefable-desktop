@@ -13,7 +13,7 @@ test("desktop live updates use the existing origin and leave API and built UI av
   t.after(() => fs.unlinkSync("." + file));
   const app = express();
   app.use(express.json());
-  const live = developerMode(process.cwd());
+  const live = developerMode("/Applications/SpruceFable.app/Contents/Resources/server", process.cwd());
   live.install(app);
   app.get("/api/example", (_, res) => res.send("stable"));
   app.get(/^\/(?!api|ws|assets\/).*/, (_, res) => res.type("text/html").send("built"));
@@ -31,6 +31,7 @@ test("desktop live updates use the existing origin and leave API and built UI av
     body: JSON.stringify({ enabled }),
   });
   const get = async (path: string) => (await fetch(origin + path)).text();
+  assert.deepEqual(JSON.parse(await get("/api/developer-mode")), { available: true, enabled: false });
   assert.equal((await toggle(true, "https://example.org")).status, 403);
   assert.equal(await get("/"), "built");
   assert.equal((await toggle(true)).status, 200);

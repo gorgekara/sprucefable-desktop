@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#1c172a" />
+    <meta name="theme-color" content="#080f20" />
     <title>
       How to review AI-generated code before you commit | SpruceFable
     </title>
@@ -39,13 +39,7 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="robots" content="max-image-preview:large" />
-    <link
-      rel="preload"
-      href="/assets/fraunces.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
+
     <link
       rel="preload"
       href="/assets/dm.woff2"
@@ -54,6 +48,7 @@
       crossorigin
     />
     <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/docs.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -113,16 +108,13 @@
   <body class="doc reading">
     <a class="skip" href="#content">Skip to content</a>
     <header>
-      <a class="brand" href="/"
-        ><svg aria-hidden="true"><use href="/assets/woodland.svg#grove" /></svg
-        >SpruceFable</a
-      >
+      <a class="brand" href="/"><img src="/assets/mark.svg" alt="" width="36" height="36">SpruceFable</a>
       <nav aria-label="Main">
-        <a href="/#features">Features</a><a href="/#experts">Experts</a
+        <a href="/#details">Features</a><a href="/#experts">Experts</a
         ><a href="/blog/">Blog</a><a href="/compare/">Compare</a
         ><a href="/#faq">FAQ</a>
       </nav>
-      <a class="guide" href="/#workspace">Try the demo</a>
+      <a class="repo" href="https://github.com/gorgekara/sprucefable-desktop">GitHub <svg aria-hidden="true"><use href="/assets/tools.svg#ArrowUpRight"/></svg></a>
     </header>
     <main id="content">
       <div class="crumb">
@@ -176,21 +168,16 @@
               summary in chat.
             </p>
             <p>
-              You can try this review here. Open the
-              <a href="/?demo=trail#workspace">Trailhead search example</a> in
-              another tab. It runs a small JavaScript filter and its checks in
-              your browser. The agent replies and Git changes are scripted. The
-              data set has three trails, which makes it easy to see exactly what
-              each check proves.
+              Consider Trailhead, a hiking app with three saved trails.
+              A hiker wants to find “Peña Ridge” by typing “pena”. The agent
+              reports that every test passes. Here’s how to check that claim.
             </p>
 
             <h2 id="how-can-three-tests-pass-while-search-is-broken">
               How can three tests pass while search is broken?
             </h2>
             <p>
-              In Preview, type <code>ridge</code>. You should see Peña Ridge,
-              6.4 km. Replace that query with <code>pena</code>. No matches. Now
-              open Terminal. The original version passes three checks.
+              The original search finds Peña Ridge, 6.4 km, for <code>ridge</code>. A search for <code>pena</code> returns nothing. Yet the filter passes three checks.
             </p>
             <table>
               <caption>
@@ -242,15 +229,14 @@
             <p>
               Write an acceptance test that distinguishes those outcomes.
               Include an identifying field such as the trail ID if the
-              application has one. Here’s a small example using the browser
-              demo’s data shape. The additional distance check helps catch a
+              application has one. Here’s a small example using Trailhead’s data. The additional distance check helps catch a
               lookup that returns a different fixture.
             </p>
             <pre><code>const [result] = search("pena", true)
 assert.equal(result.name, "Peña Ridge")
 assert.equal(result.distance, "6.4 km")</code></pre>
             <p>
-              In the demo, the second argument chooses the matching behavior.
+              In this example, the second argument chooses the matching behavior.
               The original version passes <code>false</code>. The revised
               version passes <code>true</code>. In a real repository, you would
               usually run the same new assertion against the original
@@ -262,10 +248,7 @@ assert.equal(result.distance, "6.4 km")</code></pre>
               Read the smallest meaningful diff
             </h2>
             <p>
-              Return to Preview and select
-              <strong>Ask the team to match “pena” to “Peña”</strong>. The
-              result should appear. Switch to Changes. The proposed fix changes
-              the function that builds a comparison key.
+              The proposed patch changes the function that builds a comparison key.
             </p>
             <pre><code>const key = s =&gt; s.toLowerCase()
   .normalize("NFD")
@@ -323,7 +306,6 @@ assert.equal(result.distance, "6.4 km")</code></pre>
               What does the fourth passing test prove?
             </h2>
             <p>
-              Open Terminal again and select <strong>Run tests again</strong>.
               The revised example adds a fourth check. It tests whether the
               first result for <code>pena</code> has the name “Peña Ridge”.
               That’s evidence for one specific requirement. It doesn’t tell you
@@ -332,20 +314,10 @@ assert.equal(result.distance, "6.4 km")</code></pre>
               still makes a network request.
             </p>
             <p>
-              Try a separate check in Preview. Search for <code>PEÑA</code>,
-              then clear the field. Confirm that all three trails return and
-              that the original spelling is still visible. Select
-              <strong>Restore original version</strong> to compare the two
-              versions again. Watch which input changes the outcome and which
-              stays the same.
-            </p>
-            <p>
-              There’s a subtle detail in this particular demo. Restoring the
-              original also restores the three-test suite. That makes the
-              missing coverage easy to demonstrate, but it can hide a
-              regression. In a real review, keep the new test in place while you
-              temporarily run it against the old behavior. Make sure it fails
-              for the reason you expect.
+              Try a separate check. Search for <code>PEÑA</code>, then clear
+              the field. Confirm that all three trails return with their
+              original spelling. Keep the new test in place while you run it
+              against the old filter to verify that it catches the bug.
             </p>
 
             <h2 id="separate-a-function-check-from-an-offline-test">
@@ -381,9 +353,7 @@ assert.equal(result.distance, "6.4 km")</code></pre>
               </li>
             </ol>
             <p>
-              Run that sequence on the actual product when available. The
-              browser demo has fixed in-memory data and no persistent trail
-              store. It can’t provide evidence for a device restart.
+              Run that sequence on a device. An in-memory filter test can’t tell you whether the saved trails survive a restart.
             </p>
 
             <h2 id="check-what-youre-about-to-commit">
@@ -455,7 +425,7 @@ git diff --cached</code></pre>
               <p>
                 Verified the local filter with three saved trails. Typing “pena”
                 returns “Peña Ridge” and preserves the display name. The four
-                browser checks pass. Still open — test a cold start offline and
+                filter checks pass. Still open — test a cold start offline and
                 decide how to order two names that differ only by an accent.
                 Keep the trail ID as the selection key.
               </p>
@@ -479,10 +449,7 @@ git diff --cached</code></pre>
       </article>
     </main>
     <footer>
-      <a class="brand" href="/"
-        ><svg aria-hidden="true"><use href="/assets/woodland.svg#grove" /></svg
-        >SpruceFable</a
-      >
+      <a class="brand" href="/"><img src="/assets/mark.svg" alt="" width="36" height="36">SpruceFable</a>
       <a href="/blog/">Blog</a><a href="/compare/">Compare</a
       ><a href="/setup/">X setup</a><a href="/privacy/">Privacy</a>
     </footer>

@@ -409,7 +409,10 @@ test("the routing picker previews matches only on demand, outside the permission
   const trigger = main.querySelector<HTMLButtonElement>('[aria-label^="Expert routing and preview"]')!;
   assert.match(trigger.textContent!, /ExpertsAuto/);
   assert.equal(preview.mock.callCount(), 0);
-  assert.doesNotMatch(main.querySelector('[aria-label^="Permissions for this thread"]')!.textContent!, /Auto/);
+  // Permissions now live inside the model selector footer, keeping the composer bar uncluttered
+  assert.equal(main.querySelector('[aria-label^="Permissions for this thread"]'), null);
+  assert.equal(main.querySelector('[aria-label*="Voice dictation"]'), null);
+  assert.ok(main.querySelector('[aria-label^="Talk hands-free"]'));
   flushSync(() => trigger.click());
   await t.waitFor(() => assert.match(document.body.textContent!, /Design · Matched checkout/));
   assert.deepEqual(preview.mock.calls[0].arguments.slice(0, 3), ["a", "Review checkout", "auto_fast"]);
@@ -447,8 +450,11 @@ test("full access from the new-thread picker waits for explicit thread confirmat
     onUpdateThreadPrefs, onRequestConfirm,
   } as React.ComponentProps<typeof ChatCanvas>;
   flushSync(() => root.render(<ChatCanvas {...props} />));
-  const trigger = main.querySelector<HTMLButtonElement>('[aria-label^="Permissions for this thread"]')!;
-  flushSync(() => trigger.click());
+  const modelTrigger = main.querySelector<HTMLButtonElement>('[aria-label^="Model and reasoning effort"]')!;
+  flushSync(() => modelTrigger.click());
+  const permTrigger = document.body.querySelector<HTMLButtonElement>('[aria-label^="Permissions for this thread"]')!;
+  assert.ok(permTrigger);
+  flushSync(() => permTrigger.click());
   const full = Array.from(document.querySelectorAll<HTMLButtonElement>('[role="option"]')).find(b => b.textContent?.startsWith("Full access"));
   assert.ok(full);
   flushSync(() => full.click());
@@ -525,7 +531,7 @@ test("composer shows only the model and reasoning effort in the trigger", async 
   } as unknown as React.ComponentProps<typeof ChatCanvas>;
   flushSync(() => root.render(<ChatCanvas {...props} />));
   const trigger = main.querySelector('[aria-label^="Model and reasoning effort"]')!;
-  assert.equal(trigger.textContent?.replace("·", " ·"), "GPT-6.3-Astra · Medium");
+  assert.equal(trigger.textContent, "GPT-6.3-AstraMedium");
 });
 
 test("one Talk click replaces the input with a live waveform and Escape restores it", async t => {

@@ -139,7 +139,7 @@ const BtwToolCallsBlock: React.FC<{
   const isOpen = expanded || (isStreaming && runningCount > 0);
 
   return (
-    <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border)] overflow-hidden">
+    <div className="rounded-xl bg-[var(--bg-surface)] overflow-hidden">
       <button
         type="button"
         onClick={() => setExpanded((v) => !v)}
@@ -799,7 +799,7 @@ export const BtwSidebar: React.FC<BtwSidebarProps> = ({
                 if (msg.role === "user") {
                   return (
                     <div key={msg.id} className="flex justify-end">
-                      <div className="max-w-[88%] rounded-2xl rounded-tr-sm px-3.5 py-2.5 bg-[var(--bg-surface)] border border-[var(--border)] text-[13.5px] leading-relaxed text-[var(--ink)] space-y-2">
+                      <div className="message-bubble max-w-[88%] rounded-2xl rounded-tr-sm px-3.5 py-2.5 bg-[var(--bg-surface)] text-[13.5px] leading-relaxed text-[var(--ink)] space-y-2">
                         {msg.content && (
                           <div className="whitespace-pre-wrap break-words">{msg.content}</div>
                         )}

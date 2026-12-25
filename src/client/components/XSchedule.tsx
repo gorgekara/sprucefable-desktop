@@ -11,7 +11,12 @@ import {
   Clock3,
 } from "lucide-react";
 import twitterText from "twitter-text";
-import type { XSchedule, XPost } from "@shared/xSchedule";
+import {
+  EMPTY_X_LOCAL_PROFILE,
+  type XLocalProfile,
+  type XSchedule,
+  type XPost,
+} from "@shared/xSchedule";
 import { apiRequest } from "../lib/api";
 
 export type XDraft = { text: string; due?: number; id?: string };
@@ -47,9 +52,13 @@ export function XSchedulePanel({
   const [error, report] = useState("");
   const [manage, showAccounts] = useState(accountsOpen);
   const [setup, configure] = useState<boolean | "update">(false);
-  const [source, choose] = useState<"local" | "orbit" | "cloud" | null>(
-    orbitOpen ? "orbit" : null,
+  const [source, choose] = useState<"local" | "orbit" | "cloud" | "profile" | null>(
+    orbitOpen ? "orbit" : draft ? "local" : null,
   );
+  const [profileDraft, setProfileDraft] = useState<XLocalProfile>({
+    ...EMPTY_X_LOCAL_PROFILE,
+  });
+  const [profileDirty, setProfileDirty] = useState(false);
   const [orbitHandle, selectOrbit] = useState(initialOrbitHandle);
   const [history, past] = useState(false);
   const [confirm, ask] = useState("");
@@ -59,7 +68,12 @@ export function XSchedulePanel({
     modal.current?.querySelector<HTMLElement>("#x-dialog-title")?.focus();
   }, []);
   useEffect(() => {
-    if (busy || (data && (manage || setup || editing || source === "orbit")))
+    if (data?.profile && !profileDirty) {
+      setProfileDraft(data.profile);
+    }
+  }, [data?.profile, profileDirty]);
+  useEffect(() => {
+    if (busy || (data && (manage || setup || editing || source === "orbit" || source === "profile")))
       return;
     const load = async () => {
       const id = ++sequence.current;
@@ -95,7 +109,10 @@ export function XSchedulePanel({
         }),
       });
       set(result);
-      if (action === "updateCredentials")
+      if (action === "saveProfile") {
+        setProfileDirty(false);
+        notify("Saved local X profile.");
+      } else if (action === "updateCredentials")
         notify("Credentials updated for @" + result.account?.username + ".");
       else if (action === "disconnect")
         notify("@" + data?.account?.username + " disconnected.");
@@ -119,7 +136,7 @@ export function XSchedulePanel({
     }
   }
   function start(post?: XPost) {
-    choose(post ? (post.cloud ? "cloud" : "local") : null);
+    choose(post ? (post.cloud ? "cloud" : "local") : "local");
     notify("");
     edit(post ? { id: post.id, text: post.text } : { text: "" });
     date(post ? localTime(post.due) : "");
@@ -133,6 +150,7 @@ export function XSchedulePanel({
   const rows = history ? published : upcoming;
   const account = data?.account;
   const orbit = source === "orbit";
+  const profileOpen = source === "profile";
   useEffect(() => {
     // Remember the view only. Every new post still requires an explicit choice.
     if (!editing && !manage && !setup)
@@ -379,7 +397,8 @@ export function XSchedulePanel({
                 ))}
               <p className="muted x-account-note">
                 Accounts share chat history. Scheduled posts stay with the account
-                you chose. Manage your writing voice in Orbit X.
+                you chose. Configure your local voice, project, bio, and topics in
+                Profile (or optionally connect Orbit X).
               </p>
             </div>
           ) : (
@@ -387,7 +406,7 @@ export function XSchedulePanel({
               {!editing && (
                 <div className="x-line my-3">
                   <button
-                    aria-pressed={!orbit}
+                    aria-pressed={!orbit && !profileOpen}
                     onClick={() => {
                       choose(null);
                       notify("");
@@ -395,6 +414,15 @@ export function XSchedulePanel({
                     }}
                   >
                     Spruce
+                  </button>
+                  <button
+                    aria-pressed={profileOpen}
+                    onClick={() => {
+                      choose("profile");
+                      notify("");
+                    }}
+                  >
+                    Profile
                   </button>
                   <button
                     aria-pressed={orbit}
@@ -413,7 +441,7 @@ export function XSchedulePanel({
                   )}
                 </div>
               )}
-              {((!editing && !orbit) || (editing && source === "local")) && (
+              {((!editing && !orbit && !profileOpen) || (editing && source === "local")) && (
                 <div className="x-line muted my-3">
                   {account ? (
                     <>
@@ -566,6 +594,93 @@ export function XSchedulePanel({
                             : "Schedule on this Mac"}
                       </button>
                     )}
+                  </div>
+                </form>
+              ) : profileOpen ? (
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    if (busy) return;
+                    void act("saveProfile", { profile: profileDraft });
+                  }}
+                >
+                  <p className="muted mb-3">
+                    Stored locally on this Mac. The X expert uses this voice,
+                    project, bio, topics, and local knowledge by default.
+                  </p>
+                  <label>
+                    Voice & style
+                    <textarea
+                      rows={3}
+                      maxLength={6000}
+                      value={profileDraft.voice}
+                      placeholder="Tone, cadence, writing rules, phrases to avoid..."
+                      onChange={(e) => {
+                        setProfileDirty(true);
+                        setProfileDraft((p) => ({ ...p, voice: e.target.value }));
+                      }}
+                    />
+                  </label>
+                  <label>
+                    Project
+                    <textarea
+                      rows={2}
+                      maxLength={6000}
+                      value={profileDraft.project}
+                      placeholder="What you're building, product details, current milestones..."
+                      onChange={(e) => {
+                        setProfileDirty(true);
+                        setProfileDraft((p) => ({ ...p, project: e.target.value }));
+                      }}
+                    />
+                  </label>
+                  <label>
+                    Bio
+                    <input
+                      type="text"
+                      maxLength={6000}
+                      value={profileDraft.bio}
+                      placeholder="Your X bio and positioning..."
+                      onChange={(e) => {
+                        setProfileDirty(true);
+                        setProfileDraft((p) => ({ ...p, bio: e.target.value }));
+                      }}
+                    />
+                  </label>
+                  <label>
+                    Topics
+                    <input
+                      type="text"
+                      maxLength={6000}
+                      value={profileDraft.topics}
+                      placeholder="Core topics and niches you post about..."
+                      onChange={(e) => {
+                        setProfileDirty(true);
+                        setProfileDraft((p) => ({ ...p, topics: e.target.value }));
+                      }}
+                    />
+                  </label>
+                  <label>
+                    Local knowledge
+                    <textarea
+                      rows={3}
+                      maxLength={6000}
+                      value={profileDraft.knowledge}
+                      placeholder="Proof points, numbers, lessons, or extra notes for drafts..."
+                      onChange={(e) => {
+                        setProfileDirty(true);
+                        setProfileDraft((p) => ({ ...p, knowledge: e.target.value }));
+                      }}
+                    />
+                  </label>
+                  <div className="x-line justify-end mt-3">
+                    <button
+                      type="submit"
+                      className="modal-button primary"
+                      disabled={busy}
+                    >
+                      {busy ? "Saving…" : "Save local profile"}
+                    </button>
                   </div>
                 </form>
               ) : orbit ? (

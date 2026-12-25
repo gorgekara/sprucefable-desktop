@@ -1,15 +1,26 @@
 # SpruceFable
 
-> SpruceFable (Spruce Fable) is an AI coding agent workspace for macOS. It connects Codex and Antigravity to local projects. The website demo runs scripted examples in a browser.
+> SpruceFable (Spruce Fable) is an open-source AI coding agent workspace for macOS. It connects Codex and Antigravity to local projects.
 
 ## Product
 
-- [SpruceFable for Mac](https://sprucefable.com/): Project threads, expert teams, editable handoffs, Git worktrees and local automations.
-- [Interactive demo](https://sprucefable.com/#workspace): Sample data only, with no provider connection.
-- [Frequently asked questions](https://sprucefable.com/#faq): Providers, model switching, MCP tools and local scheduling.
+- [SpruceFable for Mac](https://sprucefable.com/): Open-source desktop app with project threads, expert teams, editable handoffs, Git worktrees and local automations.
+- [Download for Mac](https://github.com/gorgekara/sprucefable-desktop/releases/latest): Signed macOS desktop app releases.
+- [GitHub repository](https://github.com/gorgekara/sprucefable-desktop): Public source code and local setup instructions.
+- [Features](https://sprucefable.com/#details): Mac app screenshots and short animations using sample projects.
+- [Frequently asked questions](https://sprucefable.com/#faq): Open source access, providers, model switching, MCP tools and local scheduling.
 
 ## Blog
 
+- [Mac shortcuts and slash commands](https://sprucefable.com/blog/mac-shortcuts/)
+- [Steer the fix or queue the next task?](https://sprucefable.com/blog/steer-or-queue/)
+- [Find the thread you meant to come back to](https://sprucefable.com/blog/find-a-thread/)
+- [Report a bug with your voice and a screenshot](https://sprucefable.com/blog/voice-and-markup/)
+- [Tune the workspace before a long coding session](https://sprucefable.com/blog/workspace-settings/)
+- [Give a specialist one rule worth remembering](https://sprucefable.com/blog/expert-playbooks/)
+- [Run a check once, for an hour or every morning](https://sprucefable.com/blog/background-checks/)
+- [Undo one file and keep the conversation](https://sprucefable.com/blog/restore-files/)
+- [Check the X queue before posting a release note](https://sprucefable.com/blog/orbit-x-queue/)
 - [How to hand off a coding task from Codex to Antigravity](https://sprucefable.com/blog/agent-handoffs/)
 - [How to run two AI agents in parallel with Git worktrees](https://sprucefable.com/blog/git-worktrees/)
 - [How to review AI-generated code before you commit](https://sprucefable.com/blog/review-ai-code/)

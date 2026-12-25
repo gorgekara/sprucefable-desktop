@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#1c172a" />
+    <meta name="theme-color" content="#080f20" />
     <title>Connect X and schedule posts on Mac | SpruceFable</title>
     <meta
       name="description"
@@ -24,23 +24,17 @@
     <meta property="og:site_name" content="SpruceFable" />
     <meta
       property="og:image"
-      content="https://sprucefable.com/assets/lookout-preview.jpg"
+      content="https://sprucefable.com/assets/workspace-preview.jpg"
     />
     <meta
       property="og:image:alt"
-      content="SpruceFable’s Mac workspace beneath a sunset sky and a forest lookout tower"
+      content="The Mac app for coding agents. SpruceFable, an open-source workspace for Codex and Antigravity."
     />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="robots" content="max-image-preview:large" />
-    <link
-      rel="preload"
-      href="/assets/fraunces.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
+
     <link
       rel="preload"
       href="/assets/dm.woff2"
@@ -49,6 +43,7 @@
       crossorigin
     />
     <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/docs.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -72,16 +67,13 @@
   <body class="doc">
     <a class="skip" href="#content">Skip to content</a>
     <header>
-      <a class="brand" href="/"
-        ><svg aria-hidden="true"><use href="/assets/woodland.svg#grove" /></svg
-        >SpruceFable</a
-      >
+      <a class="brand" href="/"><img src="/assets/mark.svg" alt="" width="36" height="36">SpruceFable</a>
       <nav aria-label="Main">
-        <a href="/#features">Features</a><a href="/#experts">Experts</a
+        <a href="/#details">Features</a><a href="/#experts">Experts</a
         ><a href="/blog/">Blog</a><a href="/compare/">Compare</a
         ><a href="/#faq">FAQ</a>
       </nav>
-      <a class="guide" href="/#workspace">Try the demo</a>
+      <a class="repo" href="https://github.com/gorgekara/sprucefable-desktop">GitHub <svg aria-hidden="true"><use href="/assets/tools.svg#ArrowUpRight"/></svg></a>
     </header>
     <main id="content">
       <h1>Connect X to Spruce Fable</h1>
@@ -101,17 +93,27 @@
         Check the handle in your browser and approve access to read your profile
         and posts, publish posts and stay connected for scheduling. Keep Spruce
         Fable open on the same Mac until your handle appears. Sign-in never
-        posts anything. Cloud scheduling uses Spruce Fable’s X app, so you don’t
+        posts anything. Spruce sign-in uses SpruceFable’s X app, so you don’t
         need developer credentials.
       </p>
       <h2>2. Schedule a post</h2>
       <p>
         Ask the expert for a draft and select
         <strong>Review and schedule</strong>. Check the account, text, date and
-        time zone. Click <strong>Schedule post</strong> and check that it
-        appears in <strong>Schedule</strong>. When the account says
-        <strong>Cloud</strong>, you can close the app and put your Mac to sleep
-        after the post is saved.
+        time zone. Choose where to schedule the post.
+      </p>
+      <ul>
+        <li><strong>On this Mac</strong> stores the queue locally, even with
+          Spruce sign-in. Select <strong>Schedule on this Mac</strong> and leave
+          SpruceFable open with the Mac awake and online. Posts over ten
+          minutes late are marked missed.</li>
+        <li><strong>Orbit X · Paid</strong> requires a connected account and an
+          active Orbit X plan. Check the handle on <strong>Schedule with Orbit X</strong>
+          before confirming. Once saved there, a post can publish while your Mac sleeps.</li>
+      </ul>
+      <p>
+        See <a href="/blog/orbit-x-queue/">how to check today’s queue</a>
+        before adding another post.
       </p>
       <p>
         <strong>Post now</strong> and sending <strong>post it</strong> in the X
@@ -120,8 +122,9 @@
       </p>
       <h2>3. Manage your queue</h2>
       <p>
-        Open <strong>Schedule</strong> to edit or cancel before publishing
-        begins. Switching accounts leaves posts with their original account.
+        Use <strong>Schedule</strong> for local and existing Spruce cloud posts.
+        Edit or cancel Orbit X posts in Orbit X. Switching accounts leaves
+        posts with their original account.
         Cancel pending posts before disconnecting. Check X before retrying if
         delivery is uncertain.
       </p>
@@ -194,10 +197,7 @@
       <p><a href="/privacy/">How Spruce Fable handles connected accounts</a></p>
     </main>
     <footer>
-      <a class="brand" href="/"
-        ><svg aria-hidden="true"><use href="/assets/woodland.svg#grove" /></svg
-        >SpruceFable</a
-      >
+      <a class="brand" href="/"><img src="/assets/mark.svg" alt="" width="36" height="36">SpruceFable</a>
       <a href="/blog/">Blog</a><a href="/compare/">Compare</a
       ><a href="/setup/">X setup</a><a href="/privacy/">Privacy</a>
     </footer>

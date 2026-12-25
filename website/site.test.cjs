@@ -140,3 +140,142 @@ test("the woodland parody stays outside product data and search snippets", () =>
     /"award"|"review"|"aggregateRating"|Hazel/i,
   );
 });
+
+test("feature animations have local GIFs and accessible stills", () => {
+  const images = pages.get("/").querySelectorAll("#details img[data-gif]");
+  assert.equal(images.length, 3);
+  for (const image of images) {
+    const gif = image.getAttribute("data-gif");
+    assert.match(gif, /^\/assets\/[a-z]+\.gif$/);
+    assert.equal(image.getAttribute("src"), gif.replace(/\.gif$/, ".webp"));
+    assert.ok(image.getAttribute("alt").trim());
+    assert.equal(readFileSync(path.join(site, gif)).toString("ascii", 0, 3), "GIF");
+  }
+});
+
+test("the app mark replaces woodland branding and demo links across the site", () => {
+  for (const [route, doc] of pages) {
+    assert.ok(doc.querySelector('header .brand img[src="/assets/mark.svg"]'), route);
+    assert.doesNotMatch(doc.toString(), /woodland\.svg|hazel\.svg|\/crew\/|\?demo=|try the demo|browser demo/i, route);
+  }
+  const home = pages.get("/");
+  assert.ok(home.querySelector('#workspace a[href="/assets/app-workspace.webp"] img'));
+  assert.equal(home.querySelector("#interactive-app, #sandbox, .film"), null);
+  assert.deepEqual(
+    [...home.querySelectorAll("script[src]")].map(node => node.getAttribute("src")),
+    ["/landing.js"],
+  );
+  assert.doesNotMatch(read("llms.txt"), /demo/i);
+});
+
+function openLanding(reduced = false) {
+  const { document, window } = parseHTML(read("index.html"));
+  const observers = new Map();
+  const motion = new window.EventTarget();
+  motion.matches = reduced;
+  require("node:vm").runInNewContext(read("landing.js"), {
+    document,
+    matchMedia: () => motion,
+    location: { hash: "" },
+    addEventListener() {},
+    IntersectionObserver: class {
+      constructor(callback) { this.callback = callback; }
+      observe(image) { observers.set(image, this.callback); }
+    },
+  });
+  return { document, window, motion, observers };
+}
+
+test("reduced motion starts with stills and permits explicit playback", () => {
+  const { document, observers } = openLanding(true);
+  const image = document.querySelector("[data-gif]");
+  const button = document.querySelector(".chapters button");
+  const poster = image.src;
+  observers.get(image)([{ isIntersecting: true }]);
+  assert.equal(image.src, poster);
+  assert.match(button.getAttribute("aria-label"), /Play animation/);
+  button.click();
+  assert.equal(image.src, image.dataset.gif);
+  button.click();
+  assert.equal(image.src, poster);
+});
+
+test("animations stop off screen and when the motion preference changes", () => {
+  const { window, motion, observers } = openLanding();
+  assert.equal(observers.size, 3);
+  for (const [image, notify] of observers) {
+    const poster = image.src;
+    notify([{ isIntersecting: true }]);
+    assert.equal(image.src, image.dataset.gif);
+    notify([{ isIntersecting: false }]);
+    assert.equal(image.src, poster);
+    notify([{ isIntersecting: true }]);
+  }
+  motion.matches = true;
+  motion.dispatchEvent(new window.Event("change"));
+  for (const image of observers.keys()) assert.match(image.src, /\.webp$/);
+});
+
+test("the feature directory handles search, missing results and clearing", () => {
+  const { document, window } = openLanding();
+  const input = document.querySelector("#features input");
+  function search(value) {
+    input.value = value;
+    input.dispatchEvent(new window.Event("input"));
+    return [...document.querySelectorAll(".topics > div")].filter(row => !row.hidden);
+  }
+  const all = search("");
+  assert.ok(all.length >= 24);
+  for (const query of ["Git", "Whisper", "Developer Mode", "quota", "sort", "handoff"]) {
+    const matches = search(query);
+    assert.ok(matches.length > 0 && matches.length < all.length, query);
+    assert.ok(matches.every(row => row.closest("details").open));
+  }
+  assert.equal(search("zzzmissing").length, 0);
+  assert.match(document.querySelector(".results").textContent, /No matches/);
+  assert.equal(search("   ").length, all.length);
+});
+
+test("every guide is indexed in the blog, guide finder and llms.txt", () => {
+  const blog = pages.get("/blog/");
+  const items = graph(blog).find(node => node["@type"] === "Blog").mainEntity.itemListElement;
+  const routes = publicPages.filter(route => /^\/blog\/.+\/$/.test(route));
+  assert.deepEqual(items.map(item => new URL(item.url).pathname).sort(), routes.sort());
+  items.forEach(({ url, name, position }, index) => {
+    const route = new URL(url).pathname;
+    assert.equal(position, index + 1);
+    assert.equal(pages.get(route).querySelector("h1").textContent.trim().replace(/\s+/g, " "), name);
+    assert.ok(blog.querySelector('main a[href="' + route + '"]'), route);
+    assert.ok(pages.get("/").querySelector('.directory a[href="' + route + '"]'), route);
+    assert.ok(read("llms.txt").includes(url), route);
+  });
+});
+
+test("the guide finder recognizes shortcut symbols and equivalent Mac key names", () => {
+  const { document, window } = openLanding();
+  const input = document.querySelector("#features input");
+  for (const [query, target] of [
+    ["⌃S", "steer-or-queue/#stash"],
+    ["Ctrl+S", "steer-or-queue/#stash"],
+    ["Control + R", "steer-or-queue/#history"],
+    ["⌥↵", "steer-or-queue/"],
+    ["Cmd+Shift+F", "find-a-thread/"],
+    ["/btw", "steer-or-queue/#side"],
+    ["/ship", "mac-shortcuts/#project"],
+  ]) {
+    input.value = query;
+    input.dispatchEvent(new window.Event("input"));
+    const row = document.querySelector('.topics a[href="/blog/' + target + '"]').parentElement;
+    assert.ok(!row.hidden && row.closest("details").open, query);
+  }
+});
+
+test("the shortcut reference covers every built-in composer command", () => {
+  const source = readFileSync(path.join(__dirname, "../src/client/components/ChatCanvas.tsx"), "utf8");
+  const commands = source.match(/const builtIns: SlashCommand\[\] = \[([\s\S]*?)\n\s*\];/);
+  assert.ok(commands, "Cannot locate the command list in ChatCanvas");
+  const expected = Array.from(commands[1].matchAll(/name: "([^"]+)"/g), match => "/" + match[1]);
+  const reference = pages.get("/blog/mac-shortcuts/");
+  const rows = reference.querySelectorAll('th[scope="row"] code');
+  assert.deepEqual(Array.from(rows, node => node.textContent).sort(), expected.sort());
+});

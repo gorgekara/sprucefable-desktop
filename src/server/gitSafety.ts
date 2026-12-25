@@ -76,36 +76,92 @@ export function resolveThreadWorkspace(
 
 // Locks cover every subfolder of a checkout, across all threads in this server.
 // Reject concurrent writes so an old confirmation cannot run later against new data.
-class CheckoutBusyError extends Error {}
-const held = new Set<string>();
-const waitingTurns = new Set<() => void>();
-export function acquireCheckout(...folders: string[]): () => void {
-  const roots = new Set(folders.map((folder) => findRoot(requireDirectory(folder))));
-  for (const root of roots) {
-    if (held.has(root))
-      throw new CheckoutBusyError("This checkout is busy in another operation. Wait for it to finish and try again.");
-  }
-  for (const root of roots) held.add(root);
-  let released = false;
-  return () => {
-    if (released) return;
-    released = true;
-    for (const root of roots) held.delete(root);
-    for (const retry of waitingTurns) retry();
-  };
+interface CheckoutOwner {
+  title: string;
+  isActive?: () => boolean;
+  onAbandoned?: () => void;
 }
 
-// Only conversational turns can wait. Confirmed Git actions must still fail fast.
+interface CheckoutLock {
+  owner?: CheckoutOwner;
+  release: () => void;
+}
+
+class CheckoutBusyError extends Error {
+  constructor(readonly blocker: CheckoutLock) {
+    super("This checkout is busy in another operation. Wait for it to finish and try again.");
+  }
+}
+
+const held = new Map<string, CheckoutLock>();
+const waitingTurns = new Set<() => void>();
+let monitor: NodeJS.Timeout | undefined;
+
+// Never expire a writer just because it is slow. A cancelled turn can leave
+// a provider promise pending, so also check ownership while anyone waits.
+function recoverAbandoned() {
+  for (const lock of new Set(held.values())) {
+    if (!lock.owner?.isActive) continue;
+    try {
+      if (lock.owner.isActive()) continue;
+    } catch {
+      // An unavailable ownership check is not proof the writer stopped.
+      continue;
+    }
+    lock.owner.onAbandoned?.();
+    lock.release();
+  }
+}
+
+function claim(folders: string[], signal?: AbortSignal, owner?: CheckoutOwner): () => void {
+  const roots = new Set(folders.map(folder => findRoot(requireDirectory(folder))));
+  for (const root of roots) {
+    const blocker = held.get(root);
+    if (blocker) throw new CheckoutBusyError(blocker);
+  }
+  const lock: CheckoutLock = { owner, release };
+  for (const root of roots) held.set(root, lock);
+  signal?.addEventListener("abort", release, { once: true });
+  let released = false;
+  function release() {
+    if (released) return;
+    released = true;
+    signal?.removeEventListener("abort", release);
+    for (const root of roots) if (held.get(root) === lock) held.delete(root);
+    for (const retry of waitingTurns) retry();
+  }
+  return release;
+}
+
+export function acquireCheckout(...folders: string[]): () => void {
+  recoverAbandoned();
+  return claim(folders);
+}
+
+// Background recordings have no chat wait queue. Keep fail-fast semantics
+// while exposing their owning chat and releasing on cancellation.
+export function acquireJobCheckout(folders: string[], signal: AbortSignal, title: string) {
+  signal.throwIfAborted();
+  recoverAbandoned();
+  return claim(folders, signal, { title });
+}
+
 // Retry in insertion order, claiming all roots together or none of them.
 export function acquireTurnCheckout(
   folders: string[],
   signal: AbortSignal,
-  onWaiting: () => void
+  onWaiting: (blockingTitle: string) => void,
+  owner?: CheckoutOwner,
 ): Promise<() => void> {
   return new Promise((resolve, reject) => {
+    let blocker: CheckoutLock | undefined;
     const cleanup = () => {
       waitingTurns.delete(attempt);
       signal.removeEventListener("abort", cancel);
+      if (!waitingTurns.size) {
+        clearInterval(monitor);
+        monitor = undefined;
+      }
     };
     const cancel = () => {
       cleanup();
@@ -114,7 +170,7 @@ export function acquireTurnCheckout(
     const attempt = () => {
       try {
         signal.throwIfAborted();
-        const release = acquireCheckout(...folders);
+        const release = claim(folders, signal, owner);
         cleanup();
         resolve(release);
       } catch (error) {
@@ -123,13 +179,23 @@ export function acquireTurnCheckout(
           reject(error);
           return;
         }
-        if (waitingTurns.has(attempt)) return;
-        onWaiting();
+        if (blocker === error.blocker) return;
+        blocker = error.blocker;
+        try {
+          onWaiting(blocker.owner?.title ?? "");
+        } catch (err) {
+          cleanup();
+          reject(err);
+          return;
+        }
         if (signal.aborted) return cancel();
+        if (waitingTurns.has(attempt)) return;
         signal.addEventListener("abort", cancel, { once: true });
         waitingTurns.add(attempt);
+        monitor ??= setInterval(recoverAbandoned, 1000);
       }
     };
+    recoverAbandoned();
     attempt();
   });
 }

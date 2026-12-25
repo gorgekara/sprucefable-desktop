@@ -4,6 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
+import { isProcessAlive } from "./processAlive.js";
 import type {
   ArchiveSearchResult,
   ArchivedProjectSummary,
@@ -103,7 +104,8 @@ export class HarnessDb {
         // ignore chmod failures on non-POSIX filesystems
       }
     }
-    this.migrate();
+    // Keep trigger replacement atomic with respect to turns on another connection.
+    this.transaction(() => this.migrate());
   }
 
   public transaction<T>(fn: () => T): T {
@@ -188,6 +190,7 @@ export class HarnessDb {
         consultation_depth TEXT NOT NULL DEFAULT 'auto_fast',
         experts_only INTEGER NOT NULL DEFAULT 0,
         is_running INTEGER NOT NULL DEFAULT 0,
+        run_owner_pid INTEGER,
         has_unread INTEGER NOT NULL DEFAULT 0,
         created_at TEXT NOT NULL,
         updated_at TEXT NOT NULL
@@ -420,6 +423,9 @@ export class HarnessDb {
     const threadCols = this.db
       .prepare("PRAGMA table_info(threads)")
       .all() as Array<{ name: string }>;
+    if (!threadCols.some((c) => c.name === "run_owner_pid")) {
+      this.db.exec("ALTER TABLE threads ADD COLUMN run_owner_pid INTEGER;");
+    }
     if (!threadCols.some((c) => c.name === "archived_at")) {
       this.db.exec("ALTER TABLE threads ADD COLUMN archived_at TEXT;");
     }
@@ -515,8 +521,8 @@ export class HarnessDb {
       this.db.exec("ALTER TABLE automation_runs ADD COLUMN consultation_depth TEXT;");
     }
 
-    // Drop any existing FTS5 triggers BEFORE sweeping leftover streaming rows from a prior hard crash
-    // so legacy triggers cannot desynchronize or double-index rows during startup recovery.
+    // Other servers may be streaming into this database. Only turn recovery
+    // can decide whether a stream was interrupted, after the triggers are ready.
     this.db.exec(`
       CREATE VIRTUAL TABLE IF NOT EXISTS messages_fts USING fts5(
         content,
@@ -532,15 +538,6 @@ export class HarnessDb {
       DROP TRIGGER IF EXISTS messages_fts_au_edit;
       DROP TRIGGER IF EXISTS messages_fts_au_unindex;
     `);
-
-    const sweptStreaming = this.db
-      .prepare(
-        `UPDATE messages
-         SET status = 'cancelled',
-             error_message = COALESCE(error_message, 'Interrupted when SpruceFable server stopped.')
-         WHERE status = 'streaming'`
-      )
-      .run();
 
     // Gate ALL FTS5 triggers consistently on status != 'streaming' so external-content doclists
     // never desynchronize when streaming turns flush chunks or finish.
@@ -595,11 +592,11 @@ export class HarnessDb {
         | undefined
     )?.c ?? 0;
     const ftsVer = this.getSetting("messages_fts_trigger_version");
-    let needsRebuild =
-      ftsVer !== "3" ||
-      Number(sweptStreaming.changes ?? 0) > 0 ||
-      (msgTotal > 0 && ftsIndexedDocs === 0);
-    if (!needsRebuild && msgTotal > 0) {
+    let needsRebuild = ftsVer !== "3" || msgTotal !== ftsIndexedDocs;
+    // Rank 1 checks the entire external content table, including unfinished
+    // messages deliberately excluded from the search index.
+    if (!needsRebuild && msgTotal > 0 &&
+        !this.db.prepare("SELECT 1 FROM messages WHERE status = 'streaming' LIMIT 1").get()) {
       try {
         this.db.exec("INSERT INTO messages_fts(messages_fts, rank) VALUES ('integrity-check', 1);");
       } catch {
@@ -726,7 +723,7 @@ export class HarnessDb {
       if (!existing) return null;
       const now = new Date().toISOString();
       this.db
-        .prepare("UPDATE threads SET is_running = 0 WHERE project_id = ?")
+        .prepare("UPDATE threads SET is_running = 0, run_owner_pid = NULL WHERE project_id = ?")
         .run(id);
       this.db
         .prepare("UPDATE forum_topics SET is_running = 0 WHERE project_id = ?")
@@ -786,10 +783,10 @@ export class HarnessDb {
       .prepare(
         `INSERT INTO threads (
           id, project_id, title, provider_id, provider_session_id, model,
-          thought_level, mode, consultation_depth, experts_only, is_running,
+          thought_level, mode, consultation_depth, experts_only, is_running, run_owner_pid,
           has_unread, is_muted, pinned, section, is_subagent, parent_thread_id, subagent_role,
           worktree_path, worktree_branch, worktree_project_path, created_at, updated_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
       )
       .run(
         thread.id,
@@ -803,6 +800,7 @@ export class HarnessDb {
         thread.consultationDepth,
         thread.expertsOnly ? 1 : 0,
         thread.isRunning ? 1 : 0,
+        thread.isRunning ? process.pid : null,
         thread.hasUnread ? 1 : 0,
         thread.isMuted ? 1 : 0,
         thread.pinned ? 1 : 0,
@@ -876,7 +874,9 @@ export class HarnessDb {
         .prepare(
           `UPDATE threads
            SET project_id = ?, title = ?, provider_id = ?, provider_session_id = ?, model = ?, thought_level = ?,
-               mode = ?, consultation_depth = ?, experts_only = ?, is_running = ?,
+               mode = ?, consultation_depth = ?, experts_only = ?,
+               is_running = COALESCE(?, is_running),
+               run_owner_pid = CASE WHEN ? IS NULL THEN run_owner_pid ELSE ? END,
                has_unread = ?, is_muted = ?, pinned = ?, section = ?, is_subagent = ?,
                parent_thread_id = ?, subagent_role = ?, worktree_path = ?, worktree_branch = ?, worktree_project_path = ?,
                updated_at = ?
@@ -892,7 +892,9 @@ export class HarnessDb {
           next.mode,
           next.consultationDepth,
           next.expertsOnly ? 1 : 0,
-          next.isRunning ? 1 : 0,
+          cleaned.isRunning === undefined ? null : Number(cleaned.isRunning),
+          cleaned.isRunning === undefined ? null : Number(cleaned.isRunning),
+          cleaned.isRunning ? process.pid : null,
           next.hasUnread ? 1 : 0,
           next.isMuted ? 1 : 0,
           next.pinned ? 1 : 0,
@@ -926,12 +928,59 @@ export class HarnessDb {
       .run(reason, threadId);
   }
 
+  ownsStreamingTurn(threadId: string, messageId: string): boolean {
+    return !!this.db.prepare(`
+      SELECT 1 FROM threads t JOIN messages m ON m.thread_id = t.id
+      WHERE t.id = ? AND t.is_running = 1 AND t.run_owner_pid = ?
+      AND m.id = ? AND m.status = 'streaming'
+    `).get(threadId, process.pid, messageId);
+  }
+
+  // A shared database can contain turns from several server processes.
+  // Check ownership and finish both halves of an interruption in one write
+  // transaction. A queued command is never claimed as part of recovery.
+  recoverInterruptedTurns(scope: "exclusive" | "shared" | "shutdown", threadId?: string): number {
+    return this.transaction(() => {
+      const candidates = threadId !== undefined
+        ? this.db.prepare("SELECT id, run_owner_pid FROM threads WHERE id = ? AND is_running = 1").all(threadId)
+        : this.db.prepare(`SELECT id, run_owner_pid FROM threads
+            WHERE is_running = 1 OR id IN (SELECT thread_id FROM messages WHERE status = 'streaming')`).all();
+      if (!candidates.length) return 0;
+      const interrupted = "Interrupted when SpruceFable server stopped.";
+      const legacy = this.db.prepare(`
+        SELECT 1 FROM (
+          SELECT role, status, error_message FROM messages WHERE thread_id = ?
+          ORDER BY created_at DESC, rowid DESC LIMIT 1
+        ) WHERE role = 'assistant' AND status = 'cancelled'
+          AND error_message IN (?, 'Interrupted by server restart.')
+          AND NOT EXISTS (SELECT 1 FROM messages WHERE thread_id = ? AND status = 'streaming')`);
+      const clear = this.db.prepare("UPDATE threads SET is_running = 0, run_owner_pid = NULL WHERE id = ?");
+      let recovered = 0;
+      for (const row of candidates) {
+        const id = String(row.id);
+        if (scope === "shutdown") {
+          if (row.run_owner_pid !== process.pid) continue;
+        } else if (row.run_owner_pid != null) {
+          if (isProcessAlive(Number(row.run_owner_pid))) continue;
+        } else if (scope === "shared" && !legacy.get(id, interrupted, id)) {
+          // Older servers did not record an owner. In shared mode only repair
+          // the specific interrupted state left by their startup migration.
+          continue;
+        }
+        this.cancelStreamingMessagesForThread(id, interrupted);
+        clear.run(id);
+        recovered++;
+      }
+      return recovered;
+    });
+  }
+
   archiveThread(id: string): Thread | null {
     const existing = this.getThread(id);
     if (!existing) return null;
     const now = new Date().toISOString();
     this.db
-      .prepare("UPDATE threads SET archived_at = ?, is_running = 0, updated_at = ? WHERE id = ?")
+      .prepare("UPDATE threads SET archived_at = ?, is_running = 0, run_owner_pid = NULL, updated_at = ? WHERE id = ?")
       .run(now, now, id);
     return this.getThread(id);
   }
@@ -1524,17 +1573,6 @@ export class HarnessDb {
 
   deleteMessage(id: string): void {
     this.db.prepare("DELETE FROM messages WHERE id = ?").run(id);
-  }
-
-  recoverInterruptedMessages(): void {
-    this.db
-      .prepare(
-        `UPDATE messages
-         SET status = 'cancelled',
-             error_message = COALESCE(error_message, 'Interrupted by server restart.')
-         WHERE status = 'streaming'`
-      )
-      .run();
   }
 
   isAttachmentReferenced(id: string): boolean {

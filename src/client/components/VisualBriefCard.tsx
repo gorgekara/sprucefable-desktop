@@ -399,11 +399,11 @@ export const VisualBriefCard: React.FC<VisualBriefCardProps> = ({
   onTriggerAction,
   onDiscussInForum,
 }) => {
-  const [cardExpanded, setCardExpanded] = useState(false);
+  const [cardExpanded, setCardExpanded] = useState(true);
   const [viewMode, setViewMode] = useState<"visual" | "text">("visual");
   const [activeGroupFilter, setActiveGroupFilter] = useState<string | null>(null);
   const [expandedItemIds, setExpandedItemIds] = useState<Set<string>>(() => new Set());
-  const [collapsedGroupIds, setCollapsedGroupIds] = useState<Set<string>>(() => new Set());
+  const [expandedGroupIds, setExpandedGroupIds] = useState<Set<string>>(() => new Set());
   const [copied, setCopied] = useState(false);
 
   const expertBySlug = useMemo(() => {
@@ -460,7 +460,21 @@ export const VisualBriefCard: React.FC<VisualBriefCardProps> = ({
       .slice(0, 3);
   }, [brief.metrics, brief.groups]);
 
+  const allDone =
+    progressStats.hasExplicitStatus &&
+    progressStats.total > 0 &&
+    progressStats.done === progressStats.total;
+
+  const single = brief.groups.length === 1 ? brief.groups[0] : undefined;
+  const simple = single && !single.priority && !single.summary &&
+    /^(implemented|completed|done|changes|updates|improvements|what changed)$/i.test(single.title) &&
+    (brief.kind === "comparison" || (allDone && brief.kind === "status"));
+
+  const allGroupsOpen =
+    Boolean(simple) || brief.groups.every((g) => expandedGroupIds.has(g.id));
+
   const allExpanded =
+    allGroupsOpen &&
     allExpandableItemIds.length > 0 &&
     allExpandableItemIds.every((id) => expandedItemIds.has(id));
 
@@ -468,6 +482,7 @@ export const VisualBriefCard: React.FC<VisualBriefCardProps> = ({
     if (allExpanded) {
       setExpandedItemIds(new Set());
     } else {
+      setExpandedGroupIds(new Set(brief.groups.map((g) => g.id)));
       setExpandedItemIds(new Set(allExpandableItemIds));
     }
   };
@@ -482,12 +497,24 @@ export const VisualBriefCard: React.FC<VisualBriefCardProps> = ({
   };
 
   const toggleGroupCollapsed = (id: string) => {
-    setCollapsedGroupIds((prev) => {
+    setExpandedGroupIds((prev) => {
       const next = new Set(prev);
       if (next.has(id)) next.delete(id);
       else next.add(id);
       return next;
     });
+  };
+
+  const selectGroupFilter = (next: string | null) => {
+    setActiveGroupFilter(next);
+    if (next) {
+      setExpandedGroupIds((prev) => {
+        if (prev.has(next)) return prev;
+        const copy = new Set(prev);
+        copy.add(next);
+        return copy;
+      });
+    }
   };
 
   const visibleGroups: VisualBriefGroup[] = useMemo(() => {
@@ -511,16 +538,6 @@ export const VisualBriefCard: React.FC<VisualBriefCardProps> = ({
     }
     return lines.join("\n");
   };
-
-  const allDone =
-    progressStats.hasExplicitStatus &&
-    progressStats.total > 0 &&
-    progressStats.done === progressStats.total;
-
-  const single = brief.groups.length === 1 ? brief.groups[0] : undefined;
-  const simple = single && !single.priority && !single.summary &&
-    /^(implemented|completed|done|changes|updates|improvements|what changed)$/i.test(single.title) &&
-    (brief.kind === "comparison" || (allDone && brief.kind === "status"));
 
   if (!cardExpanded) {
     return (
@@ -661,18 +678,7 @@ export const VisualBriefCard: React.FC<VisualBriefCardProps> = ({
                     role="tab"
                     aria-selected={isSelected}
                     title={fullLabel}
-                    onClick={() => {
-                      const next = isSelected ? null : g.id;
-                      setActiveGroupFilter(next);
-                      if (next) {
-                        setCollapsedGroupIds((prev) => {
-                          if (!prev.has(next)) return prev;
-                          const copy = new Set(prev);
-                          copy.delete(next);
-                          return copy;
-                        });
-                      }
-                    }}
+                    onClick={() => selectGroupFilter(isSelected ? null : g.id)}
                     className={`h-7 px-2.5 rounded-full inline-flex items-center gap-1.5 text-[11.5px] cursor-pointer transition-all shrink-0 ${
                       isSelected
                         ? "bg-[var(--action-bg)] text-[var(--action-fg)] font-medium shadow-xs"
@@ -698,13 +704,13 @@ export const VisualBriefCard: React.FC<VisualBriefCardProps> = ({
           <FlowStrip
             steps={brief.flow}
             activeGroupId={activeGroupFilter}
-            onSelectGroup={setActiveGroupFilter}
+            onSelectGroup={selectGroupFilter}
           />
 
           {/* Groups and polished item rows */}
           <div className="divide-y divide-[var(--border)]">
             {visibleGroups.map((group) => {
-              const isCollapsed = collapsedGroupIds.has(group.id);
+              const isCollapsed = !simple && !expandedGroupIds.has(group.id);
               const groupExperts = Array.from(
                 new Set([
                   ...(group.experts ?? []),

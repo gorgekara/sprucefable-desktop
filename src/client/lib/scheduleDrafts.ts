@@ -14,12 +14,21 @@ export function scheduleIntent(input: string) {
 type Draft = { text: string; due: number };
 type Queues = {
   spruce: () => Promise<XSchedule>;
+  saveLocal?: (accountId: string, draft: Draft) => Promise<XSchedule>;
   list: (handle?: string) => Promise<OrbitQueue>;
   save: (handle: string, draft: Draft) => Promise<OrbitQueue>;
 };
 
+export function wantsOrbitSchedule(input: string): boolean {
+  return /\b(?:on|in|via)\s+orbit\s?x\b/i.test(input);
+}
+
 export async function scheduleDrafts(
-  intent: "one" | "batch", target: Post | undefined, username: string | undefined, queues: Queues,
+  intent: "one" | "batch",
+  target: Post | undefined,
+  username: string | undefined,
+  queues: Queues,
+  options?: { preferOrbit?: boolean },
 ) {
   if (!target || target.author !== "x-growth" || target.publishedUrl || target.files?.length)
     return "Ask for timed X drafts first. Nothing was scheduled.";
@@ -34,13 +43,49 @@ export async function scheduleDrafts(
     return "Some drafts need a time. Use Review and schedule to set it. Nothing was scheduled.";
 
   const local = await queues.spruce();
-  if (local.account && local.account.username.toLowerCase() !== username?.toLowerCase())
-    return "Select the same account in Spruce and Orbit X before scheduling.";
   if (local.cloudError)
     return "Check your active X account and schedule before trying again.";
+
+  // Default to local scheduling on this Mac when available and Orbit X wasn't explicitly requested.
+  if (queues.saveLocal && !options?.preferOrbit && local.account) {
+    const account = local.account;
+    const seen = new Set(
+      local.posts
+        .filter((p) => !["failed", "missed"].includes(p.status))
+        .map((p) => p.text.trim()),
+    );
+    const pending: Draft[] = [];
+    let expired = 0;
+    for (const part of parts) {
+      if (!("text" in part) || part.due === undefined || seen.has(part.text.trim())) continue;
+      if (part.due <= Date.now()) { expired++; continue; }
+      seen.add(part.text.trim());
+      pending.push({ text: part.text, due: part.due });
+    }
+    const skipped = parts.length - pending.length - expired;
+    const times: string[] = [];
+    for (const draft of pending) {
+      try {
+        const result = await queues.saveLocal(account.id, draft);
+        if (!result.posts.some((p) => p.text === draft.text && p.due === draft.due))
+          throw Error("Unconfirmed schedule");
+        times.push(new Date(draft.due).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }));
+      } catch {
+        return `Confirmed ${times.length} of ${pending.length} new posts on this Mac for @${account.username}. I stopped at the first unconfirmed post. Check your local queue before retrying.`;
+      }
+    }
+    return [
+      times.length ? `Scheduled ${times.length} on this Mac for @${account.username} · ${times.join(", ")}.` : "No new posts scheduled.",
+      skipped && `Skipped ${skipped} duplicate or previously submitted ${skipped === 1 ? "post" : "posts"}.`,
+      expired && `Skipped ${expired} with past times.`,
+    ].filter(Boolean).join(" ");
+  }
+
+  if (local.account && local.account.username.toLowerCase() !== username?.toLowerCase())
+    return "Select the same account in Spruce and Orbit X before scheduling.";
   const queue = await queues.list(username);
   const { handle } = queue;
-  if (!queue.connected || !queue.paid) return "Connect an active Orbit X plan or use Review and schedule for this Mac.";
+  if (!queue.connected || !queue.paid) return "Connect your X account in Spruce for local scheduling, or connect an active Orbit X plan.";
   if (!handle || (username && handle.toLowerCase() !== username.toLowerCase()) ||
       !queue.accounts.some(a => a.handle === handle && a.canPost))
     return "Open Orbit X and select the matching account before scheduling.";

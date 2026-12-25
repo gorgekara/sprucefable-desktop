@@ -720,6 +720,7 @@ html.mac-app.mac-fullscreen .mac-collapsed-expand {
   textarea,
   select,
   .composer-shell,
+  .message-bubble,
   .studio-modal,
   .studio-popover {
     border: 1px solid CanvasText !important;
@@ -943,15 +944,17 @@ html.mac-app.mac-fullscreen .mac-collapsed-expand {
   outline-offset: -2px;
 }
 
-/* Size comparison tiles against the chat column, even with sidebars open. */
+/* Size comparison tiles to a uniform height and stack them tightly side by side. */
 .comparison-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(192px, 46%), 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.5rem;
 }
 .comparison-grid > * {
+  flex: 0 0 auto;
   min-width: 0;
-}
-.comparison-grid > * > button:first-child {
-  max-height: 320px;
+  max-width: 100%;
 }
 
 /* Keep the artwork clickable through the caption except at the controls. */

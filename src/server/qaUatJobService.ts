@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { acquireCheckout, resolveThreadWorkspace } from "./gitSafety.js";
+import { acquireJobCheckout, resolveThreadWorkspace } from "./gitSafety.js";
 import { childMode } from "./childPermissions.js";
 import { checkKind } from "./turnPlanService.js";
 import type {
@@ -558,7 +558,11 @@ export class QaUatJobService {
       .filter(Boolean)
       .join("\n");
 
-    const release = acquireCheckout(activeCwd);
+    const release = acquireJobCheckout(
+      [activeCwd, ...(additionalDirs ?? [])],
+      ctx.controller.signal,
+      `QA recording for ${ctx.thread.title}`,
+    );
     const calls = new Map<string, ToolCallRecord>();
     let timedOut = false;
     const timeoutHandle = setTimeout(() => {

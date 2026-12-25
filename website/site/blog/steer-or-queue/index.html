@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#080f20" />
+    <title>
+      Steer the fix or queue the next task? | SpruceFable
+    </title>
+    <meta
+      name="description"
+      content="Correct a running agent, ask a side question with /btw, and stash a half-written prompt without losing its attachments."
+    />
+    <link rel="canonical" href="https://sprucefable.com/blog/steer-or-queue/" />
+    <link rel="icon" href="/assets/mark.svg" />
+    <meta
+      property="og:title"
+      content="Steer the fix or queue the next task? | SpruceFable"
+    />
+    <meta
+      property="og:description"
+      content="Correct a running agent, ask a side question with /btw, and stash a half-written prompt without losing its attachments."
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://sprucefable.com/blog/steer-or-queue/"
+    />
+    <meta property="og:site_name" content="SpruceFable" />
+    <meta
+      property="og:image"
+      content="https://sprucefable.com/assets/workspace-preview.jpg"
+    />
+    <meta
+      property="og:image:alt"
+      content="The Mac app for coding agents. SpruceFable for Mac."
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="robots" content="max-image-preview:large" />
+
+    <link
+      rel="preload"
+      href="/assets/dm.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/docs.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "url": "https://sprucefable.com/blog/steer-or-queue/",
+            "mainEntityOfPage": "https://sprucefable.com/blog/steer-or-queue/",
+            "headline": "Steer the fix or queue the next task?",
+            "description": "Correct a running agent, ask a side question with /btw, and stash a half-written prompt without losing its attachments.",
+            "author": {
+              "@type": "Organization",
+              "@id": "https://sprucefable.com/#publisher",
+              "name": "SpruceFable",
+              "url": "https://sprucefable.com/"
+            },
+            "publisher": {
+              "@id": "https://sprucefable.com/#publisher"
+            },
+            "datePublished": "2026-12-25",
+            "dateModified": "2026-12-25",
+            "inLanguage": "en",
+            "image": "https://sprucefable.com/assets/workspace-preview.jpg",
+            "isPartOf": {
+              "@type": "Blog",
+              "url": "https://sprucefable.com/blog/",
+              "name": "SpruceFable blog"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "SpruceFable",
+                "item": "https://sprucefable.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blog",
+                "item": "https://sprucefable.com/blog/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Steer the fix or queue the next task?",
+                "item": "https://sprucefable.com/blog/steer-or-queue/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="doc reading">
+    <a class="skip" href="#content">Skip to content</a>
+    <header>
+      <a class="brand" href="/"><img src="/assets/mark.svg" alt="" width="36" height="36">SpruceFable</a>
+      <nav aria-label="Main">
+        <a href="/#details">Features</a><a href="/#experts">Experts</a
+        ><a href="/blog/">Blog</a><a href="/compare/">Compare</a
+        ><a href="/#faq">FAQ</a>
+      </nav>
+      <a class="repo" href="https://github.com/gorgekara/sprucefable-desktop">GitHub <svg aria-hidden="true"><use href="/assets/tools.svg#ArrowUpRight"/></svg></a>
+    </header>
+    <main id="content">
+      <div class="crumb">
+        <a href="/">Home</a><span>/</span><a href="/blog/">Blog</a>
+      </div>
+      <article>
+        <h1>Steer the fix or queue the next task?</h1>
+        <p class="byline">By SpruceFable · <time datetime="2026-12-25">December 25, 2026</time></p>
+        <div class="reader">
+          <aside aria-label="On this page">
+            <details open>
+              <summary>On this page</summary>
+              <a href="#queue">Change a message before it runs</a>
+              <a href="#side">Keep a side question separate</a>
+              <a href="#stash">Put a draft aside</a>
+              <a href="#history">Reuse a prompt and keep its formatting</a>
+            </details>
+          </aside>
+          <div class="prose">
+            <p class="lead">You asked for offline search. Halfway through the fix, you spot a new network request in the diff. Send that correction now. The request for a regression test can wait its turn.</p>
+            <table>
+              <caption>Three messages you might send during the same fix</caption>
+              <thead><tr><th scope="col">Situation</th><th scope="col">What to do</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">“Read from the saved trails on disk.”</th><td>Choose <strong>Steer</strong> or press <kbd>Option + Return</kbd> to redirect the current turn.</td></tr>
+                <tr><th scope="row">“Now test a search for pena.”</th><td>Send normally while the agent works. The message waits in the queue.</td></tr>
+                <tr><th scope="row">“Where is the saved trail fixture?”</th><td>Send <code>/btw Where is the saved trail fixture?</code> to work in the side panel.</td></tr>
+              </tbody>
+            </table>
+            <h2 id="queue">Change a message before it runs</h2>
+            <p>Look above the composer for the queued message. Expand the list if you have more than three. Check the attachment count, then use <strong>Edit</strong> to change the wording. Return saves the edit, Shift + Return inserts a line and Escape cancels the edit.</p>
+            <p>If a follow-up becomes urgent, <strong>Submit now</strong> can steer the active task. If the tray says <strong>Paused</strong>, the same button runs the selected item. Delete a request that no longer applies.</p>
+            <p>For a one-time permission request, focus the approval card and press <kbd>Y</kbd> to allow once or <kbd>N</kbd> to deny.</p>
+            <p>A correction can change what the agent does next. It can’t undo a command that already ran. Check <a href="/blog/restore-files/">the changed files</a> before continuing.</p>
+            <h2 id="side">Keep a side question separate</h2>
+            <p>Press <kbd>Command + /</kbd> to toggle the side panel. A good side question has a small, useful answer. For instance, ask for the fixture path, then use <code>@</code> to reference that file in the main prompt. For a second task that will edit the same files, use a <a href="/blog/git-worktrees/">separate worktree</a>.</p>
+            <h2 id="stash">Put a draft aside</h2>
+            <p>In the composer, <kbd>Control + S</kbd> stashes the text and attachments. Write the urgent correction, send it, then press the shortcut again to bring back the first draft. If you’ve started another draft, the shortcut swaps the two. Switching projects clears the stash.</p>
+            <p>After a failed send, look for <strong>Restore draft</strong> or <strong>Swap drafts</strong>. After a reload, reattach any files listed as missing. A filename alone won’t send the file.</p>
+            <h2 id="history">Reuse a prompt and keep its formatting</h2>
+            <p>Press the up arrow in an empty composer to recall a previous prompt. Down moves toward the current draft. For a phrase you remember, type it and press <kbd>Control + R</kbd> to start a reverse search with those words.</p>
+            <p>In Settings, open <strong>General</strong> and check <strong>Press Enter to send</strong>. With it on, Shift + Return continues a list and increments numbered steps. Insert another line on an empty item to leave the list. With it off, Return makes a new line and Command + Return sends.</p>
+            <div class="next"><strong>Read next</strong><a href="/blog/find-a-thread/">Find the thread you meant to come back to</a></div>
+          </div>
+        </div>
+      </article>
+    </main>
+    <footer>
+      <a class="brand" href="/"><img src="/assets/mark.svg" alt="" width="36" height="36">SpruceFable</a>
+      <a href="/blog/">Blog</a><a href="/compare/">Compare</a
+      ><a href="/setup/">X setup</a><a href="/privacy/">Privacy</a>
+    </footer>
+  </body>
+</html>

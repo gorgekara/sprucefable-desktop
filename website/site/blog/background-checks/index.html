@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#080f20" />
+    <title>
+      Run a check once, for an hour or every morning | SpruceFable
+    </title>
+    <meta
+      name="description"
+      content="Choose between a background task, a timed loop and an automation. Find the pass that failed and turn a useful check into a slash command."
+    />
+    <link rel="canonical" href="https://sprucefable.com/blog/background-checks/" />
+    <link rel="icon" href="/assets/mark.svg" />
+    <meta
+      property="og:title"
+      content="Run a check once, for an hour or every morning | SpruceFable"
+    />
+    <meta
+      property="og:description"
+      content="Choose between a background task, a timed loop and an automation. Find the pass that failed and turn a useful check into a slash command."
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://sprucefable.com/blog/background-checks/"
+    />
+    <meta property="og:site_name" content="SpruceFable" />
+    <meta
+      property="og:image"
+      content="https://sprucefable.com/assets/workspace-preview.jpg"
+    />
+    <meta
+      property="og:image:alt"
+      content="The Mac app for coding agents. SpruceFable for Mac."
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="robots" content="max-image-preview:large" />
+
+    <link
+      rel="preload"
+      href="/assets/dm.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/docs.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "url": "https://sprucefable.com/blog/background-checks/",
+            "mainEntityOfPage": "https://sprucefable.com/blog/background-checks/",
+            "headline": "Run a check once, for an hour or every morning",
+            "description": "Choose between a background task, a timed loop and an automation. Find the pass that failed and turn a useful check into a slash command.",
+            "author": {
+              "@type": "Organization",
+              "@id": "https://sprucefable.com/#publisher",
+              "name": "SpruceFable",
+              "url": "https://sprucefable.com/"
+            },
+            "publisher": {
+              "@id": "https://sprucefable.com/#publisher"
+            },
+            "datePublished": "2026-12-25",
+            "dateModified": "2026-12-25",
+            "inLanguage": "en",
+            "image": "https://sprucefable.com/assets/workspace-preview.jpg",
+            "isPartOf": {
+              "@type": "Blog",
+              "url": "https://sprucefable.com/blog/",
+              "name": "SpruceFable blog"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "SpruceFable",
+                "item": "https://sprucefable.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blog",
+                "item": "https://sprucefable.com/blog/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Run a check once, for an hour or every morning",
+                "item": "https://sprucefable.com/blog/background-checks/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="doc reading">
+    <a class="skip" href="#content">Skip to content</a>
+    <header>
+      <a class="brand" href="/"><img src="/assets/mark.svg" alt="" width="36" height="36">SpruceFable</a>
+      <nav aria-label="Main">
+        <a href="/#details">Features</a><a href="/#experts">Experts</a
+        ><a href="/blog/">Blog</a><a href="/compare/">Compare</a
+        ><a href="/#faq">FAQ</a>
+      </nav>
+      <a class="repo" href="https://github.com/gorgekara/sprucefable-desktop">GitHub <svg aria-hidden="true"><use href="/assets/tools.svg#ArrowUpRight"/></svg></a>
+    </header>
+    <main id="content">
+      <div class="crumb">
+        <a href="/">Home</a><span>/</span><a href="/blog/">Blog</a>
+      </div>
+      <article>
+        <h1>Run a check once, for an hour or every morning</h1>
+        <p class="byline">By SpruceFable · <time datetime="2026-12-25">December 25, 2026</time></p>
+        <div class="reader">
+          <aside aria-label="On this page">
+            <details open>
+              <summary>On this page</summary>
+              <a href="#loops">Find the first failing pass</a>
+              <a href="#schedule">Give the daily check a schedule</a>
+              <a href="#commands">Keep a good prompt as a command</a>
+              <a href="#tools">Connect a tool the check needs</a>
+            </details>
+          </aside>
+          <div class="prose">
+            <p class="lead">A flaky test fails just often enough to waste a morning. Run it once to check the setup, repeat it for an hour to collect evidence, then decide whether it belongs on the daily schedule.</p>
+            <table>
+              <caption>Which kind of run fits?</caption>
+              <thead><tr><th scope="col">Situation</th><th scope="col">What to do</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">One independent task</th><td><code>/bg Summarize the last test run</code> starts a background request. Use <code>/bg</code> by itself to open the editor first.</td></tr>
+                <tr><th scope="row">A bounded investigation</th><td><code>/loop every 10m for 1h Run the offline search test and report failures. Leave the code unchanged.</code></td></tr>
+                <tr><th scope="row">An ongoing check</th><td><code>/schedule Check the overnight search test results</code> opens a prefilled automation editor. Review it before saving.</td></tr>
+              </tbody>
+            </table>
+            <h2 id="loops">Find the first failing pass</h2>
+            <p>Keep the local server running. The loop status shows the pass number, time left and the wait until the next pass. <strong>View loop results</strong> brings together summaries of completed replies. Choose <strong>View reply</strong> on a failure to inspect the actual output. Use <strong>Stop loop</strong> when you have the evidence you need.</p>
+            <p>For an independent investigation tied to the current conversation, try <code>/subagent Check whether the fixture depends on the machine’s time zone.</code> Follow it in Subagents and bring the findings back to the parent composer.</p>
+            <h2 id="schedule">Give the daily check a schedule</h2>
+            <p>Open <strong>Automations</strong> with <kbd>Command + Shift + A</kbd>. Choose <strong>Shell</strong> for a known command like <code>npm test</code> in a project that defines it. Choose <strong>AI Agent</strong> for a written summary. Check the project, provider, model and expert team as applicable.</p>
+            <p>Pick a date for a one-off run or set the cadence and local time. For a custom five-field cron schedule, check the next runs before saving. Enable <strong>Skip if running</strong> to avoid overlapping runs and <strong>Notify on finish</strong> for a result you want to see.</p>
+            <p>Keep the Mac awake and SpruceFable running for local jobs. Search <strong>Run History</strong> by output, rerun a failed check after the fix, or pause a recurring job while you change its schedule.</p>
+            <h2 id="commands">Keep a good prompt as a command</h2>
+            <p>Save the following text in <code>.bldy/commands/check-search.md</code> at the project root.</p>
+            <pre><code>Run the existing offline search tests.
+Report the first failing case and the exact command.
+Leave the implementation unchanged.</code></pre>
+            <p>Type <code>/</code> in the composer and look for <code>/check-search</code>. To reuse it for other tests, put <code>$ARGUMENTS</code> where the test name belongs. Sending <code>/check-search offline</code> fills that spot with “offline”. The app also reads <code>.claude/commands</code>. When names collide, the project’s .bldy version takes precedence.</p>
+            <h2 id="tools">Connect a tool the check needs</h2>
+            <p>Open <code>/mcp</code> and choose <strong>Add server</strong>. Select Local Stdio for a command or Remote HTTP for an address. Paste JSON / CLI can import an existing configuration. Check the command, arguments and scope, then use <strong>Test</strong> to check command availability or connectivity.</p>
+            <div class="next"><strong>Read next</strong><a href="/blog/restore-files/">Undo one file and keep the conversation</a></div>
+          </div>
+        </div>
+      </article>
+    </main>
+    <footer>
+      <a class="brand" href="/"><img src="/assets/mark.svg" alt="" width="36" height="36">SpruceFable</a>
+      <a href="/blog/">Blog</a><a href="/compare/">Compare</a
+      ><a href="/setup/">X setup</a><a href="/privacy/">Privacy</a>
+    </footer>
+  </body>
+</html>

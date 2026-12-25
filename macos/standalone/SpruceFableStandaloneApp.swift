@@ -422,6 +422,14 @@ final class SpruceFableAppDelegate: NSObject, NSApplicationDelegate, NSWindowDel
         env["PATH"] = enrichedPath
         env["LANG"] = env["LANG"] ?? "en_US.UTF-8"
         env["SPRUCEFABLE_CLIENT_DIST"] = clientDistURL.path
+        #if LOCAL_DEVELOPER_MODE
+        // The bundled server remains the runtime. Only the optional live UI
+        // worker may load from the checkout used to compile this local host.
+        env["SPRUCEFABLE_DEVELOPER_ROOT"] = URL(fileURLWithPath: #filePath)
+          .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().path
+        #else
+        env.removeValue(forKey: "SPRUCEFABLE_DEVELOPER_ROOT")
+        #endif
         if preferredWasBusy {
           env["SPRUCEFABLE_SKIP_CRASH_RECOVERY"] = "1"
         }

@@ -9,7 +9,7 @@ import { HarnessDb } from "../src/server/db.js";
 import { createThreadsRouter } from "../src/server/routes/threads.js";
 import { createProjectsRouter } from "../src/server/routes/projects.js";
 import { createGitWorktree, removeGitWorktree } from "../src/server/fsService.js";
-import { acquireCheckout, acquireTurnCheckout, resolveThreadWorkspace } from "../src/server/gitSafety.js";
+import { acquireCheckout, acquireJobCheckout, acquireTurnCheckout, resolveThreadWorkspace } from "../src/server/gitSafety.js";
 import {
   captureGitCheckpoint,
   previewGitCheckpoint,
@@ -342,4 +342,61 @@ test("chat turns wait in order, allow independent checkouts and release cancelle
   assert.throws(() => acquireCheckout(cwd), /busy/);
   last();
   acquireCheckout(repo, other)();
+});
+
+test("waiting writers see each successive holder and a late release cannot free a replacement", async t => {
+  const { repo, cwd } = fixture(t);
+  const owner = new AbortController();
+  const next = new AbortController();
+  const last = new AbortController();
+  const seen: string[] = [];
+  const releaseOld = await acquireTurnCheckout([cwd], owner.signal, assert.fail, { title: "Landing page" });
+  const second = acquireTurnCheckout([repo], next.signal, () => {}, { title: "Settings" });
+  const third = acquireTurnCheckout([repo], last.signal, title => seen.push(title));
+  assert.deepEqual(seen, ["Landing page"]);
+  owner.abort();
+  const releaseNext = await second;
+  assert.deepEqual(seen, ["Landing page", "Settings"]);
+  releaseOld();
+  assert.throws(() => acquireCheckout(cwd), /busy/);
+  releaseNext();
+  (await third)();
+  acquireCheckout(repo)();
+});
+
+test("recover an abandoned turn without expiring a live writer or its other folders", { timeout: 5000 }, async t => {
+  const { repo, cwd, tmp } = fixture(t);
+  const other = path.join(tmp, "second");
+  fs.mkdirSync(other);
+  let alive = true;
+  const owner = new AbortController();
+  const waiting = new AbortController();
+  const release = await acquireTurnCheckout([cwd, other], owner.signal, assert.fail, {
+    title: "Old chat", isActive: () => alive,
+  });
+  const next = acquireTurnCheckout([repo], waiting.signal, () => {});
+  assert.throws(() => acquireCheckout(other), /busy/);
+  alive = false;
+  const finish = await next;
+  acquireCheckout(other)();
+  release();
+  assert.throws(() => acquireCheckout(repo), /busy/);
+  finish();
+});
+
+test("background recordings identify the chat and release every project folder on cancel", async t => {
+  const { repo, tmp } = fixture(t);
+  const extra = path.join(tmp, "other");
+  fs.mkdirSync(extra);
+  const job = new AbortController();
+  const release = acquireJobCheckout([repo, extra], job.signal, "QA recording for Settings");
+  const blockers: string[] = [];
+  const next = acquireTurnCheckout([extra], new AbortController().signal, title => blockers.push(title));
+  assert.deepEqual(blockers, ["QA recording for Settings"]);
+  job.abort();
+  const done = await next;
+  release();
+  acquireCheckout(repo)();
+  assert.throws(() => acquireCheckout(extra), /busy/);
+  done();
 });

@@ -79,6 +79,7 @@ for (const engine of [chromium, webkit]) {
 
     const app = express();
     app.use(express.json());
+    app.get("/api/developer-mode", (_, res) => res.json({ available: true, enabled: false }));
     app.get("/api/projects", (_, res) => res.json(db.listProjects()));
     app.use(
       "/api",
@@ -456,6 +457,11 @@ for (const engine of [chromium, webkit]) {
     const loadSettings = page.waitForResponse(/\/assets\/AntigravityModal-[^/]+\.js$/);
     await page.getByRole("button", { name: "Settings", exact: false }).first().click();
     assert.ok((await loadSettings).ok(), "settings load on demand");
+    await page.getByRole("tab", { name: /General/i }).first().click();
+    const developer = page.getByRole("switch", { name: "Developer Mode" });
+    await developer.waitFor();
+    assert.equal(await developer.getAttribute("aria-checked"), "false");
+    assert.ok(await developer.isEnabled());
     await page
       .getByRole("tab", { name: /Providers/i })
       .first()

@@ -1428,7 +1428,7 @@ Summarize the release concisely (using a \`bldy-visual\` \`status\` or \`audit\`
     role: "specialist",
     field: "X Algorithm, Scroll-Stopping Hooks, Replies, Launch Campaigns & X API",
     summary:
-      "Open-source X algorithm weights (xai-org/x-algorithm), scroll-stopping hook craft, smart reply scoring and timing, launch campaign sequencing, voice anti-repetition, and X OAuth2/API constraints distilled from Orbit X.",
+      "Local-first X growth specialist: local scheduling, local voice/project/bio/topics/knowledge configuration, open-source X algorithm weights (xai-org/x-algorithm), scroll-stopping hook craft, smart reply scoring, launch campaigns, and optional Orbit X / Treg setup.",
     category: "growth",
     color: "#0EA5E9",
     avatar: "astro",
@@ -1444,6 +1444,7 @@ Summarize the release concisely (using a \`bldy-visual\` \`status\` or \`audit\`
       "scroll-stopping hook",
       "orbit-x",
       "orbitx",
+      "treg",
       "x reply",
       "reply guy",
       "quote tweet",
@@ -1465,7 +1466,14 @@ Summarize the release concisely (using a \`bldy-visual\` \`status\` or \`audit\`
       "x bookmarks",
       "x engagement",
     ],
-    playbook: `# X (Twitter) Growth, Content & API Playbook (Orbit X Distilled)
+    playbook: `# X (Twitter) Growth, Content & API Playbook
+
+## Default Mode: Local-First & Optional Integrations
+- **Local by default**: Always start with Spruce's local X scheduler (**On this Mac**), the user's local **Voice / Project / Bio / Topics** configuration, and **local knowledge** (this playbook, local project files, and chat context). Never require Orbit X or external services just to draft, refine, or schedule posts.
+- **Ask about optional upgrades when helpful**: On first setup, or when the user asks about cloud scheduling (posting while their Mac is asleep), live trend discovery, or searching live X posts/threads/accounts, proactively ask if they want to set up:
+  1. **Orbit X** (optional): for cloud scheduling, morning briefs, and finding live trends (type \`connect Orbit X\` in the X DM or add the Orbit X MCP server).
+  2. **Treg** (optional): for searching live X posts, inspecting threads/profiles, and finding conversations to reply to (connect the Treg MCP server).
+- If the user prefers staying local-only, stick to local scheduling, local voice/project/bio/topics configuration, and local knowledge without repeating the prompt.
 
 ## Core Mental Models
 - **Optimize for conversation and sharing, never passive likes**: In X's open-source ranking code (\`xai-org/x-algorithm\`, \`home-mixer/params/param.rs\`), a copy-link or a mutual-follow reply is weighted **20**, a reply/quote/DM share is **5**, a follow is **4**, and a like is only **0.708**. Write posts people can answer in 5 seconds or want to copy into a group chat.
@@ -1535,9 +1543,9 @@ Pick ONE hook type per post (or stack 2, such as Proof + Constraint), keep line 
 - **2-second Bio rule**: Who you were + what you are building now + a checkable number that changes (\`$0 -> $10k MRR\`, \`Month 3\`, live progress bar).
 - **11 high-performing post types**: Progress/Milestones (quote your previous milestone), Let's Connect (include a real photo; when replying to connect threads, catch them < 2h old and < 30 replies), Story (setup -> conflict -> resolution), Real Moment, Free Lesson (complete value in-post for copy-link +20), Before/After Contrast, Insider detail, Public Goal, 5-Second Question, Hey Grok play, Value-First Product post (link in reply/last part).
 - **7-role Launch Campaign sequence**: \`teaser\` -> \`gift\` (free standalone value) -> \`story\` (personal origin) -> \`launch\` (3 to 5 part thread; put the link ONLY in the final part) -> \`feature\` posts (one distinct feature per post) -> \`faq\` -> \`recap\` (with link).
-- **Voice & Borrowed Styles**: Always inspect the account's real voice/story/proof first (\`get_voice\` in Orbit X). A borrowed voice borrows cadence and sentence structure ONLY, never another creator's facts, metrics, or products.
+- **Voice & Borrowed Styles**: Use the account's local Voice / Project / Bio / Topics configuration and local knowledge by default (or Orbit X voice if the user explicitly connected Orbit X). A borrowed voice borrows cadence and sentence structure ONLY, never another creator's facts, metrics, or products.
 
-## 5. X Official API v2, Media Limits & Orbit X Workflows
+## 5. X Official API v2, Media Limits & Scheduling Workflows
 - **Post & Poll limits**: 280 chars standard (every URL counts as 23 chars via \`t.co\`). Polls allow 2 to 4 choices (max 25 chars each, 5 min to 7 days) and cannot include media or quote-tweets.
 - **Media limits**: Up to 4 images (PNG/JPEG/WebP, <= 5 MB) OR 1 video (MP4/MOV, <= 50 MB, chunked in <= 4 to 5 MB pieces) per post part; never mix images and video in one part.
 - **Official API Reply Restriction**: X allows apps to post replies via API ONLY when the author mentioned or quoted the account (\`mention\` or \`Quoted you\`). For all other posts, open X's pre-filled reply intent link (\`reply_on_x\`) and record \`mark_replied\`.

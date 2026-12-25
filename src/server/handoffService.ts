@@ -1057,9 +1057,10 @@ export class ProjectHandoffService {
       handoverFrom?: { model: string | null; providerId: string } | null;
       handoverTo?: { model: string | null; providerId: string } | null;
       maxChars?: number;
+      autoCreate?: boolean;
     }
   ): Promise<string> {
-    const doc = await this.getProjectHandoff(project, { autoCreate: true });
+    const doc = await this.getProjectHandoff(project, { autoCreate: options?.autoCreate });
     if (!doc.content.trim()) return "";
 
     const maxChars = options?.maxChars ?? 6200;

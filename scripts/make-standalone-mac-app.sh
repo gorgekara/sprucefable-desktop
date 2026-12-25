@@ -91,7 +91,11 @@ done
 iconutil -c icns "$ICONSET_DIR" -o "$RES_DIR/AppIcon.icns"
 
 # Compile native Apple Silicon standalone Swift host executable
-swiftc -O -parse-as-library \
+SWIFT_FLAGS=(-O -parse-as-library)
+if [[ "${SPRUCEFABLE_LOCAL_DEVELOPER_MODE:-0}" == "1" ]]; then
+  SWIFT_FLAGS+=(-D LOCAL_DEVELOPER_MODE)
+fi
+swiftc "${SWIFT_FLAGS[@]}" \
   -target arm64-apple-macosx13.0 \
   -framework AppKit -framework WebKit -framework SwiftUI -framework QuartzCore \
   "$ROOT_DIR/macos/shared/SpruceFableMenuBar.swift" \

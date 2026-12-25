@@ -1,4 +1,18 @@
 export type XAccount = { cloud?: boolean; id: string; username: string };
+export type XLocalProfile = {
+  voice: string;
+  project: string;
+  bio: string;
+  topics: string;
+  knowledge: string;
+};
+export const EMPTY_X_LOCAL_PROFILE: XLocalProfile = {
+  voice: "",
+  project: "",
+  bio: "",
+  topics: "",
+  knowledge: "",
+};
 export type XPost = {
   cloud?: boolean;
   id: string;
@@ -23,6 +37,7 @@ export type XSchedule = {
   accounts: XAccount[];
   account: XAccount | null;
   posts: XPost[];
+  profile?: XLocalProfile;
 };
 export type XReplyPart = string | { text: string; due?: number } | { invalid: true };
 

@@ -5,6 +5,7 @@ import { parseLoopRequest } from "../../shared/loopRequest.js";
 import { withImageComparison } from "../imageComparisons.js";
 import crypto from "node:crypto";
 import fs from "node:fs";
+import { readOnlyTurn } from "../turnAccess.js";
 import { acquireCheckout, acquireTurnCheckout, resolveThreadWorkspace } from "../gitSafety.js";
 import { listRestoreHistory, previewGitCheckpoint } from "../gitCheckpoints.js";
 import { Router } from "express";
@@ -80,6 +81,12 @@ const livePlanByThread = new Map<string, LiveTurnPlan>();
 const activeRunMessageByThread = new Map<string, string>();
 const activeRunProjectByThread = new Map<string, string>();
 const activeAbortByThread = new Map<string, AbortController>();
+// A follow-up requesting edits must get its own write-capable dispatch.
+const readOnlyRuns = new WeakSet<AbortController>();
+function canSteer(thread: Thread, prompt: string) {
+  const run = activeAbortByThread.get(thread.id);
+  return !run || !readOnlyRuns.has(run) || readOnlyTurn(thread, prompt);
+}
 const activeFlushByThread = new Map<string, (cancelled?: boolean) => void>();
 const compactingThreads = new Set<string>();
 const claimingQueueIds = new Set<string>();
@@ -488,6 +495,17 @@ export function createThreadsRouter(deps: {
     wsHub,
   } = deps;
 
+  // A peer may have exited after this server started. Reconcile before
+  // deciding whether to enqueue, steer or dispatch a new turn.
+  function currentThread(id: string) {
+    const thread = db.getThread(id);
+    if (!thread?.isRunning || activeAbortByThread.has(id) || activeRunMessageByThread.has(id) ||
+        threadOpInFlight.has(id) || threadLoops.get(id)) return thread;
+    if (!db.recoverInterruptedTurns("shared", id)) return thread;
+    wsHub.broadcast({ type: "thread.status", threadId: id, isRunning: false });
+    return db.getThread(id);
+  }
+
   router.get("/permissions", (_req, res) => {
     res.json({ permissions: wsHub.listPendingPermissions() });
   });
@@ -864,7 +882,7 @@ export function createThreadsRouter(deps: {
   });
 
   router.get("/threads/:threadId", (req, res) => {
-    const thread = db.getThread(req.params.threadId);
+    const thread = currentThread(req.params.threadId);
     if (!thread) {
       res.status(404).json({ error: "Thread not found." });
       return;
@@ -1261,7 +1279,7 @@ export function createThreadsRouter(deps: {
     "/threads/:threadId/rewind",
   ], (req, res, next) => {
     if (req.path.endsWith("/rewind") && !req.body?.restoreFiles && req.body?.mode !== "files_only" && req.body?.mode !== "edit") return next();
-    const thread = db.getThread(String(req.params.threadId));
+    const thread = currentThread(String(req.params.threadId));
     // Queuing a future prompt or stopping a loop performs no filesystem work.
     // The queued turn must revalidate the workspace when it actually starts.
     if (req.path.endsWith("/messages") && thread?.isRunning && !req.body?.immediate && !thread.worktreePath) return next();
@@ -1371,7 +1389,7 @@ export function createThreadsRouter(deps: {
     if (activeThread.isRunning) {
       const immediateSteer = req.body?.immediate === true &&
         requestedProviderId === activeThread.providerId && model === activeThread.model &&
-        mode === activeThread.mode && expertsOnly === activeThread.expertsOnly;
+        mode === activeThread.mode && expertsOnly === activeThread.expertsOnly && canSteer(activeThread, prompt);
       if (immediateSteer) {
         const steerText = prompt || "Please consider these attached files.";
         const steering = activeAbortByThread.get(activeThread.id);
@@ -1668,6 +1686,12 @@ export function createThreadsRouter(deps: {
       res.status(409).json({ error: "Check the workspace, model and provider access. Your command remains queued." });
       return;
     }
+    // A model change would otherwise enter the cancel-and-replace path even
+    // when another server is the only one able to stop the current turn.
+    if (thread.isRunning && !activeAbortByThread.has(thread.id)) {
+      res.status(409).json({ error: "This window cannot interrupt the running turn. Your command remains queued." });
+      return;
+    }
     if (claimingQueueIds.has(existing.id)) {
       res.status(409).json({ error: "Queued command is already being dispatched." });
       return;
@@ -1678,7 +1702,7 @@ export function createThreadsRouter(deps: {
     const sameProviderForSteer =
       (!existing.providerId || existing.providerId === thread.providerId) &&
       (!existing.model || existing.model === thread.model) &&
-      existing.mode === thread.mode && existing.expertsOnly === thread.expertsOnly;
+      existing.mode === thread.mode && existing.expertsOnly === thread.expertsOnly && canSteer(thread, existing.content);
 
     // If a task is currently running on the same provider, try live mid-turn steering before removing from queue
     if (thread.isRunning && sameProviderForSteer) {
@@ -1897,32 +1921,35 @@ export function createThreadsRouter(deps: {
     }
 
     const lastUser = msgs[lastUserIdx];
-    for (let i = lastUserIdx + 1; i < msgs.length; i++) {
-      db.deleteMessage(msgs[i].id);
-    }
+    const { assistantMessage, updatedThread } = db.transaction(() => {
+      for (let i = lastUserIdx + 1; i < msgs.length; i++) {
+        db.deleteMessage(msgs[i].id);
+      }
 
-    const assistantMessage: Message = db.createMessage({
-      id: crypto.randomUUID(),
-      threadId: thread.id,
-      role: "assistant",
-      content: "",
-      thoughts: "",
-      attachments: [],
-      orchestration: null,
-      consultations: [],
-      toolCalls: [],
-      usage: null,
-      providerId: thread.providerId,
-      model: thread.model,
-      status: "streaming",
-      errorMessage: null,
-      createdAt: new Date().toISOString(),
+      const assistantMessage: Message = db.createMessage({
+        id: crypto.randomUUID(),
+        threadId: thread.id,
+        role: "assistant",
+        content: "",
+        thoughts: "",
+        attachments: [],
+        orchestration: null,
+        consultations: [],
+        toolCalls: [],
+        usage: null,
+        providerId: thread.providerId,
+        model: thread.model,
+        status: "streaming",
+        errorMessage: null,
+        createdAt: new Date().toISOString(),
+      });
+
+      const updatedThread = db.updateThread(thread.id, {
+        isRunning: true,
+        providerSessionId: null,
+      })!;
+      return { assistantMessage, updatedThread };
     });
-
-    const updatedThread = db.updateThread(thread.id, {
-      isRunning: true,
-      providerSessionId: null,
-    })!;
     const keptMessages = db.listMessages(thread.id);
     wsHub.broadcast({ type: "thread.updated", thread: updatedThread });
     wsHub.broadcast({
@@ -2843,56 +2870,58 @@ export function launchThreadTurn(params: {
   const nextTitle = thread.title;
 
   const now = new Date().toISOString();
-  const userMessage: Message = db.createMessage({
-    id: params.clientTurnId ?? crypto.randomUUID(),
-    threadId: thread.id,
-    role: "user",
-    content: prompt,
-    thoughts: "",
-    attachments,
-    orchestration: null,
-    consultations: [],
-    toolCalls: [],
-    usage: null,
-    status: "done",
-    errorMessage: null,
-    createdAt: now,
-  });
+  const { userMessage, assistantMessage, updatedThread } = db.transaction(() => {
+    const userMessage: Message = db.createMessage({
+      id: params.clientTurnId ?? crypto.randomUUID(),
+      threadId: thread.id,
+      role: "user",
+      content: prompt,
+      thoughts: "",
+      attachments,
+      orchestration: null,
+      consultations: [],
+      toolCalls: [],
+      usage: null,
+      status: "done",
+      errorMessage: null,
+      createdAt: now,
+    });
 
-  const assistantMessage: Message = db.createMessage({
-    id: crypto.randomUUID(),
-    threadId: thread.id,
-    role: "assistant",
-    loopPass: params.loopPass,
-    content: "",
-    thoughts: "",
-    attachments: [],
-    orchestration: null,
-    consultations: [],
-    toolCalls: [],
-    usage: null,
-    providerId: provider.id,
-    model,
-    status: "streaming",
-    errorMessage: null,
-    createdAt: new Date(Date.now() + 1).toISOString(),
-  });
-
-  const updatedThread = db.updateThread(
-    thread.id,
-    {
-      title: nextTitle,
+    const assistantMessage: Message = db.createMessage({
+      id: crypto.randomUUID(),
+      threadId: thread.id,
+      role: "assistant",
+      loopPass: params.loopPass,
+      content: "",
+      thoughts: "",
+      attachments: [],
+      orchestration: null,
+      consultations: [],
+      toolCalls: [],
+      usage: null,
+      providerId: provider.id,
       model,
-      thoughtLevel,
-      mode,
-      consultationDepth,
-      expertsOnly,
-      isRunning: true,
-      hasUnread: false,
-    },
-    { touchUpdatedAt: true }
-  )!;
+      status: "streaming",
+      errorMessage: null,
+      createdAt: new Date(Date.now() + 1).toISOString(),
+    });
 
+    const updatedThread = db.updateThread(
+      thread.id,
+      {
+        title: nextTitle,
+        model,
+        thoughtLevel,
+        mode,
+        consultationDepth,
+        expertsOnly,
+        isRunning: true,
+        hasUnread: false,
+      },
+      { touchUpdatedAt: true }
+    )!;
+    return { userMessage, assistantMessage, updatedThread };
+  });
   wsHub.broadcast({ type: "thread.updated", thread: updatedThread });
   wsHub.broadcast({ type: "message.created", message: userMessage });
   wsHub.broadcast({ type: "message.created", message: assistantMessage });
@@ -3013,8 +3042,7 @@ async function executeTurnAsync(params: {
     !runAbort.signal.aborted &&
     activeAbortByThread.get(thread.id) === runAbort &&
     activeRunMessageByThread.get(thread.id) === assistantMessage.id &&
-    Boolean(db.getThread(thread.id)) &&
-    Boolean(db.getMessage(assistantMessage.id));
+    db.ownsStreamingTurn(thread.id, assistantMessage.id);
 
   const setPhase = (phase: string, activeExperts?: string[]) => {
     if (!isStillActiveRun()) return;
@@ -3069,6 +3097,8 @@ async function executeTurnAsync(params: {
     }, 350);
   };
 
+  const readOnly = expertsOnly || readOnlyTurn(thread, prompt);
+  if (readOnly) readOnlyRuns.add(runAbort);
   let releaseCheckout: (() => void) | undefined;
   try {
     const activeCwd = resolveThreadWorkspace(thread, project);
@@ -3082,7 +3112,7 @@ async function executeTurnAsync(params: {
         signal: runAbort.signal,
       });
     }
-    void generateAiTurnSteps({
+    if (!readOnly) void generateAiTurnSteps({
       signal: runAbort.signal,
       provider,
       providers,
@@ -3262,7 +3292,7 @@ async function executeTurnAsync(params: {
         });
       }
       emitFinished({ status: finalStatus, message: finalMsg ?? null });
-      void handoffService.syncProjectHandoff(executionProject, { broadcast: true }).catch(() => undefined);
+      if (!readOnly) void handoffService.syncProjectHandoff(executionProject, { broadcast: true }).catch(() => undefined);
 
       if (nextQueued) {
         const remainingQueue = db.listQueuedCommands(thread.id);
@@ -3416,10 +3446,11 @@ async function executeTurnAsync(params: {
     const isModelHandover = Boolean(handoverSource);
     const isLeadingSlashCommand = /^\s*\/[a-z][a-z0-9_-]*/i.test(prompt);
     const decision = decisionMode(prompt, recentUserPrompts);
-    const uatIntent = detectUatVideoIntent(prompt, expertsOnly, thread.mode);
+    const effectiveMode = readOnly ? "plan" : thread.mode;
+    const uatIntent = detectUatVideoIntent(prompt, expertsOnly, effectiveMode);
     const appPrefs = getAppPreferences(db);
     let systemPromptAppend = buildSessionSystemPromptAppend(executionProject, allExperts, thread.id, {
-      autoUatVideoEnabled: appPrefs.autoUatVideoEnabled,
+      autoUatVideoEnabled: !readOnly && appPrefs.autoUatVideoEnabled,
     });
     if ((thread.isSubagent || thread.subagentRole) && !currentSessionId) {
       const roleGuidanceMap: Record<string, string> = {
@@ -3481,6 +3512,7 @@ async function executeTurnAsync(params: {
     let turnHandoffContext: string | undefined;
     try {
       const handoffBlock = await handoffService.buildHandoffPromptContext(executionProject, {
+        autoCreate: false,
         handoverFrom: handoverSource,
         handoverTo: isModelHandover
           ? {
@@ -3585,65 +3617,89 @@ async function executeTurnAsync(params: {
     const baseProjectRoots = project.folders.length > 0 ? project.folders : [project.path];
     const attachmentRoots = thread.worktreePath ? [activeCwd] : baseProjectRoots;
     const contentBlocks = await buildAcpContentBlocksForAttachments(attachmentRoots, attachments);
-    const effectiveMode = expertsOnly ? "plan" : thread.mode;
     const additionalDirs =
       project.folders && project.folders.length > 1 ? project.folders.slice(1) : undefined;
 
     if (!isStillActiveRun()) return;
 
-    const mcpServers = mcpService ? mcpService.getAcpMcpServersForProject(project.id) : [];
-
-    const previousPhase = livePhaseByThread.get(thread.id);
-    let waited = false;
-    releaseCheckout = await acquireTurnCheckout(
-      [activeCwd, ...(thread.worktreePath ? [] : additionalDirs ?? [])],
-      runAbort.signal,
-      () => {
-        waited = true;
-        setPhase("Waiting for the workspace to become available", []);
+    // Revalidate after routing and again after waiting or taking a checkpoint.
+    // A permission change can narrow this turn, never widen it.
+    const dispatchMode = (maximum: string) => {
+      const latestWorkspace = db.getProject(project.id);
+      const latestBinding = db.getThread(thread.id);
+      if (!latestWorkspace || !latestBinding || latestBinding.projectId !== project.id ||
+          resolveThreadWorkspace(latestBinding, latestWorkspace) !== activeCwd) {
+        throw new Error("Workspace changed before dispatch.");
       }
-    );
-    if (!isStillActiveRun()) return;
-    if (waited) {
-      const currentProject = db.getProject(project.id);
-      const currentThread = db.getThread(thread.id);
-      if (!currentProject || currentProject.archivedAt || !currentThread || currentThread.archivedAt ||
-          currentThread.projectId !== project.id ||
-          resolveThreadWorkspace(currentThread, currentProject) !== activeCwd ||
-          JSON.stringify(currentProject.folders) !== JSON.stringify(project.folders)) {
-        throw new Error("Workspace changed while waiting. Review the project and try again.");
+      const parent = thread.parentThreadId ? db.getThread(thread.parentThreadId) : null;
+      if (thread.parentThreadId && (!parent || parent.archivedAt || parent.projectId !== project.id)) {
+        throw new Error("The parent thread is no longer available in this project.");
       }
-      setPhase(previousPhase ?? `${provider.name} working`, consultations.map((c) => c.name));
-    }
-    // Capture a lightweight non-intrusive Git turn checkpoint on the latest user message before edits begin
-    const latestUserMsg = [...activeThreadMsgs].reverse().find((m) => m.role === "user");
-    if (latestUserMsg && !latestUserMsg.checkpointRef) {
-      const ckpt = await captureGitCheckpoint(activeCwd);
+      const liveMode = childMode(latestBinding, maximum);
+      return parent ? childMode(parent, liveMode) : liveMode;
+    };
+    const beforeCheckout = dispatchMode(effectiveMode);
+    // Providers can write without a permission callback. Hold all roots from
+    // checkpoint through completion only when dispatch can edit the checkout.
+    if (beforeCheckout !== "plan") {
+      const previousPhase = livePhaseByThread.get(thread.id);
+      let waited = false;
+      releaseCheckout = await acquireTurnCheckout(
+        [activeCwd, ...(thread.worktreePath ? [] : additionalDirs ?? [])],
+        runAbort.signal,
+        (title) => {
+          waited = true;
+          setPhase(title ? `Waiting for “${title}” to finish editing` : "Waiting for a workspace operation to finish", []);
+        },
+        {
+          title: db.getThread(thread.id)?.title || thread.title || "Untitled conversation",
+          isActive: isStillActiveRun,
+          onAbandoned: () => {
+            if (activeAbortByThread.get(thread.id) !== runAbort ||
+                activeRunMessageByThread.get(thread.id) !== assistantMessage.id) return;
+            // The database has already closed this turn. Don't flush old output
+            // over that decision or cancel a replacement provider session.
+            activeFlushByThread.delete(thread.id);
+            abortActiveThreadRun(thread.id, wsHub);
+            wsHub.cancelThreadPermissions(thread.id);
+            void provider.cancelTurn(thread.id).catch(() => undefined);
+          },
+        }
+      );
       if (!isStillActiveRun()) return;
-      if (ckpt) {
-        db.setMessageCheckpoint(latestUserMsg.id, ckpt);
-        const refreshedUser = db.getMessage(latestUserMsg.id);
-        if (refreshedUser) {
-          wsHub.broadcast({ type: "message.completed", threadId: thread.id, message: refreshedUser });
+      if (waited) {
+        const currentProject = db.getProject(project.id);
+        const currentThread = db.getThread(thread.id);
+        if (!currentProject || currentProject.archivedAt || !currentThread || currentThread.archivedAt ||
+            currentThread.projectId !== project.id ||
+            resolveThreadWorkspace(currentThread, currentProject) !== activeCwd ||
+            JSON.stringify(currentProject.folders) !== JSON.stringify(project.folders)) {
+          throw new Error("Workspace changed while waiting. Review the project and try again.");
+        }
+        setPhase(previousPhase ?? `${provider.name} working`, consultations.map((c) => c.name));
+      }
+      // Capture a lightweight non-intrusive Git turn checkpoint on the latest user message before edits begin
+      const latestUserMsg = [...activeThreadMsgs].reverse().find((m) => m.role === "user");
+      if (latestUserMsg && !latestUserMsg.checkpointRef) {
+        const ckpt = await captureGitCheckpoint(activeCwd);
+        if (!isStillActiveRun()) return;
+        if (ckpt) {
+          db.setMessageCheckpoint(latestUserMsg.id, ckpt);
+          const refreshedUser = db.getMessage(latestUserMsg.id);
+          if (refreshedUser) {
+            wsHub.broadcast({ type: "message.completed", threadId: thread.id, message: refreshedUser });
+          }
         }
       }
     }
 
     if (!isStillActiveRun()) return;
-    const latestWorkspace = db.getProject(project.id);
-    const latestBinding = db.getThread(thread.id);
-    if (!latestWorkspace || !latestBinding || latestBinding.projectId !== project.id ||
-        resolveThreadWorkspace(latestBinding, latestWorkspace) !== activeCwd) {
-      throw new Error("Workspace changed before dispatch.");
-    }
-    const parent = thread.parentThreadId ? db.getThread(thread.parentThreadId) : null;
-    if (thread.parentThreadId && (!parent || parent.archivedAt || parent.projectId !== project.id)) {
-      throw new Error("The parent thread is no longer available in this project.");
-    }
-    // An approval setting may have been narrowed while routing or taking a checkpoint.
-    const liveMode = childMode(latestBinding, effectiveMode);
-    const allowedMode = parent ? childMode(parent, liveMode) : liveMode;
+    const allowedMode = dispatchMode(beforeCheckout);
     const acpMode = allowedMode === "bypass" ? "auto" : allowedMode;
+    if (allowedMode === "plan") {
+      readOnlyRuns.add(runAbort);
+      releaseCheckout?.();
+    }
     const result = await provider.runTurn(
       {
         projectId: project.id,
@@ -3651,8 +3707,11 @@ async function executeTurnAsync(params: {
         signal: runAbort.signal,
         cwd: activeCwd,
         additionalDirs: thread.worktreePath ? undefined : additionalDirs,
-        mcpServers,
-        prompt: augmentedPrompt,
+        mcpServers: allowedMode !== "plan" && mcpService ? mcpService.getAcpMcpServersForProject(project.id) : [],
+        // Session instructions persist across turns. Keep this constraint local.
+        prompt: allowedMode === "plan" && !isLeadingSlashCommand
+          ? augmentedPrompt + "\n\nThis turn is read-only. Answer without modifying files or starting other tasks."
+          : augmentedPrompt,
         contentBlocks,
         sessionId: currentSessionId,
         systemPromptAppend,
@@ -3757,7 +3816,7 @@ async function executeTurnAsync(params: {
           const activeParent = liveThread.parentThreadId ? db.getThread(liveThread.parentThreadId) : null;
           if (liveThread.parentThreadId && (!activeParent || activeParent.archivedAt)) return null;
           const activeThreadMode = activeParent ? childMode(activeParent, liveThread.mode) : liveThread.mode;
-          if (activeThreadMode === "plan" || expertsOnly || liveThread.expertsOnly) return null;
+          if (allowedMode === "plan" || activeThreadMode === "plan" || liveThread.expertsOnly) return null;
           const permKind = String(permission.kind ?? "").toLowerCase().trim();
           const rawIn = permission.rawInput;
           const hasCommandPayload =
@@ -3805,7 +3864,7 @@ async function executeTurnAsync(params: {
       }
     );
 
-    releaseCheckout();
+    releaseCheckout?.();
 
     if (flushTimer) {
       clearTimeout(flushTimer);
@@ -3880,8 +3939,8 @@ async function executeTurnAsync(params: {
     }
     emitFinished({ status: finalStatus, message: finalMsg ?? null });
 
-    // Automatically refresh the project's living .bldy/HANDOFF.md log after every completed turn
-    void handoffService.syncProjectHandoff(executionProject, { broadcast: true }).catch(() => undefined);
+    // Refresh the handoff only for write-capable turns.
+    if (allowedMode !== "plan") void handoffService.syncProjectHandoff(executionProject, { broadcast: true }).catch(() => undefined);
 
     if (nextQueued) {
       const remainingQueue = db.listQueuedCommands(thread.id);
@@ -3979,6 +4038,7 @@ async function executeTurnAsync(params: {
         }
       }
       if (
+        allowedMode !== "plan" &&
         qaUatJobService &&
         finalStatus === "done" &&
         finalMsg &&

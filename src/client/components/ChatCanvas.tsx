@@ -18,7 +18,6 @@ import {
   ArrowDown,
   ArrowUp,
   BookmarkCheck,
-  Brain,
   Check,
   ChevronDown,
   ChevronRight,
@@ -45,7 +44,6 @@ import {
   MessageSquare,
   MessagesSquare,
   AudioLines,
-  Mic,
   PanelLeftOpen,
   PanelRightOpen,
   Paperclip,
@@ -123,9 +121,9 @@ import { loadVoiceInputPrefs, resolvePreferredMicDeviceId } from "../lib/voicePr
 import { useTalk } from "../lib/useTalk";
 import { LocalVoiceRecorder } from "../lib/voiceRecorder";
 import { BldyLogo } from "./BldyLogo";
-import { CustomSelect, type CustomSelectOption } from "./CustomSelect";
+import type { CustomSelectOption } from "./CustomSelect";
 import { LiveTodoChecklist, LiveTurnStatus } from "./LiveTodoChecklist";
-import { SteppedSlider } from "./SteppedSlider";
+import { ModelSelectorPopover } from "./ModelSelectorPopover";
 import { ExpertRoutingPicker } from "./ExpertRoutingPicker";
 import { ThreadActionsMenu } from "./ThreadActionsMenu";
 import { CustomVideoPlayer, type CustomVideoPlayerHandle } from "./CustomVideoPlayer";
@@ -1323,83 +1321,21 @@ export const ChatCanvas: React.FC<ChatCanvasProps> = ({
     });
   };
 
-  const thoughtLevelOptions = useMemo<CustomSelectOption[]>(() => {
-    const levels = activeProviderStatus?.thoughtLevels ?? [];
-    if (levels.length === 0) return [];
-    return levels.map((lvl) => ({
-      value: lvl.value,
-      label: lvl.name,
-      description: lvl.description,
-      icon: <Brain className="w-3.5 h-3.5" />,
-    }));
-  }, [activeProviderStatus?.thoughtLevels]);
+  const activeThoughtLevels = useMemo(
+    () => activeProviderStatus?.thoughtLevels ?? [],
+    [activeProviderStatus?.thoughtLevels]
+  );
 
   const activeThoughtLabel = useMemo(() => {
-    if (thoughtLevelOptions.length === 0) return undefined;
-    const match = thoughtLevelOptions.find((o) => o.value === activeThought);
-    return match?.label ?? activeThought ?? undefined;
-  }, [thoughtLevelOptions, activeThought]);
+    if (activeThoughtLevels.length === 0) return undefined;
+    const match = activeThoughtLevels.find((o) => o.value === activeThought);
+    return match?.name ?? activeThought ?? undefined;
+  }, [activeThoughtLevels, activeThought]);
 
-  const compositeModelValue = `${currentProviderId}::${activeModel ?? ""}`;
-  const modelOptions = useMemo<CustomSelectOption[]>(() => {
-    const sources =
-      providersList.length > 0
-        ? providersList.filter((p) => p.models.length > 0)
-        : providerStatus?.models.length
-          ? [providerStatus]
-          : [];
-    const multipleProviders = sources.length > 1;
-    const rawOpts: CustomSelectOption[] = [];
-    for (const p of sources) {
-      const badge = p.providerId === "codex" ? "Codex" : "AGY";
-      for (const m of p.models) {
-        rawOpts.push({
-          value: `${p.providerId}::${m.value}`,
-          label: m.name,
-          searchText: `${p.providerName} ${m.description ?? ""}`,
-          badge: !providerAvailable(p) ? `${badge} · Offline` : multipleProviders ? badge : undefined,
-          icon: <Cpu className="w-3.5 h-3.5" />,
-        });
-      }
-    }
-
-    // Pin flagship Neon (Antigravity) and top Astra (Codex) right at the top
-    const pinned: CustomSelectOption[] = [];
-    const neonIdx = rawOpts.findIndex(
-      (o) =>
-        /^gemini[\s-]+neon$/i.test(o.label.trim()) ||
-        (o.value.startsWith("antigravity::") &&
-          /neon/i.test(o.value) &&
-          !/orchestrator/i.test(o.label))
-    );
-    if (neonIdx !== -1) {
-      pinned.push(rawOpts.splice(neonIdx, 1)[0]);
-    }
-    const astraIdx = rawOpts.findIndex(
-      (o) =>
-        o.value.startsWith("codex::") &&
-        (/astra/i.test(o.label) || /astra/i.test(o.value))
-    );
-    if (astraIdx !== -1) {
-      pinned.push(rawOpts.splice(astraIdx, 1)[0]);
-    }
-    if (pinned.length > 0 && rawOpts.length > 0) {
-      pinned[pinned.length - 1] = {
-        ...pinned[pinned.length - 1],
-        dividerAfter: true,
-      };
-    }
-    const options = [...pinned, ...rawOpts];
-    if (!options.some((o) => o.value === compositeModelValue)) {
-      options.unshift({
-        label: selection.modelName,
-        value: compositeModelValue,
-        badge: selection.name,
-        description: selection.issue ?? undefined,
-      });
-    }
-    return options;
-  }, [providersList, providerStatus, compositeModelValue, selection.modelName, selection.name, selection.issue]);
+  const selectorProviders = useMemo<ProviderStatus[]>(() => {
+    if (providersList.length > 0) return providersList;
+    return providerStatus ? [providerStatus] : [];
+  }, [providersList, providerStatus]);
 
   const resolveAvailability = () => {
     if (selection.issue === "Model unavailable" && activeProviderStatus?.models.length) {
@@ -5684,67 +5620,40 @@ export const ChatCanvas: React.FC<ChatCanvasProps> = ({
                   )}
                 </div>
 
-                {modelOptions.length > 0 && (
-                  <CustomSelect
-                    compact
-                    ariaLabel={`Model and reasoning effort for ${selection.name}`}
-                    placement="up"
-                    value={compositeModelValue}
-                    triggerMeta={activeThoughtLabel}
-                    options={modelOptions}
+                {(selectorProviders.some((p) => p.models.length > 0) || Boolean(selection.modelName)) && (
+                  <ModelSelectorPopover
+                    providers={selectorProviders}
+                    currentProviderId={currentProviderId}
+                    currentProviderName={selection.name}
+                    activeModel={activeModel}
+                    activeModelName={selection.modelName}
+                    activeThought={activeThought}
+                    activeThoughtLabel={activeThoughtLabel}
+                    thoughtLevels={activeThoughtLevels}
+                    permissionMode={normalizedPermissionMode}
+                    permissionOptions={permissionOptions}
                     openTriggerToken={modelSelectOpenToken}
                     onCloseReturnFocus={() => requestAnimationFrame(() => textareaRef.current?.focus())}
-                    onChange={(v) => {
-                      const sep = v.indexOf("::");
-                      if (sep !== -1) {
-                        const nextProviderId = v.slice(0, sep);
-                        const nextModel = v.slice(sep + 2);
-                        const targetProv = catalog.find((p) => p.providerId === nextProviderId);
-                        if (!targetProv?.models.some((m) => m.value === nextModel)) {
-                          onOpenAntigravityModal();
-                          return;
-                        }
-                        onUpdateThreadPrefs({
-                          providerId: nextProviderId,
-                          model: nextModel,
-                          ...(nextProviderId !== currentProviderId && { thoughtLevel: targetProv.defaultThoughtLevel }),
-                        });
-                      } else {
-                        onUpdateThreadPrefs({ model: v });
+                    onSelectModel={(nextProviderId, nextModel) => {
+                      const targetProv = catalog.find((p) => p.providerId === nextProviderId);
+                      if (!targetProv?.models.some((m) => m.value === nextModel)) {
+                        onOpenAntigravityModal();
+                        return;
                       }
+                      onUpdateThreadPrefs({
+                        providerId: nextProviderId,
+                        model: nextModel,
+                        ...(nextProviderId !== currentProviderId && {
+                          thoughtLevel: targetProv.defaultThoughtLevel,
+                        }),
+                      });
                     }}
-                    minMenuWidth={248}
-                    searchable
-                    searchPlaceholder="Search models..."
-                    emptySearchLabel="No matching models"
-                    footer={
-                      thoughtLevelOptions.length > 0 ? (
-                        <SteppedSlider
-                          label="Reasoning"
-                          ariaLabel="Reasoning effort"
-                          icon={<Brain className="w-3 h-3" />}
-                          value={activeThought ?? thoughtLevelOptions[0].value}
-                          options={thoughtLevelOptions.map((lvl) => ({
-                            value: lvl.value,
-                            label: lvl.label,
-                            description: lvl.description,
-                          }))}
-                          onChange={(val) => onUpdateThreadPrefs({ thoughtLevel: val })}
-                        />
-                      ) : undefined
-                    }
+                    onSelectThoughtLevel={(val) => onUpdateThreadPrefs({ thoughtLevel: val })}
+                    onSelectPermission={choosePermission}
+                    onOpenProviderSettings={onOpenAntigravityModal}
                   />
                 )}
 
-                <CustomSelect
-                  compact
-                  ariaLabel="Permissions for this thread"
-                  placement="up"
-                  value={normalizedPermissionMode}
-                  options={permissionOptions}
-                  onChange={choosePermission}
-                  minMenuWidth={236}
-                />
                 <ExpertRoutingPicker
                   projectId={project.id}
                   prompt={input.trim()}
@@ -5754,7 +5663,7 @@ export const ChatCanvas: React.FC<ChatCanvasProps> = ({
               </div>
 
               <div className="shrink-0 flex items-center gap-1">
-                {!talk.phase && <>
+                {!talk.phase && (
                 <button
                   type="button"
                   ref={talkButton}
@@ -5770,35 +5679,7 @@ export const ChatCanvas: React.FC<ChatCanvasProps> = ({
                 >
                   <AudioLines className="size-3.5" />
                 </button>
-                {/* Local Whisper Voice Dictation button */}
-                <button
-                  type="button"
-                  aria-pressed={isRecording}
-                  aria-label={isRecording ? "Stop voice dictation" : "Voice dictation (local model)"}
-                  title={
-                    isRecording
-                      ? "Click to stop and transcribe locally"
-                      : "Voice dictation (local Whisper, Alt+Space)"
-                  }
-                  disabled={isTranscribing || Boolean(talk.phase)}
-                  onClick={() => {
-                    if (isRecording) void finishVoiceRecording();
-                    else void startVoiceRecording();
-                  }}
-                  className={`inline-flex items-center justify-center w-6 h-6 rounded cursor-pointer transition-colors disabled:opacity-40 ${
-                    isRecording
-                      ? "bg-[var(--danger-soft)] text-[var(--danger)] ring-1 ring-[var(--danger)]/40"
-                      : "text-[var(--ink-secondary)] hover:text-[var(--ink)] hover:bg-[var(--bg-subtle-hover)]"
-                  }`}
-                >
-                  {isTranscribing ? (
-                    <Loader2 className="w-3 h-3 animate-spin text-[var(--accent-ink)]" />
-                  ) : (
-                    <Mic className="w-3 h-3" />
-                  )}
-                </button>
-
-                </>}
+                )}
                 {talk.phase && !thread?.isRunning ? null : thread?.isRunning && !input.trim() && attachments.length === 0 ? (
                   <button
                     type="button"
@@ -6218,13 +6099,7 @@ const MessageRow: React.FC<{
       <div className="group flex justify-end">
         <div className="max-w-[82%] space-y-2 flex flex-col items-end">
           {images.length > 0 && (
-            <div
-              className={
-                images.length >= 2
-                  ? "comparison-grid grid gap-2 w-full max-w-[640px]"
-                  : "flex flex-wrap justify-end gap-2"
-              }
-            >
+            <div className="flex flex-wrap justify-end gap-1.5 max-w-[640px]">
               {images.map((img) => (
                 <button
                   key={img.id}
@@ -6232,7 +6107,7 @@ const MessageRow: React.FC<{
                   onClick={() => onOpenLightbox(img.url, img.name)}
                   className={
                     images.length >= 2
-                      ? "rounded-xl overflow-hidden border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--accent)] transition-colors cursor-zoom-in aspect-square w-full"
+                      ? "h-[112px] shrink-0 rounded-xl overflow-hidden border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--accent)] transition-colors cursor-zoom-in"
                       : "rounded-xl overflow-hidden border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--accent)] transition-colors cursor-zoom-in"
                   }
                 >
@@ -6241,8 +6116,8 @@ const MessageRow: React.FC<{
                     alt={img.name}
                     className={
                       images.length >= 2
-                        ? "w-full h-full object-contain block"
-                        : "max-w-[220px] max-h-[160px] object-contain block"
+                        ? "h-full w-auto max-w-[240px] object-contain block"
+                        : "max-w-[220px] max-h-[148px] object-contain block"
                     }
                   />
                 </button>
@@ -6399,7 +6274,7 @@ const MessageRow: React.FC<{
             message.content && (
               <div
                 dir="auto"
-                className="max-w-full px-4 py-2.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-strong)] text-[14.5px] leading-snug text-[var(--ink)] whitespace-pre-wrap break-words"
+                className="message-bubble max-w-full px-4 py-2.5 rounded-xl bg-[var(--bg-surface)] text-[14.5px] leading-snug text-[var(--ink)] whitespace-pre-wrap break-words"
               >
                 {displayListText(message.content)}
               </div>
@@ -7740,7 +7615,7 @@ const ToolCallGroup: React.FC<{
   if (toolCalls.length === 1) {
     return (
       <div className="space-y-1.5">
-        <div className="rounded-lg border border-[var(--border)]/80 bg-[var(--bg-surface)]/55 overflow-hidden">
+        <div className="rounded-lg bg-[var(--bg-surface)]/55 overflow-hidden">
           <ToolCallItem toolCall={toolCalls[0]} />
         </div>
         {renderInlineMedia()}
@@ -7754,7 +7629,7 @@ const ToolCallGroup: React.FC<{
     <div className="space-y-1.5">
       <div
         data-tool-call-group={expanded ? "expanded" : "collapsed"}
-        className="rounded-lg border border-[var(--border)]/75 bg-[var(--bg-surface)]/45 overflow-hidden"
+        className="rounded-lg bg-[var(--bg-surface)]/45 overflow-hidden"
       >
         <button
           type="button"

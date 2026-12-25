@@ -6,7 +6,8 @@ import path from "node:path";
 import type { Duplex } from "node:stream";
 import type { Express } from "express";
 
-export function developerMode(root: string) {
+export function developerMode(serverRoot: string, localCheckout?: string) {
+  const root = localCheckout && path.isAbsolute(localCheckout) ? localCheckout : serverRoot;
   const entry = path.join(root, "scripts/live-client.mjs");
   const available = [entry, path.join(root, "src/client/main.tsx"), path.join(root, "node_modules/vite/package.json")].every(file => fs.existsSync(file));
   let worker: ChildProcess | undefined;

@@ -1,3 +1,4 @@
+import { getStarterExpert } from "./starterLibrary.js";
 import { decisionMode } from "../../shared/decisionMode.js";
 import { expertGuidance } from "./expertGuidance.js";
 import type {
@@ -249,14 +250,39 @@ export function pullExpertKnowledge(
   };
 }
 
+// A built-in consultation is scoped to the turn. Never install an expert
+// while previewing a draft or replace an installed expert's settings.
+const xTemplate = getStarterExpert("x-growth")!;
+const builtInX: ExpertDetail = {
+  ...xTemplate, id: "starter:x-growth", autoConsult: true,
+  preferredModel: null, preferredThoughtLevel: null, createdAt: "", updatedAt: "",
+  memory: "", references: [], storagePath: "", memoryBytes: 0, referenceCount: 0,
+  playbookBytes: Buffer.byteLength(xTemplate.playbook),
+};
+
+function isXContentRequest(prompt: string): boolean {
+  return /\b(?:tweets?|(?:x|twitter)[ -]+(?:posts?|threads?|replies|reply|hooks?|engagement|followers|strategy|growth|trends?)|(?:post(?:s|ing)?|threads?|replies|trends?|trending topics|hooks?|publish|schedule)\s+(?:on|for|to)\s+(?:orbit[ -]?)?(?:x|twitter))\b/i.test(prompt)
+    || (/\borbit[ -]?x\b/i.test(prompt) && /\b(?:posts?|posting|hooks?|threads?|replies|trending)\b/i.test(prompt));
+}
+
+function turnRoster(installed: ExpertSummary[], prompt: string, depth: ConsultationDepth) {
+  if (installed.some(e => e.slug === "x-growth")) return installed;
+  const roster = [...installed, builtInX];
+  const tagged = /(?<![\w.-])@(?:x|twitter|x-growth)(?![\w/-])/i.test(prompt);
+  return (depth !== "off" && isXContentRequest(prompt)) ||
+    (tagged && extractExplicitMentions(prompt, roster).has("x-growth")) ? roster : installed;
+}
+
 export function routeSpecialistsLocally(
   db: HarnessDb,
   store: ExpertStore,
   project: Project,
   prompt: string,
-  maxSpecialists = 3
+  maxSpecialists = 3,
+  depth: ConsultationDepth = "auto_fast"
 ): RoutedExpertMatch[] {
-  const allExperts = store.listProjectExperts(project);
+  const allExperts = turnRoster(store.listProjectExperts(project), prompt, depth);
+  const xContent = isXContentRequest(prompt);
   const specialists = allExperts.filter((e) => e.role !== "manager");
   if (specialists.length === 0) return [];
 
@@ -287,10 +313,14 @@ export function routeSpecialistsLocally(
   for (const summary of specialists) {
     if (summary.slug === "release-deploy" && !releaseDeployRequested && !explicitSlugs.has(summary.slug)) continue;
     const isExplicit = explicitSlugs.has(summary.slug);
-    if (!isExplicit && !summary.autoConsult) continue;
+    if (!isExplicit && (depth === "off" || !summary.autoConsult)) continue;
 
     let score = isExplicit ? 100 : 0;
     const matchedTriggers: string[] = [];
+    if (xContent && summary.slug === "x-growth") {
+      score += 45;
+      matchedTriggers.push("X content strategy");
+    }
     if (manualUatRequested && summary.slug === "testing-qa") {
       score += 45;
       matchedTriggers.push("uat video");
@@ -327,6 +357,7 @@ export function routeSpecialistsLocally(
       }
     }
 
+    if (xContent && !isExplicit && !matchedTriggers.length) continue;
     const expertHits = hitsByExpert.get(summary.slug) ?? [];
     if (expertHits.length > 0) {
       const ftsScore = expertHits.reduce((acc, h) => acc + Math.min(3.5, Math.abs(h.rank) + 0.8), 0);
@@ -339,7 +370,7 @@ export function routeSpecialistsLocally(
       continue;
     }
 
-    const detail = store.getProjectExpert(project, summary.slug);
+    const detail = summary === builtInX ? builtInX : store.getProjectExpert(project, summary.slug);
     if (!detail) continue;
 
     const knowledge = pullExpertKnowledge(db, project.id, detail, prompt);
@@ -443,6 +474,7 @@ export async function runTeamOrchestration(params: {
     store.installStarterExperts(project, ["release-deploy"]);
     allSummaries = store.listProjectExperts(project);
   }
+  allSummaries = turnRoster(allSummaries, prompt, depth);
   const explicitMentions = extractExplicitMentions(prompt, allSummaries);
   if (depth === "off" && explicitMentions.size === 0) {
     return { orchestration: null, consultations: [], managerBrief: "" };
@@ -461,7 +493,7 @@ export async function runTeamOrchestration(params: {
     .join("\n\n");
 
   const t0 = Date.now();
-  const localMatches = routeSpecialistsLocally(db, store, project, prompt, 3);
+  const localMatches = routeSpecialistsLocally(db, store, project, prompt, 3, depth);
   const managerTagged = explicitMentions.has(manager.slug);
 
   // Never let depth === "off" escalate into full multi-subprocess deep_panel; route explicit @mentions via fast single-pass
@@ -618,15 +650,27 @@ export async function runTeamOrchestration(params: {
   const validSpecialistMap = new Map<string, ExpertDetail>();
   for (const s of specialists) {
     if (s.slug === "release-deploy" && !isReleaseDeployTurn && !explicitMentions.has(s.slug)) continue;
-    const detail = store.getProjectExpert(project, s.slug);
+    const detail = s === builtInX ? builtInX : store.getProjectExpert(project, s.slug);
     if (detail) validSpecialistMap.set(s.slug, detail);
   }
 
   const resolvedAssignments: Array<{ detail: ExpertDetail; task: string; reason: string }> = [];
   const addedSlugs = new Set<string>();
 
+  // Reserve a panel seat for the domain expert even if the planner misses it.
+  const xMatch = localMatches.find(m => m.expert.slug === "x-growth");
+  if (xMatch && isXContentRequest(prompt) && !explicitMentions.has("x-growth")) {
+    addedSlugs.add("x-growth");
+    resolvedAssignments.push({
+      detail: xMatch.expert,
+      task: synthesizeFocusedAssignment(xMatch.expert, prompt),
+      reason: xMatch.reason,
+    });
+  }
+
   if (pmPlan?.assignments?.length) {
     for (const a of pmPlan.assignments.slice(0, 3)) {
+      if (resolvedAssignments.length >= 3) break;
       const normalizedSlug = String(a.expert_slug ?? "").replace(/^@/, "").trim().toLowerCase();
       const detail = validSpecialistMap.get(normalizedSlug);
       if (!detail || addedSlugs.has(detail.slug)) continue;

@@ -9,6 +9,12 @@ import { defaultOrder, type SidebarOrder } from "./SidebarSort";
 const names = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
 const previewSize = 3;
 
+export interface DraggingThreadInfo {
+  id: string;
+  pinned: boolean;
+  projectId: string;
+}
+
 interface Props {
   order?: SidebarOrder;
   projects: Project[];
@@ -19,6 +25,11 @@ interface Props {
   renderActive: (thread: Thread) => ReactNode;
   editProject: (project: Project) => void;
   select: (project: string, thread?: string | null) => void;
+  draggingThread?: DraggingThreadInfo | null;
+  onDragStartThread?: (info: DraggingThreadInfo) => void;
+  onDragEndThread?: () => void;
+  onTogglePinActiveThread?: (thread: Thread) => Promise<void> | void;
+  onNotify?: (kind: "info" | "error", message: string) => void;
 }
 
 export function ProjectThreads({
@@ -31,11 +42,17 @@ export function ProjectThreads({
   renderActive,
   editProject,
   select,
+  draggingThread = null,
+  onDragStartThread,
+  onDragEndThread,
+  onTogglePinActiveThread,
+  onNotify,
 }: Props) {
   const [index, setIndex] = useState<SidebarThread[]>();
   const [expanded, setExpanded] = useState(() => new Set<string>());
   const [failed, setFailed] = useState<Set<string> | "all">(() => new Set());
   const [retry, refresh] = useState(0);
+  const [dropZone, setDropZone] = useState<"pinned" | "unpinned" | null>(null);
   const projectIds = JSON.stringify(projects.map((p) => p.id));
   useEffect(() => {
     let stale = false;
@@ -158,10 +175,86 @@ export function ProjectThreads({
     return { groups, pinned: pinned.sort(compare), flat: flat.sort(compare), projectNames };
   }, [active, index, projects, query, activeRows, order]);
 
+  useEffect(() => {
+    if (!draggingThread) setDropZone(null);
+  }, [draggingThread]);
+
+  async function setThreadPinned(info: DraggingThreadInfo, nextPinned: boolean) {
+    if (info.pinned === nextPinned) return;
+    if (info.projectId === active) {
+      const target = activeRows.get(info.id);
+      if (target && onTogglePinActiveThread) {
+        await onTogglePinActiveThread(target);
+      }
+      return;
+    }
+    const existing = index?.find((r) => r.id === info.id);
+    setIndex((prev) =>
+      prev?.map((r) => (r.id === info.id ? { ...r, pinned: nextPinned } : r))
+    );
+    try {
+      const updated = await api.updateThread(info.id, { pinned: nextPinned });
+      setIndex((prev) =>
+        prev?.map((r) => (r.id === updated.id ? { ...r, pinned: updated.pinned } : r))
+      );
+      onNotify?.(
+        "info",
+        nextPinned ? `Pinned "${updated.title}".` : `Unpinned "${updated.title}".`
+      );
+    } catch (err) {
+      setIndex((prev) =>
+        prev?.map((r) =>
+          r.id === info.id ? { ...r, pinned: Boolean(existing?.pinned) } : r
+        )
+      );
+      onNotify?.("error", err instanceof Error ? err.message : "Could not update pin state.");
+    }
+  }
+
+  function handleZoneDragOver(zone: "pinned" | "unpinned", e: React.DragEvent) {
+    if (!draggingThread) return;
+    const valid = zone === "pinned" ? !draggingThread.pinned : draggingThread.pinned;
+    if (!valid) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = "move";
+    if (dropZone !== zone) setDropZone(zone);
+  }
+
+  function handleZoneDragLeave(zone: "pinned" | "unpinned", e: React.DragEvent) {
+    if (e.currentTarget.contains(e.relatedTarget as Node | null)) return;
+    if (dropZone === zone) setDropZone(null);
+  }
+
+  function handleZoneDrop(zone: "pinned" | "unpinned", e: React.DragEvent) {
+    if (!draggingThread) return;
+    const targetPinned = zone === "pinned";
+    if (draggingThread.pinned === targetPinned) return;
+    e.preventDefault();
+    const info = draggingThread;
+    setDropZone(null);
+    onDragEndThread?.();
+    void setThreadPinned(info, targetPinned);
+  }
+
   function renderRow(t: SidebarThread) {
     if (t.projectId === active) return renderActive(activeRows.get(t.id)!);
+    const isDragging = draggingThread?.id === t.id;
     return (
-      <div role="listitem" key={t.id}>
+      <div
+        role="listitem"
+        key={t.id}
+        draggable
+        onDragStart={(e) => {
+          e.dataTransfer.effectAllowed = "move";
+          e.dataTransfer.setData("text/plain", t.id);
+          onDragStartThread?.({ id: t.id, pinned: Boolean(t.pinned), projectId: t.projectId });
+        }}
+        onDragEnd={() => {
+          setDropZone(null);
+          onDragEndThread?.();
+        }}
+        className={isDragging ? "opacity-45" : undefined}
+      >
         <button
           className="sidebar-thread-row rounded-md flex items-center text-left w-full gap-2 px-2.5 py-1.5 text-[13.5px] text-[var(--ink-secondary)] hover:text-[var(--ink)] cursor-pointer"
           title={order.flat ? `${projectNames.get(t.projectId)} · ${t.title || "Untitled thread"}` : t.title}
@@ -181,6 +274,8 @@ export function ProjectThreads({
       </div>
     );
   }
+
+  const showPinnedDropPlaceholder = pinned.length === 0 && Boolean(draggingThread && !draggingThread.pinned);
 
   return (
     <>
@@ -203,13 +298,51 @@ export function ProjectThreads({
           </p>
         )
       )}
-      {pinned.length > 0 && (
-        <section className="pb-2 mb-2 border-b border-[var(--border)]">
-          <div role="list" aria-label="Pinned threads" className="space-y-0.5">
-            {pinned.map(renderRow)}
-          </div>
+      {(pinned.length > 0 || showPinnedDropPlaceholder) && (
+        <section
+          data-drop-zone="pinned"
+          onDragOver={(e) => handleZoneDragOver("pinned", e)}
+          onDragLeave={(e) => handleZoneDragLeave("pinned", e)}
+          onDrop={(e) => handleZoneDrop("pinned", e)}
+          className="relative pb-2 mb-2 border-b border-[var(--border)]"
+        >
+          {pinned.length > 0 ? (
+            <div role="list" aria-label="Pinned threads" className="space-y-0.5">
+              {pinned.map(renderRow)}
+            </div>
+          ) : (
+            <div
+              className={`px-2.5 py-1.5 flex items-center gap-1.5 text-[12px] transition-colors ${
+                dropZone === "pinned"
+                  ? "text-[var(--ink)]"
+                  : "text-[var(--ink-muted)]"
+              }`}
+            >
+              <Pin size={12} className="shrink-0" />
+              <span>Pin thread</span>
+            </div>
+          )}
+          {dropZone === "pinned" && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-2 -bottom-px h-[2px] rounded-full bg-[var(--accent)]"
+            />
+          )}
         </section>
       )}
+      <div
+        data-drop-zone="unpinned"
+        onDragOver={(e) => handleZoneDragOver("unpinned", e)}
+        onDragLeave={(e) => handleZoneDragLeave("unpinned", e)}
+        onDrop={(e) => handleZoneDrop("unpinned", e)}
+        className="relative"
+      >
+        {dropZone === "unpinned" && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-2 top-0 h-[2px] rounded-full bg-[var(--accent)]"
+          />
+        )}
       {flat.length > 0 && (
         <div role="list" aria-label="All threads" className="mt-1 space-y-0.5">
           {flat.map(renderRow)}
@@ -289,6 +422,7 @@ export function ProjectThreads({
           </section>
         );
       })}
+      </div>
     </>
   );
 }
